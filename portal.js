@@ -148,12 +148,12 @@ const UI_STRINGS = {
     navMachine: "API & MCP",
     folioLabel: "Folio I · National Digital Humanities & AI Infrastructure",
     heroHeadline:
-      "The open digital atlas of Sri Lankan textual, historical, and geographic knowledge.",
+      "Sri Lanka’s texts, places and history",
     heroLead:
-      "LankaAtlas.org gathers primary Pāli and Sinhala Buddhist canons, Mahāvaṃsa chronicles, epigraphic geography, palm-leaf manuscript intelligence, and grounded Model Context Protocol (MCP) tools under one enduring open-source domain.",
-    searchLabel: "Index Lookup",
+      "Explore Pāli and Sinhala texts, trace the Mahāvaṃsa chronicles, and locate inscriptions on the map.",
+    searchLabel: "Search the directory",
     searchPlaceholder:
-      "Filter domains — Tipiṭaka, Jātaka, Mahāvaṃsa, maps, MCP...",
+      "Tipiṭaka, Jātaka, maps…",
     fnDomains: "Unified *.lankaatlas.org domains",
     fnLinks: "Primary-source textual links",
     fnOpen: "Quote-free, SHA-256 verified",
@@ -193,8 +193,15 @@ const UI_STRINGS = {
       "Open educational, cultural, and AI research infrastructure for Sri Lanka. Published under the MIT License; hosted on Cloudflare Edge.",
     openLink: "Open ↗",
     sourceLink: "Source",
-    themeToDark: "Nocturnal",
-    themeToLight: "Archival Paper",
+    skip: "Skip to atlas directory",
+    shortcut: "Use / shortcut",
+    edit: "Edit search ↑",
+    menu: "Menu",
+    view: "View results ↓",
+    reset: "Clear filters",
+    place: "Explore a site",
+    themeToDark: "Heritage Dark",
+    themeToLight: "Daylight Parchment",
     statusLabels: { live: "Live", active: "In Development", planned: "Planned" },
     showingCount: (n, total) => `${n} of ${total} entries`,
     noMatches: "No domains matched your lookup.",
@@ -214,12 +221,12 @@ const UI_STRINGS = {
     navMachine: "API සහ MCP",
     folioLabel: "පත්‍රිකා I · ජාතික ඩිජිටල් මානවශාස්ත්‍ර සහ AI යටිතල පහසුකම",
     heroHeadline:
-      "ශ්‍රී ලංකාවේ ත්‍රිපිටක, ඓතිහාසික සහ භූගෝලීය දැනුම එක් කරන විවෘත ඩිජිටල් ඇට්ලසය.",
+      "ශ්‍රී ලංකාවේ ග්‍රන්ථ, ස්ථාන සහ ඉතිහාසය",
     heroLead:
-      "LankaAtlas.org මගින් පාලි හා සිංහල ත්‍රිපිටක සංරක්ෂණාගාර, මහාවංශ වංශකථා, ශිලාලේඛන භූගෝල විද්‍යාව, පුස්කොළ අත්පිටපත් AI සහ මූලාශ්‍ර-පාදක MCP මෙවලම් එක් විවෘත වසමක් යටතේ ගොනු කරයි.",
+      "පාලි හා සිංහල ග්‍රන්ථ සහ මහාවංශය කියවන්න. සිතියමෙන් ශිලාලේඛන පිහිටි ස්ථාන සොයන්න.",
     searchLabel: "නාමාවලි සෙවුම",
     searchPlaceholder:
-      "වසම් සොයන්න — ත්‍රිපිටකය, ජාතක, මහාවංශය, සිතියම්, MCP...",
+      "ත්‍රිපිටකය, ජාතක, සිතියම්…",
     fnDomains: "ඒකාබද්ධ *.lankaatlas.org වසම්",
     fnLinks: "තහවුරු කළ ප්‍රාථමික මූලාශ්‍ර සබැඳි",
     fnOpen: "විවෘත MIT, SHA-256 තහවුරු කළ",
@@ -259,6 +266,13 @@ const UI_STRINGS = {
       "ශ්‍රී ලංකාව සඳහා විවෘත අධ්‍යාපනික, සංස්කෘතික සහ AI පර්යේෂණ යටිතල පහසුකම. MIT බලපත්‍රය.",
     openLink: "විවෘත ↗",
     sourceLink: "කේතය",
+    skip: "නාමාවලියට යන්න",
+    shortcut: "/ කෙටිමඟ",
+    edit: "සෙවුම වෙනස් කරන්න ↑",
+    menu: "මෙනුව",
+    view: "ප්‍රතිඵල ↓",
+    reset: "පෙරහන් ඉවත් කරන්න",
+    place: "ස්ථානය තෝරන්න",
     themeToDark: "රාත්‍රී තේමාව",
     themeToLight: "පත්‍රිකා තේමාව",
     statusLabels: { live: "සජීවී", active: "සංවර්ධනයේ", planned: "සැලසුම් කළ" },
@@ -296,6 +310,13 @@ const el = {
   langSi: document.getElementById("langSi"),
   themeToggle: document.getElementById("themeToggle"),
   themeLabel: document.getElementById("themeLabel"),
+  slash: document.getElementById("slashShortcut"),
+  edit: document.querySelector(".edit-search"),
+  menu: document.querySelector(".menu-toggle"),
+  nav: document.getElementById("primaryNav"),
+  picker: document.getElementById("sitePicker"),
+  searchCount: document.getElementById("searchCount"),
+  reset: document.querySelector(".hero-search [type=reset]"),
   searchInput: document.getElementById("searchInput"),
   divisionTabs: document.getElementById("divisionTabs"),
   resultsMeta: document.getElementById("resultsMeta"),
@@ -368,13 +389,15 @@ function renderMapSites() {
   const ns = "http://www.w3.org/2000/svg";
   el.mapSitesLayer.innerHTML = "";
 
+  // One native list covers closely spaced markers at every zoom level.
+  el.picker.replaceChildren();
+  el.picker.parentElement.hidden = false;
   for (const site of HERITAGE_SITES) {
+    const name = (state.lang === "si" ? site.nameSi : site.nameEn).split(" · ")[0];
+    el.picker.add(new Option(name, site.id, false, site.id === state.activeSiteId));
     const g = document.createElementNS(ns, "g");
     g.setAttribute("class", `map-site${site.id === state.activeSiteId ? " is-active" : ""}`);
     g.setAttribute("data-site-id", site.id);
-    g.setAttribute("tabindex", "0");
-    g.setAttribute("role", "button");
-    g.setAttribute("aria-label", `${site.nameEn} (${site.coords})`);
 
     const hit = document.createElementNS(ns, "circle");
     hit.setAttribute("cx", site.x);
@@ -402,17 +425,10 @@ function renderMapSites() {
     label.setAttribute("x", site.labelX);
     label.setAttribute("y", site.labelY);
     label.setAttribute("text-anchor", site.anchor);
-    label.textContent = (state.lang === "si" ? site.nameSi : site.nameEn).split(" · ")[0];
+    label.textContent = name;
     g.appendChild(label);
 
-    g.addEventListener("mouseenter", () => selectSite(site.id));
     g.addEventListener("click", () => selectSite(site.id));
-    g.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        selectSite(site.id);
-      }
-    });
 
     el.mapSitesLayer.appendChild(g);
   }
@@ -420,6 +436,7 @@ function renderMapSites() {
 
 function selectSite(siteId) {
   state.activeSiteId = siteId;
+  el.picker.value = siteId;
   document.querySelectorAll(".map-site").forEach((node) => {
     node.classList.toggle("is-active", node.getAttribute("data-site-id") === siteId);
   });
@@ -442,12 +459,13 @@ function renderDivisionTabs() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "division-tab";
-    btn.role = "tab";
-    btn.setAttribute("aria-selected", String(state.category === cat.id));
+    btn.setAttribute("aria-pressed", String(state.category === cat.id));
     btn.textContent = state.lang === "si" ? cat.labelSi : cat.labelEn;
     btn.addEventListener("click", () => {
       state.category = cat.id;
-      renderDivisionTabs();
+      for (const filter of el.divisionTabs.children) {
+        filter.setAttribute("aria-pressed", String(filter === btn));
+      }
       renderLedger();
     });
     el.divisionTabs.appendChild(btn);
@@ -481,6 +499,13 @@ function renderLedger() {
   const items = getFilteredProjects();
   const total = state.data.projects.length;
   el.resultsMeta.textContent = items.length ? t("showingCount")(items.length, total) : t("noMatches");
+  const active = state.data.categories.find((cat) => cat.id === state.category);
+  const category = state.lang === "si" ? active?.labelSi : active?.labelEn;
+  el.searchCount.textContent = state.category === "all"
+    ? el.resultsMeta.textContent
+    : category + " · " + el.resultsMeta.textContent;
+  el.reset.hidden = !state.query && state.category === "all";
+  el.edit.hidden = el.reset.hidden;
   el.ledgerContainer.innerHTML = "";
 
   if (!items.length) return;
@@ -572,6 +597,42 @@ function showToast(message) {
 }
 
 function wireEvents() {
+  const syncShortcuts = () => {
+    el.searchInput.setAttribute("aria-keyshortcuts", el.slash.checked ? "/ Control+k Meta+k" : "Control+k Meta+k");
+  };
+  el.slash.checked = localStorage.getItem("lankaatlas-slash") !== "off";
+  syncShortcuts();
+  el.slash.addEventListener("change", () => {
+    localStorage.setItem("lankaatlas-slash", el.slash.checked ? "on" : "off");
+    syncShortcuts();
+  });
+  el.edit.addEventListener("click", () => el.searchInput.focus());
+
+  const closeMenu = () => el.menu.setAttribute("aria-expanded", "false");
+  el.menu.addEventListener("click", () => {
+    el.menu.setAttribute("aria-expanded", String(el.menu.getAttribute("aria-expanded") !== "true"));
+  });
+  el.nav.addEventListener("click", closeMenu);
+  el.nav.parentElement.addEventListener("focusout", (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+  });
+
+  el.picker.addEventListener("change", () => selectSite(el.picker.value));
+  el.searchInput.form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    el.resultsMeta.focus();
+    el.resultsMeta.scrollIntoView({ block: "center" });
+  });
+  el.searchInput.form.addEventListener("reset", (event) => {
+    event.preventDefault();
+    state.query = "";
+    el.searchInput.value = "";
+    state.category = "all";
+    renderDivisionTabs();
+    renderLedger();
+    el.searchInput.focus();
+  });
+
   el.langEn?.addEventListener("click", () => applyLanguage("en"));
   el.langSi?.addEventListener("click", () => applyLanguage("si"));
   el.themeToggle?.addEventListener("click", () => {
@@ -584,7 +645,16 @@ function wireEvents() {
   });
 
   document.addEventListener("keydown", (ev) => {
-    if (ev.key === "/" && document.activeElement !== el.searchInput && !ev.metaKey && !ev.ctrlKey) {
+    if (ev.key === "Escape" && el.menu.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      el.menu.focus();
+      return;
+    }
+    if (ev.isComposing || ev.defaultPrevented || ev.altKey || ev.shiftKey) return;
+    const command = ev.metaKey || ev.ctrlKey;
+    const editing = ev.target instanceof Element &&
+      (ev.target.isContentEditable || ev.target.matches("input, textarea, select"));
+    if ((ev.key === "/" && el.slash.checked && !command && !editing) || (command && ev.key.toLowerCase() === "k")) {
       ev.preventDefault();
       el.searchInput?.focus();
     }
