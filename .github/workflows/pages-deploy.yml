@@ -26,9 +26,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - uses: actions/checkout@v4
+        with:
+          repository: LankaAtlas/lankaatlas-core
+          ref: 49f8900b17126c4d3c07efad56a3648823aa7eca
+          path: .boundary
+          persist-credentials: false
+      - run: node .boundary/scripts/privacy.mjs
 
       - name: Build dist/
         run: npm run verify
+      - run: node .boundary/scripts/privacy.mjs dist
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

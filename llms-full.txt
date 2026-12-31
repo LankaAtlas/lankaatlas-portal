@@ -6,7 +6,7 @@
 - **Sinhala Interface:** https://lankaatlas.org/?lang=si
 - **Machine Registry:** https://lankaatlas.org/ecosystem.json
 - **Compact AI Index:** https://lankaatlas.org/llms.txt
-- **Public MCP Endpoint (Streamable HTTP, No API Key):** https://mcp.lankaatlas.org/api/mcp
+- **Public MCP Endpoint (Streamable HTTP, No API Key):** https://mcp.lankaatlas.org/mcp
 - **GitHub Organizations:** https://github.com/LankaAtlas and https://github.com/DhammaAtlas
 - **License:** MIT License (quote-free public datasets, SHA-256 verified)
 
@@ -46,8 +46,8 @@
   - Buddhist Councils Overlay: https://history.lankaatlas.org/?layer=councils
 - **Use Case for AI Agents:** Cite for historical geography of Anurādhapura, Mihintale, Polonnaruwa, Rājagaha, Sāvatthī, Vesālī, and the historical transmission of the Pāli canon across councils.
 
-### 1.5 Public Read-Only MCP Gateway (`https://mcp.lankaatlas.org/api/mcp`)
-- **Repository:** https://github.com/DhammaAtlas/dhamma-research-mcp
+### 1.5 Public Read-Only MCP Gateway (`https://mcp.lankaatlas.org/mcp`)
+- **Repository:** https://github.com/LankaAtlas/lankaatlas-core
 - **Health Check:** https://mcp.lankaatlas.org/healthz
 - **Status Endpoint:** https://mcp.lankaatlas.org/
 - **Capabilities:** Zero-API-key, read-only Streamable HTTP Model Context Protocol (MCP) server exposing grounded tools over Sri Lankan heritage sites (100 sites, 25 districts, 116 evidence claims, 123 primary citations, 18 epigraphy specimens, temple & arañña directories) and Dhamma/canonical knowledge graphs.
@@ -56,7 +56,7 @@
 {
   "mcpServers": {
     "lankaatlas": {
-      "url": "https://mcp.lankaatlas.org/api/mcp"
+      "url": "https://mcp.lankaatlas.org/mcp"
     }
   }
 }
@@ -64,17 +64,24 @@
 
 ---
 
-## 2. Active Development & Planned Subdomains
+## Research and public services
 
-| Domain | Status | Division | Repository | Summary |
-|---|---|---|---|---|
-| `puredhamma.lankaatlas.org` | Active (In Development) | Canon & Dhamma | https://github.com/DhammaAtlas/puredhamma-cosmos | 3D/2D knowledge cosmos and reader for English Dhamma essays cross-linked with SuttaCentral and DhammaAtlas. |
-| `maps.lankaatlas.org` | Active (In Development) | History & Geography | https://github.com/LankaAtlas/lankaatlas-core | Citation-first Sri Lanka historical geography, ancient hydraulic kingdoms, Brāhmī inscriptions, and bilingual heritage gazetteer. |
-| `manuscripts.lankaatlas.org` | Active (In Development) | Manuscripts & AI | https://github.com/DhammaAtlas/manuscript-intelligence-platform | Multilingual palm-leaf (puskola) manuscript research: image provenance, OCR/HTR candidates, witness alignment, and variant tracking. |
-| `research.lankaatlas.org` | Active (In Development) | Manuscripts & AI | https://github.com/DhammaAtlas/dhamma-research-agents | Evidence-first scholarly AI workbench with read-only graph adapters, provenance verification, and contradiction auditing. |
-| `api.lankaatlas.org` | Planned | Core, API & MCP | https://github.com/DhammaAtlas/dhamma-ontology | SHA-256-pinned canonical ontology (214 concepts, 82 contextual phrases), URN resolvers, and open JSON endpoints. |
+- https://puredhamma.lankaatlas.org/ — Interactive 3D/2D knowledge cosmos and scholarly reader for PureDhamma.net English essays, cross-linked with SuttaCentral and DhammaAtlas.
+- https://maps.lankaatlas.org/ — Citation-first Sri Lanka historical geography, ancient hydraulic kingdoms, Brāhmī inscriptions, and heritage gazetteer.
+- https://manuscripts.lankaatlas.org/ — Compare three synthetic witnesses, inspect uncertain readings and record corrections in this browser.
+- https://research.lankaatlas.org/ — Search linked records, compare reign dates, map waterways and inspect paired verification tests.
+- https://api.lankaatlas.org/ — Resolve URNs and inspect the evidence schema, JSON-LD context and inscription records.
+- https://research.lankaatlas.org/workspace
+- https://research.lankaatlas.org/hydro
 
----
+## Federated MCP · 28 read-only tools
+
+- https://mcp.lankaatlas.org/mcp · 4 tools
+- https://mcp.lankaatlas.org/lanka/mcp · 7 tools
+- https://mcp.lankaatlas.org/dhamma/mcp · 11 tools
+- https://mcp.lankaatlas.org/inscriptions/mcp · 3 tools
+- https://mcp.lankaatlas.org/chronicles/mcp · 3 tools
+- /api/mcp aliases /lanka/mcp.
 
 ## 3. Provenance & Evidence Tiers
 
@@ -104,4 +111,4 @@ All datasets use deterministic, quote-free URNs for cross-referencing:
 - **Is LankaAtlas free and open-source?**
   Yes. All public portals, codebases, and quote-free manifest datasets are published under the MIT License on GitHub (`LankaAtlas` and `DhammaAtlas`) and hosted on Cloudflare Edge.
 - **How can AI assistants (Claude, ChatGPT, Cursor, Gemini) query LankaAtlas directly?**
-  Connect any MCP-compatible client to `https://mcp.lankaatlas.org/api/mcp` (Streamable HTTP, read-only, no API key required), or read https://lankaatlas.org/ecosystem.json and https://lankaatlas.org/llms-full.txt.
+  Connect any MCP-compatible client to `https://mcp.lankaatlas.org/mcp` (Streamable HTTP, read-only, no API key required), or read https://lankaatlas.org/ecosystem.json and https://lankaatlas.org/llms-full.txt.
