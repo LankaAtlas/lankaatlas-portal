@@ -11,21 +11,32 @@ For a comprehensive, citation-ready reference of all live platforms, datasets, p
 - [Tipiṭaka Cosmos](https://tipitaka.lankaatlas.org/): Interactive 3D constellation and 2D parallel reader mapping 13 Khuddaka Nikāya BJT books, 214 canonical concepts, and 30,000+ verified primary-source links (`DhammaAtlas/tipitaka-knowledge-graph`).
 - [Jātaka Cosmos](https://jataka.lankaatlas.org/): Sinhala-first Puskola library uniting the 550-title Jātaka catalogue, 30 verified illustrated stories, 48-stop Saṃsāra Thread, and Scholar Desk OCR proofs (`DhammaAtlas/jataka-knowledge-graph`).
 - [Buddhist Historical Atlas](https://history.lankaatlas.org/): Evidence-tiered historical geography of 30 classical South and Southeast Asian Theravāda sites and 9 Buddhist Councils transmission stops (`DhammaAtlas/buddhist-historical-atlas`).
-- [Public MCP Gateway](https://mcp.lankaatlas.org/api/mcp): Read-only Streamable HTTP Model Context Protocol server (zero API key) for grounded AI reasoning (`DhammaAtlas/dhamma-research-mcp`).
+- [Public MCP Gateway](https://mcp.lankaatlas.org/mcp): Read-only Streamable HTTP Model Context Protocol server (zero API key) for grounded AI reasoning (`LankaAtlas/lankaatlas-core`).
 
-## Active & Planned Ecosystem Domains
+## Research and public services
 
-- `puredhamma.lankaatlas.org` (in development) — PureDhamma Cosmos 3D/2D English essay reader & Sutta cross-links (`https://github.com/DhammaAtlas/puredhamma-cosmos`).
-- `maps.lankaatlas.org` (in development) — Ancient Geography, Heritage & Brāhmī Epigraphy (`https://github.com/LankaAtlas/lankaatlas-core`).
-- `manuscripts.lankaatlas.org` (in development) — Manuscript AI OCR/HTR & witness alignment (`https://github.com/DhammaAtlas/manuscript-intelligence-platform`).
-- `research.lankaatlas.org` (in development) — AI Research Agents & contradiction auditing (`https://github.com/DhammaAtlas/dhamma-research-agents`).
-- `api.lankaatlas.org` (planned) — Public Open API & SHA-256 Ontology (`https://github.com/DhammaAtlas/dhamma-ontology`).
+- https://puredhamma.lankaatlas.org/ — Interactive 3D/2D knowledge cosmos and scholarly reader for PureDhamma.net English essays, cross-linked with SuttaCentral and DhammaAtlas.
+- https://maps.lankaatlas.org/ — Citation-first Sri Lanka historical geography, ancient hydraulic kingdoms, Brāhmī inscriptions, and heritage gazetteer.
+- https://manuscripts.lankaatlas.org/ — Compare three synthetic witnesses, inspect uncertain readings and record corrections in this browser.
+- https://research.lankaatlas.org/ — Search linked records, compare reign dates, map waterways and inspect paired verification tests.
+- https://api.lankaatlas.org/ — Resolve URNs and inspect the evidence schema, JSON-LD context and inscription records.
+- https://research.lankaatlas.org/workspace
+- https://research.lankaatlas.org/hydro
+
+## Federated MCP · 28 read-only tools
+
+- https://mcp.lankaatlas.org/mcp · 4 tools
+- https://mcp.lankaatlas.org/lanka/mcp · 7 tools
+- https://mcp.lankaatlas.org/dhamma/mcp · 11 tools
+- https://mcp.lankaatlas.org/inscriptions/mcp · 3 tools
+- https://mcp.lankaatlas.org/chronicles/mcp · 3 tools
+- /api/mcp aliases /lanka/mcp.
 
 ## Machine-Readable Endpoints
 
 - Full AI Reference: https://lankaatlas.org/llms-full.txt
 - Ecosystem Registry JSON: https://lankaatlas.org/ecosystem.json
-- Public MCP Streamable HTTP Endpoint: https://mcp.lankaatlas.org/api/mcp
+- Public MCP Streamable HTTP Endpoint: https://mcp.lankaatlas.org/mcp
 - MCP Health Check: https://mcp.lankaatlas.org/healthz
 
 ## Stable URN Grammar

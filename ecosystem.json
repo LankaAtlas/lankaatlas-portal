@@ -34,11 +34,31 @@
     ]
   },
   "categories": [
-    { "id": "all", "labelEn": "All Domains", "labelSi": "සියලුම වසම්" },
-    { "id": "dhamma", "labelEn": "Canon & Dhamma", "labelSi": "ත්‍රිපිටක හා ධර්මය" },
-    { "id": "heritage", "labelEn": "History & Geography", "labelSi": "ඉතිහාසය හා භූගෝලය" },
-    { "id": "ai", "labelEn": "Manuscripts & AI", "labelSi": "අත්පිටපත් හා AI" },
-    { "id": "platform", "labelEn": "Core, API & MCP", "labelSi": "මූලික, API සහ MCP" }
+    {
+      "id": "all",
+      "labelEn": "All Domains",
+      "labelSi": "සියලුම වසම්"
+    },
+    {
+      "id": "dhamma",
+      "labelEn": "Canon & Dhamma",
+      "labelSi": "ත්‍රිපිටක හා ධර්මය"
+    },
+    {
+      "id": "heritage",
+      "labelEn": "History & Geography",
+      "labelSi": "ඉතිහාසය හා භූගෝලය"
+    },
+    {
+      "id": "ai",
+      "labelEn": "Manuscripts & AI",
+      "labelSi": "අත්පිටපත් හා AI"
+    },
+    {
+      "id": "platform",
+      "labelEn": "Core, API & MCP",
+      "labelSi": "මූලික, API සහ MCP"
+    }
   ],
   "projects": [
     {
@@ -53,7 +73,11 @@
       "nameSi": "ලංකා ඇට්ලස් ප්‍රධාන වේදිකාව",
       "shortEn": "Unified gateway to Sri Lankan knowledge, history, Dhamma texts, geography, and AI research.",
       "shortSi": "ශ්‍රී ලංකාවේ දැනුම, ඉතිහාසය, ධර්ම ග්‍රන්ථ, භූගෝල විද්‍යාව සහ AI පර්යේෂණ එක් කරන ප්‍රධාන ද්වාරය.",
-      "metrics": ["11 Public Domains", "Bilingual EN/SI", "Cloudflare Edge"],
+      "metrics": [
+        "11 Public Domains",
+        "Bilingual EN/SI",
+        "Cloudflare Edge"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 0,
       "ring": 0
@@ -70,7 +94,11 @@
       "nameSi": "ධම්ම ඇට්ලස්",
       "shortEn": "Bilingual archival portal with 794-entry universal search, 40-entry Quote & Passage Verifier, Study Pathways, and Daily Folio.",
       "shortSi": "794-අයිතම විශ්ව සෙවුම, 40-පාඨ සත්‍යාපන යන්ත්‍රය, අධ්‍යයන මාර්ග සහ දෛනික පත්‍රිකාව සහිත ද්විභාෂා ධර්ම ද්වාරය.",
-      "metrics": ["794 Entries", "40 Verifier Audits", "PWA"],
+      "metrics": [
+        "794 Entries",
+        "40 Verifier Audits",
+        "PWA"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 20,
       "ring": 1
@@ -87,7 +115,11 @@
       "nameSi": "ත්‍රිපිටක කොස්මොස්",
       "shortEn": "Interactive 3D constellation and 2D reader mapping 13 Khuddaka Nikāya BJT books, 214 canonical concepts, and 30,000+ verified links.",
       "shortSi": "ඛුද්දක නිකාය BJT ග්‍රන්ථ 13ක්, ත්‍රිපිටක සංකල්ප 214ක් සහ තහවුරු කළ සබැඳි 30,000+ක් සිතියම්ගත කරන 3D/2D දැනුම් ජාලය.",
-      "metrics": ["214 Concepts", "30,000+ Links", "3D/2D Graph"],
+      "metrics": [
+        "214 Concepts",
+        "30,000+ Links",
+        "3D/2D Graph"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 56,
       "ring": 1
@@ -104,7 +136,11 @@
       "nameSi": "ජාතක කොස්මොස්",
       "shortEn": "Sinhala-first Puskola library uniting the 550-title catalogue, 30 verified illustrated stories, 48-stop Saṃsāra Thread, and Scholar Desk OCR proofs.",
       "shortSi": "පන්සිය පනස් ජාතක නාමාවලිය, තහවුරු කළ චිත්‍ර කතා 30ක්, 48-පියවර සංසාර හුය සහ පුස්කොළ සංසන්දන මේසය.",
-      "metrics": ["550 Jātakas", "48-Stop Thread", "Puskola UI"],
+      "metrics": [
+        "550 Jātakas",
+        "48-Stop Thread",
+        "Puskola UI"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 92,
       "ring": 1
@@ -121,7 +157,11 @@
       "nameSi": "පියුර්ධම්ම කොස්මොස්",
       "shortEn": "Interactive 3D/2D knowledge cosmos and scholarly reader for PureDhamma.net English essays, cross-linked with SuttaCentral and DhammaAtlas.",
       "shortSi": "PureDhamma.net ඉංග්‍රීසි ධර්ම ලිපි සඳහා SuttaCentral සහ DhammaAtlas සමඟ සම්බන්ධිත 3D/2D දැනුම් ජාලය සහ කියවනය.",
-      "metrics": ["3D/2D Cosmos", "Study Pathways", "SuttaCross-Links"],
+      "metrics": [
+        "3D/2D Cosmos",
+        "Study Pathways",
+        "SuttaCross-Links"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 128,
       "ring": 1
@@ -138,7 +178,11 @@
       "nameSi": "මහාවංශය සහ වංශකථා",
       "shortEn": "Evidence-tiered chronicle and Buddhist Councils transmission overlay separating canonical attestation, Mahāvaṃsa tradition, and archaeology.",
       "shortSi": "මුල් ත්‍රිපිටක සාක්ෂි, මහාවංශ සම්ප්‍රදාය සහ පුරාවිද්‍යාත්මක සාධක වෙන් කර දක්වන ඓතිහාසික වංශකථා සිතියම.",
-      "metrics": ["30 Classical Sites", "9 Council Stops", "Tiered Evidence"],
+      "metrics": [
+        "30 Classical Sites",
+        "9 Council Stops",
+        "Tiered Evidence"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 164,
       "ring": 1
@@ -147,15 +191,19 @@
       "id": "maps",
       "domain": "maps.lankaatlas.org",
       "url": "https://maps.lankaatlas.org/",
-      "liveUrl": "https://github.com/chamarairesh1982/lanka-atlas",
+      "liveUrl": "https://maps.lankaatlas.org/",
       "repo": "https://github.com/chamarairesh1982/lanka-atlas",
       "category": "heritage",
-      "status": "active",
+      "status": "live",
       "nameEn": "Ancient Geography & Maps",
       "nameSi": "පුරාණ භූගෝල විද්‍යාව සහ සිතියම්",
       "shortEn": "Citation-first Sri Lanka historical geography, ancient hydraulic kingdoms, Brāhmī inscriptions, and heritage gazetteer.",
       "shortSi": "ශ්‍රී ලංකාවේ පුරාණ භූගෝල විද්‍යාව, වාරි රාජධානි, බ්‍රාහ්මී ශිලාලේඛන සහ උරුම ස්ථාන සිතියම් පද්ධතිය.",
-      "metrics": ["MapLibre GL", "Brāhmī Epigraphy", "Bilingual Gazetteer"],
+      "metrics": [
+        "100 sites",
+        "18 catalogue records",
+        "3 hydraulic cascades"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 200,
       "ring": 1
@@ -164,15 +212,18 @@
       "id": "manuscripts",
       "domain": "manuscripts.lankaatlas.org",
       "url": "https://manuscripts.lankaatlas.org/",
-      "liveUrl": "https://github.com/DhammaAtlas/manuscript-intelligence-platform",
-      "repo": "https://github.com/DhammaAtlas/manuscript-intelligence-platform",
+      "liveUrl": "https://manuscripts.lankaatlas.org/",
+      "repo": "https://github.com/LankaAtlas/lankaatlas-core",
       "category": "ai",
-      "status": "active",
-      "nameEn": "Manuscript AI",
-      "nameSi": "අත්පිටපත් AI",
-      "shortEn": "Multilingual palm-leaf & Puskola manuscript research: image provenance, OCR/HTR candidates, witness alignment, and textual variants.",
-      "shortSi": "පුස්කොළ අත්පිටපත් පර්යේෂණය: රූප ප්‍රභවය, OCR/HTR පිටපත්කරණය, සාක්ෂි ගැළපීම සහ පාඨාන්තර සංසන්දනය.",
-      "metrics": ["OCR / HTR", "Witness Alignment", "Variant Tracking"],
+      "status": "live",
+      "nameEn": "Witness Alignment",
+      "nameSi": "පිටපත් සැසඳීම",
+      "shortEn": "Compare three synthetic witnesses, inspect uncertain readings and record corrections in this browser.",
+      "shortSi": "කෘත්‍රිම පිටපත් තුනක් සසඳා අවිනිශ්චිත කියවීම් සහ නිවැරදි කිරීම් සටහන් කරන්න.",
+      "metrics": [
+        "Synthetic examples",
+        "Local correction history"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 236,
       "ring": 1
@@ -181,15 +232,19 @@
       "id": "research",
       "domain": "research.lankaatlas.org",
       "url": "https://research.lankaatlas.org/",
-      "liveUrl": "https://github.com/DhammaAtlas/dhamma-research-agents",
-      "repo": "https://github.com/DhammaAtlas/dhamma-research-agents",
+      "liveUrl": "https://research.lankaatlas.org/",
+      "repo": "https://github.com/LankaAtlas/lankaatlas-core",
       "category": "ai",
-      "status": "active",
-      "nameEn": "AI Research Agents",
-      "nameSi": "AI පර්යේෂණ නියෝජිතයෝ",
-      "shortEn": "Evidence-first scholarly AI workbench with read-only graph adapters, provenance verification, contradiction tracking, and human review.",
-      "shortSi": "කියවීමට පමණක් වන දැනුම් ජාල, ප්‍රභව සත්‍යාපනය, පරස්පරතා හඳුනාගැනීම සහ විද්වත් සමාලෝචනය සහිත AI පර්යේෂණ වැඩබිම.",
-      "metrics": ["Read-Only Adapters", "Contradiction Audit", "Human-in-Loop"],
+      "status": "live",
+      "nameEn": "ScholarGuard & Evidence Explorer",
+      "nameSi": "ScholarGuard සහ සාක්ෂි ගවේෂණය",
+      "shortEn": "Search linked records, compare reign dates, map waterways and inspect paired verification tests.",
+      "shortSi": "සාක්ෂි සොයන්න, රාජ්‍ය කාල සසඳන්න, වාරි සිතියම් සහ පරීක්ෂණ ප්‍රතිඵල බලන්න.",
+      "metrics": [
+        "5,017 records",
+        "HydroHistory",
+        "68 paired cases"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 272,
       "ring": 1
@@ -198,15 +253,19 @@
       "id": "api",
       "domain": "api.lankaatlas.org",
       "url": "https://api.lankaatlas.org/",
-      "liveUrl": "https://dhamma.lankaatlas.org/developers/",
-      "repo": "https://github.com/DhammaAtlas/dhamma-ontology",
+      "liveUrl": "https://api.lankaatlas.org/",
+      "repo": "https://github.com/LankaAtlas/lankaatlas-core",
       "category": "platform",
-      "status": "planned",
+      "status": "live",
       "nameEn": "Public Open API & Ontology",
       "nameSi": "විවෘත API සහ සංකල්ප ව්‍යුහය",
-      "shortEn": "SHA-256-pinned canonical ontology (214 concepts, 82 contextual phrases), URN resolvers, and open JSON endpoints for scholars and apps.",
-      "shortSi": "SHA-256 තහවුරු කළ ත්‍රිපිටක සංකල්ප ව්‍යුහය (සංකල්ප 214, පද 82), URN විසඳුම් සහ විවෘත JSON අතුරුමුහුණත්.",
-      "metrics": ["SHA-256 Pinned", "JSON Schema", "Stable URNs"],
+      "shortEn": "Resolve URNs and inspect the evidence schema, JSON-LD context and inscription records.",
+      "shortSi": "URN හඳුනාගැනීම්, සාක්ෂි ආකෘතිය සහ ශිලාලේඛන දත්ත.",
+      "metrics": [
+        "SHA-256 Pinned",
+        "JSON Schema",
+        "Stable URNs"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 308,
       "ring": 1
@@ -216,22 +275,25 @@
       "domain": "mcp.lankaatlas.org",
       "url": "https://mcp.lankaatlas.org/",
       "liveUrl": "https://mcp.lankaatlas.org/health",
-      "repo": "https://github.com/DhammaAtlas/dhamma-research-mcp",
+      "repo": "https://github.com/LankaAtlas/lankaatlas-core",
       "category": "platform",
       "status": "live",
       "nameEn": "AI & MCP Integration",
       "nameSi": "AI සහ MCP සම්බන්ධතාව",
-      "shortEn": "Zero-dependency 11-tool read-only Model Context Protocol gateway (stdio, Streamable HTTP, Cloudflare Workers) for grounded AI reasoning.",
-      "shortSi": "මුළා නොවන AI තර්කනය සඳහා මෙවලම් 11කින් යුත් කියවීමට පමණක් වන Model Context Protocol (MCP) ද්වාරය.",
-      "metrics": ["11 MCP Tools", "Streamable HTTP", "Zero API Key"],
+      "shortEn": "Read-only federation with 25 existing tools and three Mahāvaṃsa tools.",
+      "shortSi": "මහාවංස මෙවලම් තුනක් ඇතුළුව කියවීමට පමණක් වන මෙවලම් 28ක්.",
+      "metrics": [
+        "28 MCP tools",
+        "5 routes",
+        "No API key"
+      ],
       "hosting": "Cloudflare Workers",
       "angle": 344,
       "ring": 1
     }
   ],
   "developer": {
-    "mcpEndpoint": "https://mcp.lankaatlas.org/api/mcp",
-    "plannedMcpEndpoint": "https://mcp.lankaatlas.org/mcp",
+    "mcpEndpoint": "https://mcp.lankaatlas.org/mcp",
     "llmsTxt": "https://lankaatlas.org/llms.txt",
     "llmsFullTxt": "https://lankaatlas.org/llms-full.txt",
     "ecosystemJson": "https://lankaatlas.org/ecosystem.json",
@@ -241,6 +303,18 @@
       "dhamma:jataka/<id>",
       "dhamma:place/<id>",
       "lanka:inscription/<id>"
-    ]
+    ],
+    "mcpRoutes": {
+      "/mcp": 4,
+      "/lanka/mcp": 7,
+      "/dhamma/mcp": 11,
+      "/inscriptions/mcp": 3,
+      "/chronicles/mcp": 3
+    },
+    "aliases": {
+      "/api/mcp": "/lanka/mcp"
+    },
+    "workspace": "https://research.lankaatlas.org/workspace",
+    "hydro": "https://research.lankaatlas.org/hydro"
   }
 }
