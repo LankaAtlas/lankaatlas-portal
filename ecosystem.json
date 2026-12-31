@@ -53,7 +53,7 @@
       "nameSi": "ලංකා ඇට්ලස් ප්‍රධාන වේදිකාව",
       "shortEn": "Unified gateway to Sri Lankan knowledge, history, Dhamma texts, geography, and AI research.",
       "shortSi": "ශ්‍රී ලංකාවේ දැනුම, ඉතිහාසය, ධර්ම ග්‍රන්ථ, භූගෝල විද්‍යාව සහ AI පර්යේෂණ එක් කරන ප්‍රධාන ද්වාරය.",
-      "metrics": ["10 Public Domains", "Bilingual EN/SI", "Cloudflare Edge"],
+      "metrics": ["11 Public Domains", "Bilingual EN/SI", "Cloudflare Edge"],
       "hosting": "Cloudflare Workers",
       "angle": 0,
       "ring": 0
@@ -107,6 +107,23 @@
       "metrics": ["550 Jātakas", "48-Stop Thread", "Puskola UI"],
       "hosting": "Cloudflare Workers",
       "angle": 92,
+      "ring": 1
+    },
+    {
+      "id": "puredhamma",
+      "domain": "puredhamma.lankaatlas.org",
+      "url": "https://puredhamma.lankaatlas.org/",
+      "liveUrl": "https://puredhamma.lankaatlas.org/",
+      "repo": "https://github.com/DhammaAtlas/puredhamma-cosmos",
+      "category": "dhamma",
+      "status": "live",
+      "nameEn": "PureDhamma Cosmos",
+      "nameSi": "පියුර්ධම්ම කොස්මොස්",
+      "shortEn": "Interactive 3D/2D knowledge cosmos and scholarly reader for PureDhamma.net English essays, cross-linked with SuttaCentral and DhammaAtlas.",
+      "shortSi": "PureDhamma.net ඉංග්‍රීසි ධර්ම ලිපි සඳහා SuttaCentral සහ DhammaAtlas සමඟ සම්බන්ධිත 3D/2D දැනුම් ජාලය සහ කියවනය.",
+      "metrics": ["3D/2D Cosmos", "Study Pathways", "SuttaCross-Links"],
+      "hosting": "Cloudflare Workers",
+      "angle": 128,
       "ring": 1
     },
     {
@@ -198,7 +215,7 @@
       "id": "mcp",
       "domain": "mcp.lankaatlas.org",
       "url": "https://mcp.lankaatlas.org/",
-      "liveUrl": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp",
+      "liveUrl": "https://mcp.lankaatlas.org/healthz",
       "repo": "https://github.com/DhammaAtlas/dhamma-research-mcp",
       "category": "platform",
       "status": "live",
@@ -213,8 +230,8 @@
     }
   ],
   "developer": {
-    "mcpEndpoint": "https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp",
-    "plannedMcpEndpoint": "https://mcp.lankaatlas.org/api/mcp",
+    "mcpEndpoint": "https://mcp.lankaatlas.org/api/mcp",
+    "plannedMcpEndpoint": "https://mcp.lankaatlas.org/mcp",
     "llmsTxt": "https://lankaatlas.org/llms.txt",
     "ecosystemJson": "https://lankaatlas.org/ecosystem.json",
     "urnExamples": [

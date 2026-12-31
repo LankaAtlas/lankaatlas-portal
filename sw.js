@@ -1,4 +1,4 @@
-const CACHE_NAME = "lankaatlas-portal-v3";
+const CACHE_NAME = "lankaatlas-portal-v4";
 const PRECACHE_ASSETS = [
   "/",
   "/index.html",
