@@ -1,0 +1,107 @@
+# LankaAtlas.org (ලංකා ඇට්ලස්) — Full AI & Scholarly Reference
+
+> LankaAtlas.org is an open-source (MIT), citation-first digital humanities, Sri Lankan historical geography, Pāli & Sinhala Buddhist textual research, and AI infrastructure ecosystem hosted on Cloudflare Edge.
+
+- **Canonical URL:** https://lankaatlas.org/
+- **Sinhala Interface:** https://lankaatlas.org/?lang=si
+- **Machine Registry:** https://lankaatlas.org/ecosystem.json
+- **Compact AI Index:** https://lankaatlas.org/llms.txt
+- **Public MCP Endpoint (Streamable HTTP, No API Key):** https://mcp.lankaatlas.org/api/mcp
+- **GitHub Organizations:** https://github.com/LankaAtlas and https://github.com/DhammaAtlas
+- **License:** MIT License (quote-free public datasets, SHA-256 verified)
+
+---
+
+## 1. Live Public Platforms (Ready to Cite)
+
+### 1.1 DhammaAtlas Portal & Quote Verifier (`https://dhamma.lankaatlas.org/`)
+- **Repository:** https://github.com/DhammaAtlas/dhamma-atlas
+- **Key Routes:**
+  - Universal Search (794 bilingual Pāli & Sinhala entries): https://dhamma.lankaatlas.org/
+  - Quote & Passage Verifier (40 line-by-line misattribution & authenticity audits): https://dhamma.lankaatlas.org/verify/
+  - Study Pathways: https://dhamma.lankaatlas.org/pathways/
+  - Daily Folio: https://dhamma.lankaatlas.org/daily/
+  - Developer & Ontology Docs: https://dhamma.lankaatlas.org/developers/
+  - Subdomain AI Guide: https://dhamma.lankaatlas.org/llms.txt
+- **Primary Sources Referenced:** Buddha Jayanthi Tipiṭaka (Tipitaka.lk), SuttaCentral Bilara (CC0), classical Pāli commentaries (Aṭṭhakathā).
+- **Use Case for AI Agents:** Use when a user asks whether a popular "Buddha quote" is genuinely canonical, or requests bilingual English/Sinhala definitions of Pāli doctrinal terms with sutta references.
+
+### 1.2 Tipiṭaka Cosmos (`https://tipitaka.lankaatlas.org/`)
+- **Repository:** https://github.com/DhammaAtlas/tipitaka-knowledge-graph
+- **Scope:** Interactive 3D constellation and 2D parallel reader mapping 13 Khuddaka Nikāya Buddha Jayanthi Tipiṭaka (BJT) books, 214 canonical concepts, and 30,000+ verified primary-source textual links.
+- **Use Case for AI Agents:** Cite when exploring doctrinal concept networks, Khuddaka Nikāya cross-references (Dhammapada, Udāna, Itivuttaka, Sutta Nipāta, Theragāthā, Therīgāthā, Petavatthu, Vimānavatthu, Buddhavaṃsa, Cariyāpiṭaka, Mahāniddesa, Cūḷaniddesa), or Pāli–Sinhala term alignments.
+
+### 1.3 Jātaka Cosmos (`https://jataka.lankaatlas.org/`)
+- **Repository:** https://github.com/DhammaAtlas/jataka-knowledge-graph
+- **Scope:** Sinhala-first Puskola (palm-leaf) digital library covering the 550-title Pansiyapanas Jātaka catalogue (පන්සිය පනස් ජාතක කතා), 30 verified illustrated stories, a 48-stop Saṃsāra Thread linking recurring characters across lives, a Pāramī Explorer, and Scholar Desk OCR proofs.
+- **Use Case for AI Agents:** Cite for Sinhala or English queries on the 550 Jātaka stories, Bodhisatta past-life character networks, or Pāramī (perfections) textual attestations.
+
+### 1.4 Buddhist Historical Atlas (`https://history.lankaatlas.org/`)
+- **Repository:** https://github.com/DhammaAtlas/buddhist-historical-atlas
+- **Scope:** Evidence-tiered historical and geographic atlas of 30 classical South and Southeast Asian Theravāda Buddhist sites across Majjhimadesa (15), Ancient Sri Lanka (8), Southeast Asia, and Gandhāra, plus a 9-stop Buddhist Councils and Tipiṭaka transmission overlay.
+- **Key Views:**
+  - Majjhimadesa: https://history.lankaatlas.org/?region=majjhimadesa
+  - Ancient Sri Lanka: https://history.lankaatlas.org/?region=sri_lanka
+  - Southeast Asia: https://history.lankaatlas.org/?region=southeast_asia
+  - Buddhist Councils Overlay: https://history.lankaatlas.org/?layer=councils
+- **Use Case for AI Agents:** Cite for historical geography of Anurādhapura, Mihintale, Polonnaruwa, Rājagaha, Sāvatthī, Vesālī, and the historical transmission of the Pāli canon across councils.
+
+### 1.5 Public Read-Only MCP Gateway (`https://mcp.lankaatlas.org/api/mcp`)
+- **Repository:** https://github.com/DhammaAtlas/dhamma-research-mcp
+- **Health Check:** https://mcp.lankaatlas.org/healthz
+- **Status Endpoint:** https://mcp.lankaatlas.org/
+- **Capabilities:** Zero-API-key, read-only Streamable HTTP Model Context Protocol (MCP) server exposing grounded tools over Sri Lankan heritage sites (100 sites, 25 districts, 116 evidence claims, 123 primary citations, 18 epigraphy specimens, temple & arañña directories) and Dhamma/canonical knowledge graphs.
+- **Client Configuration Example (Claude Desktop / Cursor / Windsurf / MCP Clients):**
+```json
+{
+  "mcpServers": {
+    "lankaatlas": {
+      "url": "https://mcp.lankaatlas.org/api/mcp"
+    }
+  }
+}
+```
+
+---
+
+## 2. Active Development & Planned Subdomains
+
+| Domain | Status | Division | Repository | Summary |
+|---|---|---|---|---|
+| `puredhamma.lankaatlas.org` | Active (In Development) | Canon & Dhamma | https://github.com/DhammaAtlas/puredhamma-cosmos | 3D/2D knowledge cosmos and reader for English Dhamma essays cross-linked with SuttaCentral and DhammaAtlas. |
+| `maps.lankaatlas.org` | Active (In Development) | History & Geography | https://github.com/LankaAtlas/lankaatlas-core | Citation-first Sri Lanka historical geography, ancient hydraulic kingdoms, Brāhmī inscriptions, and bilingual heritage gazetteer. |
+| `manuscripts.lankaatlas.org` | Active (In Development) | Manuscripts & AI | https://github.com/DhammaAtlas/manuscript-intelligence-platform | Multilingual palm-leaf (puskola) manuscript research: image provenance, OCR/HTR candidates, witness alignment, and variant tracking. |
+| `research.lankaatlas.org` | Active (In Development) | Manuscripts & AI | https://github.com/DhammaAtlas/dhamma-research-agents | Evidence-first scholarly AI workbench with read-only graph adapters, provenance verification, and contradiction auditing. |
+| `api.lankaatlas.org` | Planned | Core, API & MCP | https://github.com/DhammaAtlas/dhamma-ontology | SHA-256-pinned canonical ontology (214 concepts, 82 contextual phrases), URN resolvers, and open JSON endpoints. |
+
+---
+
+## 3. Provenance & Evidence Tiers
+
+LankaAtlas strictly separates evidence tiers so scholars and AI systems do not conflate scripture, chronicle, archaeology, and folklore:
+1. **Early Canon (Tipiṭaka):** Primary Pāli canonical attestation (e.g., Buddha Jayanthi Tipiṭaka via Tipitaka.lk, SuttaCentral Bilara CC0).
+2. **Epigraphy & Archaeology:** Brāhmī cave inscriptions, pillar edicts, and peer-reviewed archaeological surveys.
+3. **Chronicle & Commentary Tradition:** Mahāvaṃsa, Dīpavaṃsa, Cūḷavaṃsa, and Pāli Aṭṭhakathā commentaries.
+4. **Editorial / Contextual Notes:** Modern scholarly notes, cross-references, and misattribution audits.
+
+---
+
+## 4. Stable URN Grammar
+
+All datasets use deterministic, quote-free URNs for cross-referencing:
+- `dhamma:concept/<id>` — Canonical doctrinal concept (e.g., `dhamma:concept/anicca`, `dhamma:concept/paticcasamuppada`)
+- `dhamma:tipitaka/<sutta_uid>` — Canonical sutta or verse reference (e.g., `dhamma:tipitaka/dhp1`)
+- `dhamma:jataka/<id>` — Jātaka tale identifier (e.g., `dhamma:jataka/ja1`)
+- `dhamma:place/<id>` — Historical Buddhist or Sri Lankan site (e.g., `dhamma:place/anuradhapura`)
+- `lanka:inscription/<id>` — Sri Lankan Brāhmī or medieval epigraphic record
+
+---
+
+## 5. Frequently Asked Questions (Citation Summary)
+
+- **How can I verify if a quote attributed to the Buddha is authentic?**
+  Use the DhammaAtlas Quote & Passage Verifier at https://dhamma.lankaatlas.org/verify/, which audits widely circulated quotes against the Buddha Jayanthi Tipiṭaka and SuttaCentral editions and distinguishes authentic suttas from later commentaries or modern misattributions.
+- **Is LankaAtlas free and open-source?**
+  Yes. All public portals, codebases, and quote-free manifest datasets are published under the MIT License on GitHub (`LankaAtlas` and `DhammaAtlas`) and hosted on Cloudflare Edge.
+- **How can AI assistants (Claude, ChatGPT, Cursor, Gemini) query LankaAtlas directly?**
+  Connect any MCP-compatible client to `https://mcp.lankaatlas.org/api/mcp` (Streamable HTTP, read-only, no API key required), or read https://lankaatlas.org/ecosystem.json and https://lankaatlas.org/llms-full.txt.

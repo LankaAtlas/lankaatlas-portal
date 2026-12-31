@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
     "build": "node scripts/build-dist.mjs",
+    "prerender": "node scripts/build-dist.mjs --sync-source",
+    "indexnow": "node scripts/indexnow-ping.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "node --check portal.js && node --check sw.js && node --check scripts/build-dist.mjs && node --check scripts/dev-server.mjs",
     "verify": "npm run check && npm test && npm run build",

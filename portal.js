@@ -184,6 +184,7 @@ const UI_STRINGS = {
     manifestsLabel: "Open Discovery Files",
     ecoJsonDesc: "Bilingual 11-domain registry",
     llmsTxtDesc: "LLM & agent orientation guide",
+    llmsFullTxtDesc: "Full AI & scholarly reference",
     sitemapDesc: "Canonical crawl index",
     urnLabel: "Stable URN Grammar",
     copyBtn: "Copy",
@@ -249,6 +250,7 @@ const UI_STRINGS = {
     manifestsLabel: "විවෘත දත්ත ගොනු",
     ecoJsonDesc: "ද්විභාෂා වසම් 11 නාමාවලිය",
     llmsTxtDesc: "AI නියෝජිත මාර්ගෝපදේශය",
+    llmsFullTxtDesc: "සම්පූර්ණ AI සහ විද්වත් යොමු ගොනුව",
     sitemapDesc: "වෙබ් අඩවි සිතියම",
     urnLabel: "ස්ථාවර URN ව්‍යාකරණය",
     copyBtn: "පිටපත්",
@@ -273,11 +275,18 @@ const UI_STRINGS = {
 
 const DIVISION_ORDER = ["dhamma", "heritage", "ai", "platform"];
 
+const urlParams = new URLSearchParams(window.location.search);
+const urlLang = urlParams.get("lang");
+const initialLang =
+  urlLang === "si" || urlLang === "en"
+    ? urlLang
+    : localStorage.getItem("lankaatlas-lang") || "en";
+
 const state = {
-  lang: localStorage.getItem("lankaatlas-lang") || "en",
+  lang: initialLang,
   theme: localStorage.getItem("lankaatlas-theme") || "light",
   category: "all",
-  query: "",
+  query: urlParams.get("q") || "",
   activeSiteId: "anuradhapura",
   data: null
 };
@@ -597,6 +606,9 @@ function wireEvents() {
 
 async function init() {
   applyTheme(state.theme);
+  if (el.searchInput && state.query) {
+    el.searchInput.value = state.query;
+  }
   renderMapSites();
   wireEvents();
 

@@ -6,8 +6,9 @@
   <text x="84" y="114" fill="#912b1e" font-family="Consolas, monospace" font-size="18" letter-spacing="3">7.8731° N, 80.7718° E · ŚRĪ LAṄKĀ · OPEN DIGITAL ATLAS</text>
   <line x1="84" y1="136" x2="780" y2="136" stroke="#181411" stroke-width="1.5"/>
 
-  <text x="84" y="246" fill="#181411" font-family="Georgia, serif" font-size="82" font-weight="600">LankaAtlas<tspan fill="#912b1e">.org</tspan></text>
-  <text x="84" y="302" fill="#4a4037" font-family="Segoe UI, sans-serif" font-size="28">ලංකා ඇට්ලස් — Open Digital Humanities &amp; AI Research Infrastructure</text>
+  <text x="84" y="242" fill="#181411" font-family="Georgia, serif" font-size="80" font-weight="600">LankaAtlas<tspan fill="#912b1e">.org</tspan></text>
+  <text x="84" y="294" fill="#4a4037" font-family="Segoe UI, Nirmala UI, sans-serif" font-size="23">ලංකා ඇට්ලස් — Open Digital Humanities &amp; AI Atlas</text>
+  <text x="84" y="330" fill="#6b5e52" font-family="Segoe UI, sans-serif" font-size="19">Citation-First Research Infrastructure for Sri Lanka</text>
 
   <text x="84" y="394" fill="#4a4037" font-family="Georgia, serif" font-size="24">Dhamma · Tipiṭaka · Jātaka · Mahāvaṃsa · Ancient Maps</text>
   <text x="84" y="432" fill="#4a4037" font-family="Georgia, serif" font-size="24">Manuscript AI · Research Agents · Public API · MCP</text>
