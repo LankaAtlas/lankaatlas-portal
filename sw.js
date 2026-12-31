@@ -1,4 +1,4 @@
-const CACHE_NAME = "lankaatlas-portal-v4";
+const CACHE_NAME = "lankaatlas-portal-v5";
 const PRECACHE_ASSETS = [
   "/",
   "/index.html",
@@ -6,9 +6,11 @@ const PRECACHE_ASSETS = [
   "/portal.js",
   "/ecosystem.json",
   "/icon.svg",
+  "/og-card.png",
   "/og-card.svg",
   "/manifest.webmanifest",
-  "/llms.txt"
+  "/llms.txt",
+  "/llms-full.txt"
 ];
 
 self.addEventListener("install", (event) => {

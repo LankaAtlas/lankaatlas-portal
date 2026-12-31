@@ -7,19 +7,30 @@
   <meta name="description" content="LankaAtlas.org is an open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure project for Sri Lanka." />
   <meta name="theme-color" content="#f6f1e7" />
   <link rel="canonical" href="https://lankaatlas.org/" />
+  <link rel="alternate" hreflang="en" href="https://lankaatlas.org/" />
+  <link rel="alternate" hreflang="si" href="https://lankaatlas.org/?lang=si" />
+  <link rel="alternate" hreflang="x-default" href="https://lankaatlas.org/" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="manifest" href="/manifest.webmanifest" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LankaAtlas.org" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="si_LK" />
   <meta property="og:url" content="https://lankaatlas.org/" />
-  <meta property="og:title" content="LankaAtlas.org · ලංකා ඇට්ලස්" />
-  <meta property="og:description" content="Open, citation-first digital atlas of Sri Lankan textual, historical, geographic, and AI research." />
-  <meta property="og:image" content="https://lankaatlas.org/og-card.svg" />
+  <meta property="og:title" content="LankaAtlas.org · ලංකා ඇට්ලස් — Open Digital Atlas of Sri Lankan Knowledge" />
+  <meta property="og:description" content="Open, citation-first digital atlas of Sri Lankan textual, historical, geographic, and AI research — unifying DhammaAtlas, Tipiṭaka Cosmos, Jātaka Cosmos, Historical Atlas, and Public MCP." />
+  <meta property="og:image" content="https://lankaatlas.org/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LankaAtlas.org (ලංකා ඇට්ලස්) — Open Digital Humanities & AI Research Infrastructure for Sri Lanka" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LankaAtlas.org · ලංකා ඇට්ලස්" />
   <meta name="twitter:description" content="Open, citation-first digital atlas of Sri Lankan textual, historical, geographic, and AI research." />
-  <meta name="twitter:image" content="https://lankaatlas.org/og-card.svg" />
+  <meta name="twitter:image" content="https://lankaatlas.org/og-card.png" />
+  <meta name="twitter:image:alt" content="LankaAtlas.org (ලංකා ඇට්ලස්) — Open Digital Humanities & AI Research Infrastructure for Sri Lanka" />
 
   <!-- Typography: Editorial Serif + Sinhala Serif/Sans + Crisp Monospace -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,16 +42,139 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "LankaAtlas",
-    "alternateName": "ලංකා ඇට්ලස්",
-    "url": "https://lankaatlas.org/",
-    "logo": "https://lankaatlas.org/icon.svg",
-    "sameAs": [
-      "https://github.com/LankaAtlas",
-      "https://github.com/DhammaAtlas"
-    ],
-    "description": "Open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure for Sri Lanka."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://lankaatlas.org/#organization",
+        "name": "LankaAtlas",
+        "alternateName": "ලංකා ඇට්ලස්",
+        "url": "https://lankaatlas.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://lankaatlas.org/og-card.png",
+          "width": 1200,
+          "height": 630
+        },
+        "sameAs": [
+          "https://github.com/LankaAtlas",
+          "https://github.com/DhammaAtlas"
+        ],
+        "description": "Open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure for Sri Lanka."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://lankaatlas.org/#website",
+        "url": "https://lankaatlas.org/",
+        "name": "LankaAtlas.org · ලංකා ඇට්ලස්",
+        "inLanguage": ["en", "si"],
+        "publisher": { "@id": "https://lankaatlas.org/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://lankaatlas.org/?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "DataCatalog",
+        "@id": "https://lankaatlas.org/#catalog",
+        "name": "LankaAtlas Open Knowledge & Dhamma Research Catalog",
+        "description": "Quote-free, SHA-256 verified open datasets covering Pāli and Sinhala Buddhist canons, 550 Jātaka stories, Sri Lankan historical geography, Brāhmī epigraphy, and read-only MCP endpoints.",
+        "url": "https://lankaatlas.org/ecosystem.json",
+        "license": "https://opensource.org/licenses/MIT",
+        "inLanguage": ["en", "si", "pi"],
+        "creator": { "@id": "https://lankaatlas.org/#organization" },
+        "dataset": [
+          {
+            "@type": "Dataset",
+            "name": "DhammaAtlas Bilingual Archive & Quote Verifier",
+            "url": "https://dhamma.lankaatlas.org/",
+            "description": "794 bilingual Pāli and Sinhala entries and 40 line-by-line Buddha quote authenticity audits grounded in Buddha Jayanthi Tipiṭaka and SuttaCentral.",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "Dataset",
+            "name": "Tipiṭaka Cosmos Knowledge Graph",
+            "url": "https://tipitaka.lankaatlas.org/",
+            "description": "Interactive knowledge graph mapping 13 Khuddaka Nikāya BJT books, 214 canonical concepts, and 30,000+ primary-source textual links.",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "Dataset",
+            "name": "Jātaka Cosmos (550 Sinhala Jātaka Catalogue)",
+            "url": "https://jataka.lankaatlas.org/",
+            "description": "Sinhala-first Puskola library uniting the 550-title Pansiyapanas Jātaka catalogue, 30 verified illustrated stories, and the 48-stop Saṃsāra Thread.",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "Dataset",
+            "name": "Buddhist Historical Atlas",
+            "url": "https://history.lankaatlas.org/",
+            "description": "Evidence-tiered historical geography of 30 classical South and Southeast Asian Theravāda sites and a 9-stop Buddhist Councils transmission overlay.",
+            "license": "https://opensource.org/licenses/MIT"
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://lankaatlas.org/#directory",
+        "name": "LankaAtlas.org Public Ecosystem Domains",
+        "numberOfItems": 11,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "LankaAtlas Main Platform", "url": "https://lankaatlas.org/" },
+          { "@type": "ListItem", "position": 2, "name": "DhammaAtlas & Quote Verifier", "url": "https://dhamma.lankaatlas.org/" },
+          { "@type": "ListItem", "position": 3, "name": "Tipiṭaka Cosmos", "url": "https://tipitaka.lankaatlas.org/" },
+          { "@type": "ListItem", "position": 4, "name": "Jātaka Cosmos", "url": "https://jataka.lankaatlas.org/" },
+          { "@type": "ListItem", "position": 5, "name": "PureDhamma Cosmos", "url": "https://github.com/DhammaAtlas/puredhamma-cosmos" },
+          { "@type": "ListItem", "position": 6, "name": "Buddhist Historical Atlas (Mahāvaṃsa & Chronicles)", "url": "https://history.lankaatlas.org/" },
+          { "@type": "ListItem", "position": 7, "name": "Ancient Geography & Maps", "url": "https://github.com/LankaAtlas/inscription-knowledge-graph" },
+          { "@type": "ListItem", "position": 8, "name": "Manuscript AI", "url": "https://github.com/DhammaAtlas/manuscript-intelligence-platform" },
+          { "@type": "ListItem", "position": 9, "name": "AI Research Agents", "url": "https://github.com/DhammaAtlas/dhamma-research-agents" },
+          { "@type": "ListItem", "position": 10, "name": "Public Open API & Ontology", "url": "https://dhamma.lankaatlas.org/developers/" },
+          { "@type": "ListItem", "position": 11, "name": "Public Read-Only MCP Gateway", "url": "https://mcp.lankaatlas.org/api/mcp" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://lankaatlas.org/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is LankaAtlas.org?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LankaAtlas.org (ලංකා ඇට්ලස්) is an open-source, citation-first digital humanities, Sri Lankan historical geography, Pāli and Sinhala Buddhist textual research, and AI infrastructure ecosystem hosted on Cloudflare Edge under the MIT License."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I verify whether a quote attributed to the Buddha is authentic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the DhammaAtlas Quote & Passage Verifier at https://dhamma.lankaatlas.org/verify/, which checks widely circulated quotes line-by-line against the Buddha Jayanthi Tipiṭaka (Tipitaka.lk) and SuttaCentral editions to separate canonical scripture from commentaries and misattributions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can AI agents like Claude, ChatGPT, or Cursor query LankaAtlas data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Connect any Model Context Protocol (MCP) client to the free, read-only Streamable HTTP endpoint at https://mcp.lankaatlas.org/api/mcp (no API key required), or ingest https://lankaatlas.org/llms-full.txt and https://lankaatlas.org/ecosystem.json."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are LankaAtlas datasets free to use and cite?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All public codebases and quote-free manifest datasets are released under the MIT License, pinned with SHA-256 hashes, and linked directly to authoritative primary editions."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -235,13 +369,167 @@
 
         <div class="directory-toolbar">
           <div class="division-tabs" id="divisionTabs" role="tablist" aria-label="Filter by scholarly division">
-            <!-- Hydrated by portal.js -->
+            <!-- PRERENDER:TABS:START --><button type="button" class="division-tab" role="tab" aria-selected="true">All Domains</button><button type="button" class="division-tab" role="tab" aria-selected="false">Canon &amp; Dhamma</button><button type="button" class="division-tab" role="tab" aria-selected="false">History &amp; Geography</button><button type="button" class="division-tab" role="tab" aria-selected="false">Manuscripts &amp; AI</button><button type="button" class="division-tab" role="tab" aria-selected="false">Core, API &amp; MCP</button><!-- PRERENDER:TABS:END -->
           </div>
-          <p class="directory-count" id="resultsMeta" aria-live="polite"></p>
+          <p class="directory-count" id="resultsMeta" aria-live="polite"><!-- PRERENDER:COUNT:START -->11 of 11 entries<!-- PRERENDER:COUNT:END --></p>
         </div>
 
         <div class="ledger-container" id="ledgerContainer">
-          <!-- Hydrated by portal.js -->
+          <!-- PRERENDER:LEDGER:START --><div class="ledger-group">
+      <h3 class="ledger-group-title">I. Canonical &amp; Dhamma Archives</h3>
+      <div class="ledger-list"><article class="ledger-row">
+          <div><a class="ledger-domain" href="https://dhamma.lankaatlas.org/" target="_blank" rel="noopener noreferrer">dhamma.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">DhammaAtlas <span lang="si">· ධම්ම ඇට්ලස්</span></h4>
+            <p class="ledger-desc">Bilingual archival portal with 794-entry universal search, 40-entry Quote &amp; Passage Verifier, Study Pathways, and Daily Folio.</p>
+            <div class="ledger-scope">794 Entries · 40 Verifier Audits · PWA</div>
+          </div>
+          <div><span class="status-indicator status-live"><span class="status-dot" aria-hidden="true"></span><span>Live</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://dhamma.lankaatlas.org/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/DhammaAtlas/dhamma-atlas" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+<article class="ledger-row">
+          <div><a class="ledger-domain" href="https://tipitaka.lankaatlas.org/" target="_blank" rel="noopener noreferrer">tipitaka.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">Tipiṭaka Cosmos <span lang="si">· ත්‍රිපිටක කොස්මොස්</span></h4>
+            <p class="ledger-desc">Interactive 3D constellation and 2D reader mapping 13 Khuddaka Nikāya BJT books, 214 canonical concepts, and 30,000+ verified links.</p>
+            <div class="ledger-scope">214 Concepts · 30,000+ Links · 3D/2D Graph</div>
+          </div>
+          <div><span class="status-indicator status-live"><span class="status-dot" aria-hidden="true"></span><span>Live</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://tipitaka.lankaatlas.org/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/DhammaAtlas/tipitaka-knowledge-graph" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+<article class="ledger-row">
+          <div><a class="ledger-domain" href="https://jataka.lankaatlas.org/" target="_blank" rel="noopener noreferrer">jataka.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">Jātaka Cosmos <span lang="si">· ජාතක කොස්මොස්</span></h4>
+            <p class="ledger-desc">Sinhala-first Puskola library uniting the 550-title catalogue, 30 verified illustrated stories, 48-stop Saṃsāra Thread, and Scholar Desk OCR proofs.</p>
+            <div class="ledger-scope">550 Jātakas · 48-Stop Thread · Puskola UI</div>
+          </div>
+          <div><span class="status-indicator status-live"><span class="status-dot" aria-hidden="true"></span><span>Live</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://jataka.lankaatlas.org/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/DhammaAtlas/jataka-knowledge-graph" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+<article class="ledger-row">
+          <div><a class="ledger-domain" href="https://github.com/DhammaAtlas/puredhamma-cosmos" target="_blank" rel="noopener noreferrer">puredhamma.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">PureDhamma Cosmos <span lang="si">· පියුර්ධම්ම කොස්මොස්</span></h4>
+            <p class="ledger-desc">Interactive 3D/2D knowledge cosmos and scholarly reader for PureDhamma.net English essays, cross-linked with SuttaCentral and DhammaAtlas.</p>
+            <div class="ledger-scope">3D/2D Cosmos · Study Pathways · SuttaCross-Links</div>
+          </div>
+          <div><span class="status-indicator status-active"><span class="status-dot" aria-hidden="true"></span><span>In Development</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://github.com/DhammaAtlas/puredhamma-cosmos" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/DhammaAtlas/puredhamma-cosmos" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article></div>
+    </div>
+<div class="ledger-group">
+      <h3 class="ledger-group-title">II. Chronicles &amp; Historical Geography</h3>
+      <div class="ledger-list"><article class="ledger-row">
+          <div><a class="ledger-domain" href="https://history.lankaatlas.org/" target="_blank" rel="noopener noreferrer">history.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">Mahāvaṃsa &amp; Chronicles <span lang="si">· මහාවංශය සහ වංශකථා</span></h4>
+            <p class="ledger-desc">Evidence-tiered chronicle and Buddhist Councils transmission overlay separating canonical attestation, Mahāvaṃsa tradition, and archaeology.</p>
+            <div class="ledger-scope">30 Classical Sites · 9 Council Stops · Tiered Evidence</div>
+          </div>
+          <div><span class="status-indicator status-live"><span class="status-dot" aria-hidden="true"></span><span>Live</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://history.lankaatlas.org/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/DhammaAtlas/buddhist-historical-atlas" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+<article class="ledger-row">
+          <div><a class="ledger-domain" href="https://github.com/LankaAtlas/inscription-knowledge-graph" target="_blank" rel="noopener noreferrer">maps.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">Ancient Geography &amp; Maps <span lang="si">· පුරාණ භූගෝල විද්‍යාව සහ සිතියම්</span></h4>
+            <p class="ledger-desc">Citation-first Sri Lanka historical geography, ancient hydraulic kingdoms, Brāhmī inscriptions, and heritage gazetteer.</p>
+            <div class="ledger-scope">MapLibre GL · Brāhmī Epigraphy · Bilingual Gazetteer</div>
+          </div>
+          <div><span class="status-indicator status-active"><span class="status-dot" aria-hidden="true"></span><span>In Development</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://github.com/LankaAtlas/inscription-knowledge-graph" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/LankaAtlas/lankaatlas-core" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article></div>
+    </div>
+<div class="ledger-group">
+      <h3 class="ledger-group-title">III. Manuscripts &amp; Research Intelligence</h3>
+      <div class="ledger-list"><article class="ledger-row">
+          <div><a class="ledger-domain" href="https://github.com/DhammaAtlas/manuscript-intelligence-platform" target="_blank" rel="noopener noreferrer">manuscripts.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">Manuscript AI <span lang="si">· අත්පිටපත් AI</span></h4>
+            <p class="ledger-desc">Multilingual palm-leaf &amp; Puskola manuscript research: image provenance, OCR/HTR candidates, witness alignment, and textual variants.</p>
+            <div class="ledger-scope">OCR / HTR · Witness Alignment · Variant Tracking</div>
+          </div>
+          <div><span class="status-indicator status-active"><span class="status-dot" aria-hidden="true"></span><span>In Development</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://github.com/DhammaAtlas/manuscript-intelligence-platform" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/DhammaAtlas/manuscript-intelligence-platform" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+<article class="ledger-row">
+          <div><a class="ledger-domain" href="https://github.com/DhammaAtlas/dhamma-research-agents" target="_blank" rel="noopener noreferrer">research.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">AI Research Agents <span lang="si">· AI පර්යේෂණ නියෝජිතයෝ</span></h4>
+            <p class="ledger-desc">Evidence-first scholarly AI workbench with read-only graph adapters, provenance verification, contradiction tracking, and human review.</p>
+            <div class="ledger-scope">Read-Only Adapters · Contradiction Audit · Human-in-Loop</div>
+          </div>
+          <div><span class="status-indicator status-active"><span class="status-dot" aria-hidden="true"></span><span>In Development</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://github.com/DhammaAtlas/dhamma-research-agents" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/DhammaAtlas/dhamma-research-agents" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article></div>
+    </div>
+<div class="ledger-group">
+      <h3 class="ledger-group-title">IV. Core Portal, Open API &amp; Protocol Layer</h3>
+      <div class="ledger-list"><article class="ledger-row">
+          <div><a class="ledger-domain" href="https://lankaatlas.org/" target="_blank" rel="noopener noreferrer">lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">LankaAtlas Main Platform <span lang="si">· ලංකා ඇට්ලස් ප්‍රධාන වේදිකාව</span></h4>
+            <p class="ledger-desc">Unified gateway to Sri Lankan knowledge, history, Dhamma texts, geography, and AI research.</p>
+            <div class="ledger-scope">11 Public Domains · Bilingual EN/SI · Cloudflare Edge</div>
+          </div>
+          <div><span class="status-indicator status-live"><span class="status-dot" aria-hidden="true"></span><span>Live</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://lankaatlas.org/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/LankaAtlas/lankaatlas-portal" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+<article class="ledger-row">
+          <div><a class="ledger-domain" href="https://dhamma.lankaatlas.org/developers/" target="_blank" rel="noopener noreferrer">api.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">Public Open API &amp; Ontology <span lang="si">· විවෘත API සහ සංකල්ප ව්‍යුහය</span></h4>
+            <p class="ledger-desc">SHA-256-pinned canonical ontology (214 concepts, 82 contextual phrases), URN resolvers, and open JSON endpoints for scholars and apps.</p>
+            <div class="ledger-scope">SHA-256 Pinned · JSON Schema · Stable URNs</div>
+          </div>
+          <div><span class="status-indicator status-planned"><span class="status-dot" aria-hidden="true"></span><span>Planned</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://dhamma.lankaatlas.org/developers/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/DhammaAtlas/dhamma-ontology" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article>
+<article class="ledger-row">
+          <div><a class="ledger-domain" href="https://mcp.lankaatlas.org/healthz" target="_blank" rel="noopener noreferrer">mcp.lankaatlas.org</a></div>
+          <div>
+            <h4 class="ledger-title">AI &amp; MCP Integration <span lang="si">· AI සහ MCP සම්බන්ධතාව</span></h4>
+            <p class="ledger-desc">Zero-dependency 11-tool read-only Model Context Protocol gateway (stdio, Streamable HTTP, Cloudflare Workers) for grounded AI reasoning.</p>
+            <div class="ledger-scope">11 MCP Tools · Streamable HTTP · Zero API Key</div>
+          </div>
+          <div><span class="status-indicator status-live"><span class="status-dot" aria-hidden="true"></span><span>Live</span></span></div>
+          <div class="ledger-actions">
+            <a class="editorial-link" href="https://mcp.lankaatlas.org/healthz" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <a class="editorial-link secondary" href="https://github.com/DhammaAtlas/dhamma-research-mcp" target="_blank" rel="noopener noreferrer">Source</a>
+          </div>
+        </article></div>
+    </div><!-- PRERENDER:LEDGER:END -->
         </div>
       </div>
     </section>
@@ -307,7 +595,9 @@
           </div>
 
           <dl class="standards-list" id="standardsList">
-            <!-- Hydrated by portal.js -->
+            <!-- PRERENDER:STANDARDS:START --><dt>Evidence-First Provenance</dt><dd>Every textual link, historical site, and chronicle claim carries explicit provenance tiers separating early canon, chronicle tradition, epigraphy, and editorial notes.</dd>
+<dt>Open &amp; Quote-Free Snapshots</dt><dd>Public datasets are SHA-256 pinned, quote-free, and link directly to authoritative primary editions such as Buddha Jayanthi Tipiṭaka (Tipitaka.lk) and public-domain archives.</dd>
+<dt>Zero-Hallucination AI Grounding</dt><dd>Machine-readable manifests, stable URNs, and read-only MCP servers allow AI agents to verify passages, inscriptions, and places against primary records.</dd><!-- PRERENDER:STANDARDS:END -->
           </dl>
         </div>
 
@@ -340,6 +630,7 @@
             <ul class="manifest-list">
               <li><a href="/ecosystem.json" target="_blank" rel="noopener noreferrer"><code>/ecosystem.json</code> — <span data-i18n="ecoJsonDesc">Bilingual 11-domain registry</span> ↗</a></li>
               <li><a href="/llms.txt" target="_blank" rel="noopener noreferrer"><code>/llms.txt</code> — <span data-i18n="llmsTxtDesc">LLM &amp; agent orientation guide</span> ↗</a></li>
+              <li><a href="/llms-full.txt" target="_blank" rel="noopener noreferrer"><code>/llms-full.txt</code> — <span data-i18n="llmsFullTxtDesc">Full AI &amp; scholarly reference</span> ↗</a></li>
               <li><a href="/sitemap.xml" target="_blank" rel="noopener noreferrer"><code>/sitemap.xml</code> — <span data-i18n="sitemapDesc">Canonical crawl index</span> ↗</a></li>
             </ul>
           </div>
@@ -347,7 +638,7 @@
           <div class="spec-block">
             <span class="spec-label" data-i18n="urnLabel">Stable URN Grammar</span>
             <div class="urn-inline-list" id="urnList">
-              <!-- Hydrated by portal.js -->
+              <!-- PRERENDER:URNS:START --><code>dhamma:concept/&lt;id&gt;</code><code>dhamma:tipitaka/&lt;sutta_uid&gt;</code><code>dhamma:jataka/&lt;id&gt;</code><code>dhamma:place/&lt;id&gt;</code><code>lanka:inscription/&lt;id&gt;</code><!-- PRERENDER:URNS:END -->
             </div>
           </div>
         </div>
@@ -370,6 +661,7 @@
         <a href="https://github.com/LankaAtlas/lankaatlas-portal" target="_blank" rel="noopener noreferrer">Portal Source</a>
         <a href="/ecosystem.json">ecosystem.json</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
       </nav>
     </div>
   </footer>
