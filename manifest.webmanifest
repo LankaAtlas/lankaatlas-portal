@@ -4,8 +4,8 @@
   "description": "Open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure for Sri Lanka.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#140f0c",
-  "theme_color": "#140f0c",
+  "background_color": "#f6f1e7",
+  "theme_color": "#f6f1e7",
   "icons": [
     {
       "src": "/icon.svg",

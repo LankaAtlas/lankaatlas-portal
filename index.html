@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LankaAtlas.org · ලංකා ඇට්ලස් — Open Digital Humanities &amp; AI Research Ecosystem</title>
-  <meta name="description" content="LankaAtlas.org unites Sri Lankan Buddhist canonical texts, Mahāvaṃsa chronicles, ancient historical geography, palm-leaf manuscript AI, and zero-hallucination MCP research agents under one open domain." />
-  <meta name="theme-color" content="#140f0c" />
+  <title>LankaAtlas.org · ලංකා ඇට්ලස් — Open Digital Atlas of Sri Lankan Knowledge</title>
+  <meta name="description" content="LankaAtlas.org is an open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure project for Sri Lanka." />
+  <meta name="theme-color" content="#f6f1e7" />
   <link rel="canonical" href="https://lankaatlas.org/" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -14,17 +14,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lankaatlas.org/" />
   <meta property="og:title" content="LankaAtlas.org · ලංකා ඇට්ලස්" />
-  <meta property="og:description" content="One domain. Eleven open digital humanities, historical geography, and AI research pillars for Sri Lanka." />
+  <meta property="og:description" content="Open, citation-first digital atlas of Sri Lankan textual, historical, geographic, and AI research." />
   <meta property="og:image" content="https://lankaatlas.org/og-card.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LankaAtlas.org · ලංකා ඇට්ලස්" />
-  <meta name="twitter:description" content="Open, citation-first digital humanities, historical geography, and AI research infrastructure for Sri Lanka." />
+  <meta name="twitter:description" content="Open, citation-first digital atlas of Sri Lankan textual, historical, geographic, and AI research." />
   <meta name="twitter:image" content="https://lankaatlas.org/og-card.svg" />
 
-  <!-- Typography -->
+  <!-- Typography: Editorial Serif + Sinhala Serif/Sans + Crisp Monospace -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+Sinhala:wght@400;500;600&family=Noto+Serif+Sinhala:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/styles.css" />
 
@@ -45,245 +45,309 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#ecosystem">Skip to ecosystem</a>
+  <a class="skip-link" href="#directory">Skip to atlas directory</a>
 
-  <!-- Top Navigation -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="LankaAtlas Home">
-        <img src="/icon.svg" alt="" width="36" height="36" class="brand-mark" />
-        <div class="brand-text">
-          <span class="brand-title">LankaAtlas<span class="brand-tld">.org</span></span>
-          <span class="brand-sub" data-i18n="brandSub">ලංකා ඇට්ලස්</span>
+  <!-- Archival Utility Bar -->
+  <div class="utility-bar">
+    <div class="wrap utility-inner">
+      <div class="utility-meta">
+        <span>7.8731° N, 80.7718° E</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span data-i18n="utilityLocation">Śrī Laṅkā · Open Research Archive</span>
+      </div>
+      <div class="utility-controls">
+        <div class="segmented-text" role="group" aria-label="Language">
+          <button type="button" id="langEn" class="seg-btn" aria-pressed="true">English</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button type="button" id="langSi" class="seg-btn" aria-pressed="false">සිංහල</button>
+        </div>
+        <span class="sep" aria-hidden="true">|</span>
+        <button type="button" id="themeToggle" class="text-control" aria-label="Switch paper and ink theme">
+          <span id="themeLabel">Nocturnal</span>
+        </button>
+        <span class="sep" aria-hidden="true">|</span>
+        <a class="text-control" href="https://github.com/LankaAtlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Masthead -->
+  <header class="masthead" id="top">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="#top">
+        <img src="/icon.svg" alt="" width="34" height="34" class="wordmark-seal" />
+        <div class="wordmark-stack">
+          <span class="wordmark-main">LankaAtlas<span class="wordmark-tld">.org</span></span>
+          <span class="wordmark-si" data-i18n="brandSub">ලංකා ඇට්ලස්</span>
         </div>
       </a>
 
-      <nav class="primary-nav" aria-label="Primary navigation">
-        <a href="#ecosystem" data-i18n="navEcosystem">Ecosystem</a>
-        <a href="#constellation" data-i18n="navAtlas">Constellation</a>
-        <a href="#architecture" data-i18n="navArchitecture">Domain Map</a>
-        <a href="#principles" data-i18n="navPrinciples">Standards</a>
-        <a href="#developers" data-i18n="navDevelopers">AI &amp; MCP</a>
+      <nav class="masthead-nav" aria-label="Primary navigation">
+        <a href="#directory" data-i18n="navDirectory">Atlas Directory</a>
+        <a href="#reading-room" data-i18n="navReadingRoom">Reading Room</a>
+        <a href="#standards" data-i18n="navStandards">Standards</a>
+        <a href="#machine-access" data-i18n="navMachine">API &amp; MCP</a>
       </nav>
-
-      <div class="header-actions">
-        <button type="button" class="pill-btn" id="langToggle" aria-label="Switch language">
-          <span class="lang-code">සිං</span>
-        </button>
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
-          <span class="theme-icon" aria-hidden="true">☀</span>
-        </button>
-        <a class="cta-sm" href="https://github.com/LankaAtlas" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-      </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span data-i18n="heroEyebrow">Open Knowledge Infrastructure · Sri Lanka</span>
-          </div>
-
-          <h1 class="hero-title">
-            <span data-i18n="heroTitleLine1">One Domain.</span>
-            <span class="gold-accent" data-i18n="heroTitleLine2">An Entire Knowledge Cosmos.</span>
+    <!-- Asymmetric Editorial Hero + Cartographic Plate -->
+    <section class="hero-plate">
+      <div class="wrap hero-grid">
+        <div class="hero-editorial">
+          <p class="folio-label" data-i18n="folioLabel">Folio I · National Digital Humanities &amp; AI Infrastructure</p>
+          <h1 class="display-title" data-i18n="heroHeadline">
+            The open digital atlas of Sri Lankan textual, historical, and geographic knowledge.
           </h1>
-
-          <p class="hero-lead" data-i18n="heroLead">
-            LankaAtlas.org unites Pāli &amp; Sinhala canonical archives, Mahāvaṃsa chronicles, ancient Sri Lankan geography, palm-leaf manuscript AI, and zero-hallucination MCP research agents under one open, citation-first scholarly roof.
+          <p class="editorial-lead" data-i18n="heroLead">
+            LankaAtlas.org gathers primary Pāli and Sinhala Buddhist canons, Mahāvaṃsa chronicles, epigraphic geography, palm-leaf manuscript intelligence, and grounded Model Context Protocol (MCP) tools under one enduring open-source domain.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#ecosystem" data-i18n="heroCtaPrimary">Explore 11 Domains</a>
-            <a class="btn btn-secondary" href="#developers" data-i18n="heroCtaSecondary">Connect AI via MCP</a>
+          <!-- Integrated Catalogue Search -->
+          <div class="hero-search">
+            <label for="searchInput" class="search-label" data-i18n="searchLabel">Index Lookup</label>
+            <div class="search-field-wrap">
+              <input
+                type="search"
+                id="searchInput"
+                class="search-field"
+                placeholder="Filter domains — Tipiṭaka, Jātaka, Mahāvaṃsa, maps, MCP..."
+                autocomplete="off"
+              />
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            </div>
           </div>
 
-          <dl class="hero-stats" aria-label="Ecosystem metrics">
-            <div class="stat-item">
-              <dt data-i18n="statDomainsLabel">Unified Domains</dt>
-              <dd>11</dd>
+          <div class="hero-footnotes">
+            <div class="footnote-item">
+              <span class="footnote-num">11</span>
+              <span class="footnote-label" data-i18n="fnDomains">Unified *.lankaatlas.org domains</span>
             </div>
-            <div class="stat-item">
-              <dt data-i18n="statLinksLabel">Verified Links</dt>
-              <dd>30,000+</dd>
+            <div class="footnote-item">
+              <span class="footnote-num">30,000+</span>
+              <span class="footnote-label" data-i18n="fnLinks">Primary-source textual links</span>
             </div>
-            <div class="stat-item">
-              <dt data-i18n="statJatakaLabel">Jātaka Catalogue</dt>
-              <dd>550</dd>
+            <div class="footnote-item">
+              <span class="footnote-num">MIT</span>
+              <span class="footnote-label" data-i18n="fnOpen">Quote-free, SHA-256 verified</span>
             </div>
-            <div class="stat-item">
-              <dt data-i18n="statMcpLabel">Read-Only MCP Tools</dt>
-              <dd>11</dd>
+          </div>
+        </div>
+
+        <!-- Engraved-style Cartographic Plate of Sri Lanka -->
+        <figure class="map-plate" aria-label="Cartographic plate of Sri Lanka with classical heritage sites">
+          <div class="plate-header">
+            <span class="plate-title" data-i18n="plateTitle">Plate I — Śrī Laṅkā Heritage Gazetteer</span>
+            <span class="plate-coords" id="siteCoords">8.3114° N, 80.4037° E</span>
+          </div>
+
+          <div class="plate-canvas">
+            <svg id="lankaMapSvg" viewBox="0 0 360 440" role="img" aria-label="Map of Sri Lanka showing major historical and Buddhist heritage locations">
+              <defs>
+                <pattern id="graticule" width="45" height="45" patternUnits="userSpaceOnUse">
+                  <path d="M 45 0 L 0 0 0 45" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="0.75" />
+                </pattern>
+              </defs>
+
+              <!-- Fine cartographic graticule -->
+              <rect x="12" y="12" width="336" height="416" fill="url(#graticule)" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" />
+
+              <!-- Latitude / Longitude ticks -->
+              <g class="map-ticks" font-size="8.5" fill="currentColor" opacity="0.55">
+                <text x="18" y="66">9°N</text>
+                <text x="18" y="156">8°N</text>
+                <text x="18" y="246">7°N</text>
+                <text x="18" y="336">6°N</text>
+                <text x="86" y="422">80°E</text>
+                <text x="176" y="422">81°E</text>
+                <text x="266" y="422">82°E</text>
+              </g>
+
+              <!-- Refined Geographic Silhouette of Sri Lanka (true proportions) -->
+              <path
+                class="island-coast"
+                d="M 129 36
+                   C 138 33, 152 38, 156 46
+                   C 162 54, 154 66, 160 76
+                   C 168 89, 185 104, 198 119
+                   C 210 132, 222 146, 232 166
+                   C 242 186, 255 206, 266 230
+                   C 276 252, 281 278, 278 304
+                   C 275 326, 263 348, 246 364
+                   C 228 381, 204 395, 178 400
+                   C 155 404, 134 398, 120 384
+                   C 107 371, 98 350, 94 328
+                   C 90 304, 88 278, 86 252
+                   C 84 226, 84 200, 88 176
+                   C 92 152, 98 130, 102 110
+                   C 106 91, 106 72, 114 58
+                   C 118 49, 122 39, 129 36 Z"
+              />
+              <!-- Jaffna Peninsula detail -->
+              <path
+                class="island-detail"
+                d="M 118 42 C 127 32, 146 31, 155 40 C 149 48, 137 51, 126 52 Z"
+              />
+              <!-- Subtle central highlands contour -->
+              <path
+                class="highlands-contour"
+                d="M 148 258 C 168 246, 198 254, 204 278 C 209 302, 190 326, 168 324 C 146 322, 135 298, 140 276 Z"
+              />
+
+              <!-- Compass Rose (top right) -->
+              <g transform="translate(306, 56)" class="compass-rose">
+                <circle r="18" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="0.9" />
+                <path d="M 0 -22 L 3.5 -4 L 0 -7 L -3.5 -4 Z" fill="currentColor" />
+                <path d="M 0 22 L 3 4 L 0 7 L -3 4 Z" fill="currentColor" opacity="0.35" />
+                <path d="M -18 0 L 18 0" stroke="currentColor" stroke-opacity="0.3" stroke-width="0.8" />
+                <text x="0" y="-26" text-anchor="middle" font-size="8" font-weight="600" fill="currentColor">N</text>
+              </g>
+
+              <!-- Interactive Heritage Sites Layer (populated by portal.js) -->
+              <g id="mapSitesLayer"></g>
+            </svg>
+          </div>
+
+          <figcaption class="plate-caption" id="siteCaption" aria-live="polite">
+            <div class="caption-top">
+              <strong id="siteName">Anurādhapura · අනුරාධපුරය</strong>
+              <span class="caption-era" id="siteEra">4th c. BCE – 1017 CE</span>
             </div>
+            <p id="siteNote">Ancient royal capital, Mahāvihāra monastic centre, and primary repository of the Pāli Tipiṭaka written down in Sri Lanka.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section I: The Atlas Directory (Single Authoritative Ledger, Zero Duplication) -->
+    <section class="section" id="directory">
+      <div class="wrap">
+        <div class="section-header-rule">
+          <div>
+            <span class="section-numeral">I</span>
+            <h2 class="section-heading" data-i18n="dirHeading">The Atlas Directory</h2>
+          </div>
+          <p class="section-dek" data-i18n="dirDek">
+            All eleven repositories and web platforms unified under <code>*.lankaatlas.org</code>, organized by scholarly division.
+          </p>
+        </div>
+
+        <div class="directory-toolbar">
+          <div class="division-tabs" id="divisionTabs" role="tablist" aria-label="Filter by scholarly division">
+            <!-- Hydrated by portal.js -->
+          </div>
+          <p class="directory-count" id="resultsMeta" aria-live="polite"></p>
+        </div>
+
+        <div class="ledger-container" id="ledgerContainer">
+          <!-- Hydrated by portal.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section II: The Reading Room (Curated Editorial Highlights) -->
+    <section class="section" id="reading-room">
+      <div class="wrap">
+        <div class="section-header-rule">
+          <div>
+            <span class="section-numeral">II</span>
+            <h2 class="section-heading" data-i18n="roomHeading">The Reading Room</h2>
+          </div>
+          <p class="section-dek" data-i18n="roomDek">
+            Live public editions ready for immediate reading, verification, and classroom use.
+          </p>
+        </div>
+
+        <div class="broadsheet-grid">
+          <article class="feature-lead">
+            <span class="feature-kicker">dhamma.lankaatlas.org</span>
+            <h3 class="feature-title" data-i18n="feat1Title">DhammaAtlas &amp; Line-by-Line Quote Verifier</h3>
+            <p class="feature-body" data-i18n="feat1Body">
+              Search 794 bilingual Pāli and Sinhala entries across canonical concepts, Jātaka stories, and historical sites. Audit widely circulated quotes against pinned Buddha Jayanthi Tipiṭaka (Tipitaka.lk) and SuttaCentral editions—separating canonical scripture from later commentary and misattribution.
+            </p>
+            <div class="feature-links">
+              <a class="editorial-link" href="https://dhamma.lankaatlas.org/" target="_blank" rel="noopener noreferrer" data-i18n="openEdition">Open Edition ↗</a>
+              <a class="editorial-link secondary" href="https://dhamma-atlas-nibbana.web.app/verify/" target="_blank" rel="noopener noreferrer" data-i18n="openVerifier">Quote Verifier ↗</a>
+            </div>
+          </article>
+
+          <div class="feature-stack">
+            <article class="feature-item">
+              <span class="feature-kicker">tipitaka.lankaatlas.org</span>
+              <h3 class="feature-sub" data-i18n="feat2Title">Tipiṭaka Cosmos</h3>
+              <p class="feature-body" data-i18n="feat2Body">
+                3D constellation and 2D parallel reader spanning 13 Khuddaka Nikāya BJT books, 214 canonical concepts, and 30,000+ verified primary-source links.
+              </p>
+              <a class="editorial-link" href="https://tipitaka.lankaatlas.org/" target="_blank" rel="noopener noreferrer" data-i18n="openEdition">Open Edition ↗</a>
+            </article>
+
+            <article class="feature-item">
+              <span class="feature-kicker">jataka.lankaatlas.org</span>
+              <h3 class="feature-sub" data-i18n="feat3Title">Jātaka Cosmos</h3>
+              <p class="feature-body" data-i18n="feat3Body">
+                Sinhala-first Puskola library uniting the 550-title Jātaka catalogue, 30 verified illustrated narratives, and the 48-stop Saṃsāra Thread with Scholar Desk OCR proofs.
+              </p>
+              <a class="editorial-link" href="https://jataka.lankaatlas.org/" target="_blank" rel="noopener noreferrer" data-i18n="openEdition">Open Edition ↗</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section III: Editorial Standards & Machine Access (2-Column Academic Spec) -->
+    <section class="section" id="standards">
+      <div class="wrap spec-grid">
+        <div class="spec-col">
+          <div class="section-header-rule compact">
+            <div>
+              <span class="section-numeral">III</span>
+              <h2 class="section-heading" data-i18n="stdHeading">Editorial &amp; Provenance Standards</h2>
+            </div>
+          </div>
+
+          <dl class="standards-list" id="standardsList">
+            <!-- Hydrated by portal.js -->
           </dl>
         </div>
 
-        <!-- Interactive Orbital Constellation Widget -->
-        <aside class="constellation-card" id="constellation" aria-label="Interactive LankaAtlas ecosystem constellation">
-          <div class="constellation-head">
+        <div class="spec-col" id="machine-access">
+          <div class="section-header-rule compact">
             <div>
-              <span class="kicker" data-i18n="constellationKicker">Interactive Architecture</span>
-              <h2 class="constellation-title" data-i18n="constellationTitle">Subdomain Constellation</h2>
+              <span class="section-numeral">IV</span>
+              <h2 class="section-heading" data-i18n="macHeading">Machine-Readable &amp; MCP Access</h2>
             </div>
-            <span class="badge-live" id="activeNodeBadge">lankaatlas.org</span>
           </div>
 
-          <div class="constellation-stage">
-            <svg id="constellationSvg" viewBox="0 0 440 440" role="img" aria-label="Orbital map of lankaatlas.org and its 10 subdomains"></svg>
-          </div>
-
-          <div class="constellation-preview" id="constellationPreview" aria-live="polite">
-            <p class="preview-domain" id="previewDomain">lankaatlas.org</p>
-            <p class="preview-desc" id="previewDesc">Select any orbital node to inspect its mission, status, and live portal link.</p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Ecosystem Explorer -->
-    <section class="section" id="ecosystem">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker" data-i18n="ecoKicker">The LankaAtlas Ecosystem</span>
-            <h2 class="section-title" data-i18n="ecoTitle">Explore Every Platform &amp; Subdomain</h2>
-          </div>
-          <p class="section-subtitle" data-i18n="ecoSubtitle">
-            Each project operates independently with cryptographic provenance and zero-lock-in open repositories, unified under <code>*.lankaatlas.org</code>.
+          <p class="spec-intro" data-i18n="macIntro">
+            Every LankaAtlas dataset publishes open, quote-free manifests and connects to read-only Model Context Protocol (MCP) endpoints so AI research agents cite primary records without hallucination.
           </p>
-        </div>
 
-        <!-- Search + Filter Bar -->
-        <div class="controls-bar">
-          <div class="search-wrap">
-            <label class="sr-only" for="searchInput">Search LankaAtlas domains</label>
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input
-              type="search"
-              id="searchInput"
-              class="search-input"
-              placeholder="Search domains, Tipiṭaka, Mahāvaṃsa, MCP, manuscripts... (press /)"
-              autocomplete="off"
-            />
-            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
-          </div>
-
-          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter projects by pillar">
-            <!-- Hydrated from ecosystem.json -->
-          </div>
-        </div>
-
-        <p class="results-meta" id="resultsMeta" aria-live="polite"></p>
-
-        <!-- Dynamic Project Cards Grid -->
-        <div class="projects-grid" id="projectsGrid">
-          <!-- Hydrated from ecosystem.json -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Domain & Deployment Architecture Matrix -->
-    <section class="section section-alt" id="architecture">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker" data-i18n="archKicker">One Domain · Cloudflare Edge</span>
-            <h2 class="section-title" data-i18n="archTitle">Subdomain Routing &amp; Deployment Matrix</h2>
-          </div>
-          <p class="section-subtitle" data-i18n="archSubtitle">
-            Zero registrar markup on Cloudflare Registrar with automated GitHub Actions pipelines deploying each subdomain to Cloudflare Workers &amp; free static edge hosting.
-          </p>
-        </div>
-
-        <div class="table-card">
-          <div class="table-scroll">
-            <table class="domain-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="colDomain">Domain</th>
-                  <th scope="col" data-i18n="colProject">Project</th>
-                  <th scope="col" data-i18n="colStatus">Status</th>
-                  <th scope="col" data-i18n="colHosting">Edge Target</th>
-                  <th scope="col" data-i18n="colRepo">Source Repository</th>
-                </tr>
-              </thead>
-              <tbody id="domainMatrixBody">
-                <!-- Hydrated from ecosystem.json -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Scholarly & Engineering Principles -->
-    <section class="section" id="principles">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker" data-i18n="prinKicker">Scholarly Standards</span>
-            <h2 class="section-title" data-i18n="prinTitle">Built for Scholars, Citizens &amp; Grounded AI</h2>
-          </div>
-        </div>
-
-        <div class="principles-grid" id="principlesGrid">
-          <!-- Hydrated from ecosystem.json -->
-        </div>
-      </div>
-    </section>
-
-    <!-- AI & Developer Integration Hub -->
-    <section class="section section-alt" id="developers">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker" data-i18n="devKicker">Machine-Readable Infrastructure</span>
-            <h2 class="section-title" data-i18n="devTitle">Connect AI Agents, MCP Clients &amp; Open Data</h2>
-          </div>
-          <p class="section-subtitle" data-i18n="devSubtitle">
-            Use our stateless Streamable HTTP MCP gateway, machine-readable manifests, and stable URN grammar for zero-hallucination citation workflows.
-          </p>
-        </div>
-
-        <div class="dev-grid">
-          <div class="dev-card">
-            <h3 data-i18n="devMcpHeading">Public Streamable HTTP MCP</h3>
-            <p class="muted" data-i18n="devMcpDesc">Stateless, read-only, zero API key required. Connect Claude, Cursor, Antigravity, or custom agents directly.</p>
-            <div class="code-row">
+          <div class="spec-block">
+            <span class="spec-label" data-i18n="mcpLabel">Public Streamable HTTP MCP (No API Key)</span>
+            <div class="mono-box">
               <code id="mcpEndpointCode">https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp</code>
-              <button type="button" class="copy-btn" data-copy-target="mcpEndpointCode" data-i18n="copyBtn">Copy</button>
+              <button type="button" class="copy-inline" data-copy-target="mcpEndpointCode" data-i18n="copyBtn">Copy</button>
             </div>
-            <p class="small-note">
-              <span data-i18n="plannedMcpLabel">Canonical subdomain target:</span>
+            <p class="spec-note">
+              <span data-i18n="plannedMcpLabel">Canonical subdomain route:</span>
               <code>https://mcp.lankaatlas.org/api/mcp</code>
             </p>
           </div>
 
-          <div class="dev-card">
-            <h3 data-i18n="devManifestHeading">Machine-Readable Manifests</h3>
-            <p class="muted" data-i18n="devManifestDesc">Discover every active LankaAtlas domain, repository, and schema programmatically.</p>
-            <div class="manifest-links">
-              <a class="manifest-pill" href="/ecosystem.json" target="_blank" rel="noopener noreferrer">
-                <span>/ecosystem.json</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a class="manifest-pill" href="/llms.txt" target="_blank" rel="noopener noreferrer">
-                <span>/llms.txt</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a class="manifest-pill" href="/sitemap.xml" target="_blank" rel="noopener noreferrer">
-                <span>/sitemap.xml</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <div class="urn-list" id="urnList">
-              <!-- Hydrated from ecosystem.json -->
+          <div class="spec-block">
+            <span class="spec-label" data-i18n="manifestsLabel">Open Discovery Files</span>
+            <ul class="manifest-list">
+              <li><a href="/ecosystem.json" target="_blank" rel="noopener noreferrer"><code>/ecosystem.json</code> — <span data-i18n="ecoJsonDesc">Bilingual 11-domain registry</span> ↗</a></li>
+              <li><a href="/llms.txt" target="_blank" rel="noopener noreferrer"><code>/llms.txt</code> — <span data-i18n="llmsTxtDesc">LLM &amp; agent orientation guide</span> ↗</a></li>
+              <li><a href="/sitemap.xml" target="_blank" rel="noopener noreferrer"><code>/sitemap.xml</code> — <span data-i18n="sitemapDesc">Canonical crawl index</span> ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="spec-block">
+            <span class="spec-label" data-i18n="urnLabel">Stable URN Grammar</span>
+            <div class="urn-inline-list" id="urnList">
+              <!-- Hydrated by portal.js -->
             </div>
           </div>
         </div>
@@ -291,26 +355,22 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <div class="brand-inline">
-          <img src="/icon.svg" alt="" width="28" height="28" />
-          <strong>LankaAtlas.org · ලංකා ඇට්ලස්</strong>
-        </div>
-        <p class="muted" data-i18n="footerTagline">
-          Open educational, cultural, and AI research infrastructure for Sri Lanka. MIT Licensed.
+  <!-- Colophon Footer -->
+  <footer class="colophon">
+    <div class="wrap colophon-inner">
+      <div class="colophon-left">
+        <strong>LankaAtlas.org · ලංකා ඇට්ලස්</strong>
+        <p data-i18n="footerTagline">
+          Open educational, cultural, and AI research infrastructure for Sri Lanka. Published under the MIT License; hosted on Cloudflare Edge.
         </p>
       </div>
-
-      <div class="footer-links">
-        <a href="https://github.com/LankaAtlas" target="_blank" rel="noopener noreferrer">GitHub · LankaAtlas</a>
-        <a href="https://github.com/DhammaAtlas" target="_blank" rel="noopener noreferrer">GitHub · DhammaAtlas</a>
+      <nav class="colophon-links" aria-label="Footer links">
+        <a href="https://github.com/LankaAtlas" target="_blank" rel="noopener noreferrer">LankaAtlas GitHub</a>
+        <a href="https://github.com/DhammaAtlas" target="_blank" rel="noopener noreferrer">DhammaAtlas GitHub</a>
         <a href="https://github.com/LankaAtlas/lankaatlas-portal" target="_blank" rel="noopener noreferrer">Portal Source</a>
-        <a href="/llms.txt">llms.txt</a>
         <a href="/ecosystem.json">ecosystem.json</a>
-      </div>
+        <a href="/llms.txt">llms.txt</a>
+      </nav>
     </div>
   </footer>
 
