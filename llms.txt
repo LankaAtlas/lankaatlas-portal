@@ -1,0 +1,36 @@
+# LankaAtlas.org (ලංකා ඇට්ලස්)
+
+> Open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure for Sri Lanka.
+
+## Ecosystem Domains
+
+- `https://lankaatlas.org` — Main Platform & Ecosystem Gateway (`LankaAtlas/lankaatlas-portal`)
+- `https://dhamma.lankaatlas.org` — DhammaAtlas Portal, 794-entry search, 40-entry Quote & Passage Verifier (`DhammaAtlas/dhamma-atlas`)
+- `https://tipitaka.lankaatlas.org` — Tipiṭaka Cosmos 3D/2D constellation & 214 canonical concepts (`DhammaAtlas/tipitaka-knowledge-graph`)
+- `https://jataka.lankaatlas.org` — Jātaka Cosmos 550-title Sinhala Puskola library (`DhammaAtlas/jataka-knowledge-graph`)
+- `https://waharaka.lankaatlas.org` — Waharaka Deshana sermon provenance & BJT cross-analysis (`DhammaAtlas/waharaka-deshana-cosmos`)
+- `https://history.lankaatlas.org` — Mahāvaṃsa & Buddhist Historical Atlas (`DhammaAtlas/buddhist-historical-atlas`)
+- `https://maps.lankaatlas.org` — Ancient Geography, Heritage & Brāhmī Epigraphy (`LankaAtlas/lankaatlas-core`)
+- `https://manuscripts.lankaatlas.org` — Manuscript AI OCR/HTR & witness alignment (`DhammaAtlas/manuscript-intelligence-platform`)
+- `https://research.lankaatlas.org` — AI Research Agents & contradiction auditing (`DhammaAtlas/dhamma-research-agents`)
+- `https://api.lankaatlas.org` — Public Open API & SHA-256 Ontology (`DhammaAtlas/dhamma-ontology`)
+- `https://mcp.lankaatlas.org` — 11-Tool Read-Only MCP Gateway (`DhammaAtlas/dhamma-research-mcp`)
+
+## Machine-Readable Endpoints
+
+- Ecosystem Registry JSON: https://lankaatlas.org/ecosystem.json
+- Current Public MCP Streamable HTTP Endpoint: https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp
+- Planned Canonical MCP Endpoint: https://mcp.lankaatlas.org/api/mcp
+
+## Stable URN Grammar
+
+- `dhamma:concept/<id>`
+- `dhamma:tipitaka/<sutta_uid>`
+- `dhamma:jataka/<id>`
+- `dhamma:place/<id>`
+- `lanka:inscription/<id>`
+
+## Scholarly Standards
+
+- Evidence-tiered provenance separating early canonical texts, chronicles/commentaries, epigraphy/archaeology, and editorial notes.
+- Quote-free public snapshots pinned by SHA-256 and linked to primary editions (Tipitaka.lk / Buddha Jayanthi Tipiṭaka, SuttaCentral Bilara CC0, public-domain archives).

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="LankaAtlas.org Social Card">
+  <defs>
+    <radialGradient id="glow1" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#e2be5a" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#140f0c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="88%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#9e2f24" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#140f0c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f5dc8c"/>
+      <stop offset="100%" stop-color="#d4a73d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#140f0c"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <rect x="34" y="34" width="1132" height="562" rx="26" fill="none" stroke="#e2be5a" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Subtle orbital rings on right -->
+  <g opacity="0.26" stroke="#e2be5a" fill="none">
+    <circle cx="960" cy="315" r="190" stroke-width="1.5"/>
+    <circle cx="960" cy="315" r="130" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="960" cy="315" r="70" stroke-width="1"/>
+  </g>
+  <circle cx="960" cy="315" r="16" fill="#9e2f24" stroke="#f5dc8c" stroke-width="2.5"/>
+
+  <text x="86" y="130" fill="#e2be5a" font-family="Georgia, serif" font-size="22" letter-spacing="4">OPEN DIGITAL HUMANITIES &amp; AI RESEARCH ECOSYSTEM</text>
+  <text x="86" y="232" fill="url(#goldText)" font-family="Georgia, serif" font-size="84" font-weight="700">LankaAtlas.org</text>
+  <text x="86" y="294" fill="#dfd2be" font-family="Segoe UI, sans-serif" font-size="30">ලංකා ඇට්ලස් · One Domain. Eleven Research Pillars.</text>
+
+  <text x="86" y="378" fill="#b19f87" font-family="Segoe UI, sans-serif" font-size="24">Dhamma · Tipiṭaka · Jātaka · Waharaka · Mahāvaṃsa · Ancient Maps</text>
+  <text x="86" y="416" fill="#b19f87" font-family="Segoe UI, sans-serif" font-size="24">Manuscript AI · Research Agents · Public API · MCP Integration</text>
+
+  <rect x="86" y="486" width="320" height="52" rx="26" fill="#261c15" stroke="#e2be5a" stroke-opacity="0.5"/>
+  <text x="116" y="519" fill="#f6efe3" font-family="Consolas, monospace" font-size="20">https://lankaatlas.org</text>
+</svg>
