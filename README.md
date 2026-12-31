@@ -10,7 +10,6 @@
 | `dhamma.lankaatlas.org` | **DhammaAtlas** | Canon & Dhamma | [DhammaAtlas/dhamma-atlas](https://github.com/DhammaAtlas/dhamma-atlas) |
 | `tipitaka.lankaatlas.org` | **Tipiṭaka Cosmos** | Canon & Dhamma | [DhammaAtlas/tipitaka-knowledge-graph](https://github.com/DhammaAtlas/tipitaka-knowledge-graph) |
 | `jataka.lankaatlas.org` | **Jātaka Cosmos** | Canon & Dhamma | [DhammaAtlas/jataka-knowledge-graph](https://github.com/DhammaAtlas/jataka-knowledge-graph) |
-| `waharaka.lankaatlas.org` | **Waharaka Deshana** | Canon & Dhamma | [DhammaAtlas/waharaka-deshana-cosmos](https://github.com/DhammaAtlas/waharaka-deshana-cosmos) |
 | `history.lankaatlas.org` | **Mahāvaṃsa & Chronicles** | History & Geography | [DhammaAtlas/buddhist-historical-atlas](https://github.com/DhammaAtlas/buddhist-historical-atlas) |
 | `maps.lankaatlas.org` | **Ancient Geography & Maps** | History & Geography | [LankaAtlas/lankaatlas-core](https://github.com/LankaAtlas/lankaatlas-core) |
 | `manuscripts.lankaatlas.org` | **Manuscript AI** | Manuscripts & AI | [DhammaAtlas/manuscript-intelligence-platform](https://github.com/DhammaAtlas/manuscript-intelligence-platform) |
@@ -24,7 +23,7 @@
 - **Bilingual (English / සිංහල)**: Full live language toggle persisted in `localStorage`.
 - **Heritage Dark & Daylight Parchment Themes**: Harmonized with `DhammaAtlas`, `Tipiṭaka Cosmos`, and `Jātaka Cosmos`.
 - **Interactive SVG Subdomain Constellation**: Click or hover any orbital node to inspect its mission and jump to its card.
-- **Live Search & Category Filtering**: Filter all 11 domains instantly (press `/` to focus search).
+- **Live Search & Category Filtering**: Filter all 10 public domains instantly (press `/` to focus search).
 - **Machine-Readable Endpoints**: `/ecosystem.json`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, and PWA `manifest.webmanifest` + `sw.js`.
 
 ## Local Development

@@ -8,7 +8,6 @@
 - `https://dhamma.lankaatlas.org` — DhammaAtlas Portal, 794-entry search, 40-entry Quote & Passage Verifier (`DhammaAtlas/dhamma-atlas`)
 - `https://tipitaka.lankaatlas.org` — Tipiṭaka Cosmos 3D/2D constellation & 214 canonical concepts (`DhammaAtlas/tipitaka-knowledge-graph`)
 - `https://jataka.lankaatlas.org` — Jātaka Cosmos 550-title Sinhala Puskola library (`DhammaAtlas/jataka-knowledge-graph`)
-- `https://waharaka.lankaatlas.org` — Waharaka Deshana sermon provenance & BJT cross-analysis (`DhammaAtlas/waharaka-deshana-cosmos`)
 - `https://history.lankaatlas.org` — Mahāvaṃsa & Buddhist Historical Atlas (`DhammaAtlas/buddhist-historical-atlas`)
 - `https://maps.lankaatlas.org` — Ancient Geography, Heritage & Brāhmī Epigraphy (`LankaAtlas/lankaatlas-core`)
 - `https://manuscripts.lankaatlas.org` — Manuscript AI OCR/HTR & witness alignment (`DhammaAtlas/manuscript-intelligence-platform`)
