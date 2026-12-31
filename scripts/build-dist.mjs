@@ -58,7 +58,7 @@ function renderTabs(categories) {
   return categories
     .map(
       (cat, idx) =>
-        `<button type="button" class="division-tab" role="tab" aria-selected="${idx === 0 ? "true" : "false"}">${escapeHtml(cat.labelEn)}</button>`
+        `<button type="button" class="division-tab" aria-pressed="${idx === 0 ? "true" : "false"}">${escapeHtml(cat.labelEn)}</button>`
     )
     .join("");
 }

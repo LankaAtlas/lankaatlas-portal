@@ -179,7 +179,7 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#directory">Skip to atlas directory</a>
+  <a class="skip-link" data-i18n="skip" href="#directory">Skip to atlas directory</a>
 
   <!-- Archival Utility Bar -->
   <div class="utility-bar">
@@ -191,13 +191,13 @@
       </div>
       <div class="utility-controls">
         <div class="segmented-text" role="group" aria-label="Language">
-          <button type="button" id="langEn" class="seg-btn" aria-pressed="true">English</button>
+          <button type="button" lang="en" id="langEn" class="seg-btn" aria-pressed="true">English</button>
           <span class="sep" aria-hidden="true">/</span>
-          <button type="button" id="langSi" class="seg-btn" aria-pressed="false">සිංහල</button>
+          <button type="button" lang="si" id="langSi" class="seg-btn" aria-pressed="false">සිංහල</button>
         </div>
         <span class="sep" aria-hidden="true">|</span>
-        <button type="button" id="themeToggle" class="text-control" aria-label="Switch paper and ink theme">
-          <span id="themeLabel">Nocturnal</span>
+        <button type="button" id="themeToggle" class="text-control">
+          <span id="themeLabel">Heritage Dark</span>
         </button>
         <span class="sep" aria-hidden="true">|</span>
         <a class="text-control" href="https://github.com/LankaAtlas" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -216,7 +216,8 @@
         </div>
       </a>
 
-      <nav class="masthead-nav" aria-label="Primary navigation">
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primaryNav" data-i18n="menu">Menu</button>
+      <nav id="primaryNav" class="masthead-nav" aria-label="Primary navigation">
         <a href="#directory" data-i18n="navDirectory">Atlas Directory</a>
         <a href="#reading-room" data-i18n="navReadingRoom">Reading Room</a>
         <a href="#standards" data-i18n="navStandards">Standards</a>
@@ -232,26 +233,39 @@
         <div class="hero-editorial">
           <p class="folio-label" data-i18n="folioLabel">Folio I · National Digital Humanities &amp; AI Infrastructure</p>
           <h1 class="display-title" data-i18n="heroHeadline">
-            The open digital atlas of Sri Lankan textual, historical, and geographic knowledge.
+            Sri Lanka’s texts, places and history
           </h1>
           <p class="editorial-lead" data-i18n="heroLead">
-            LankaAtlas.org gathers primary Pāli and Sinhala Buddhist canons, Mahāvaṃsa chronicles, epigraphic geography, palm-leaf manuscript intelligence, and grounded Model Context Protocol (MCP) tools under one enduring open-source domain.
+            Explore Pāli and Sinhala texts, trace the Mahāvaṃsa chronicles, and locate inscriptions on the map.
           </p>
 
           <!-- Integrated Catalogue Search -->
-          <div class="hero-search">
-            <label for="searchInput" class="search-label" data-i18n="searchLabel">Index Lookup</label>
+          <form class="hero-search" role="search" action="#directory">
+            <div class="search-heading">
+              <label for="searchInput" class="search-label" data-i18n="searchLabel">Search the directory</label>
+              <label class="shortcut">
+                <input id="slashShortcut" type="checkbox" checked />
+                <span data-i18n="shortcut">Use / shortcut</span>
+              </label>
+            </div>
             <div class="search-field-wrap">
               <input
                 type="search"
                 id="searchInput"
+                name="q"
+                aria-controls="ledgerContainer"
+                aria-keyshortcuts="/ Control+k Meta+k"
                 class="search-field"
-                placeholder="Filter domains — Tipiṭaka, Jātaka, Mahāvaṃsa, maps, MCP..."
+                placeholder="Tipiṭaka, Jātaka, maps…"
                 autocomplete="off"
               />
-              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+              <button class="search-submit" type="submit" data-i18n="view">View results ↓</button>
             </div>
-          </div>
+            <div class="search-feedback">
+              <span id="searchCount"></span>
+              <button type="reset" data-i18n="reset" hidden>Clear filters</button>
+            </div>
+          </form>
 
           <div class="hero-footnotes">
             <div class="footnote-item">
@@ -276,8 +290,12 @@
             <span class="plate-coords" id="siteCoords">8.3114° N, 80.4037° E</span>
           </div>
 
+          <label class="site-picker" hidden>
+            <span data-i18n="place">Explore a site</span>
+            <select id="sitePicker"></select>
+          </label>
           <div class="plate-canvas">
-            <svg id="lankaMapSvg" viewBox="0 0 360 440" role="img" aria-label="Map of Sri Lanka showing major historical and Buddhist heritage locations">
+            <svg id="lankaMapSvg" viewBox="0 0 360 440" aria-hidden="true">
               <defs>
                 <pattern id="graticule" width="45" height="45" patternUnits="userSpaceOnUse">
                   <path d="M 45 0 L 0 0 0 45" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="0.75" />
@@ -355,7 +373,7 @@
     </section>
 
     <!-- Section I: The Atlas Directory (Single Authoritative Ledger, Zero Duplication) -->
-    <section class="section" id="directory">
+    <section class="section" id="directory" tabindex="-1">
       <div class="wrap">
         <div class="section-header-rule">
           <div>
@@ -368,10 +386,11 @@
         </div>
 
         <div class="directory-toolbar">
-          <div class="division-tabs" id="divisionTabs" role="tablist" aria-label="Filter by scholarly division">
-            <!-- PRERENDER:TABS:START --><button type="button" class="division-tab" role="tab" aria-selected="true">All Domains</button><button type="button" class="division-tab" role="tab" aria-selected="false">Canon &amp; Dhamma</button><button type="button" class="division-tab" role="tab" aria-selected="false">History &amp; Geography</button><button type="button" class="division-tab" role="tab" aria-selected="false">Manuscripts &amp; AI</button><button type="button" class="division-tab" role="tab" aria-selected="false">Core, API &amp; MCP</button><!-- PRERENDER:TABS:END -->
+          <div class="division-tabs" id="divisionTabs" role="group" aria-label="Filter by scholarly division">
+            <!-- PRERENDER:TABS:START --><button type="button" class="division-tab" aria-pressed="true">All Domains</button><button type="button" class="division-tab" aria-pressed="false">Canon &amp; Dhamma</button><button type="button" class="division-tab" aria-pressed="false">History &amp; Geography</button><button type="button" class="division-tab" aria-pressed="false">Manuscripts &amp; AI</button><button type="button" class="division-tab" aria-pressed="false">Core, API &amp; MCP</button><!-- PRERENDER:TABS:END -->
           </div>
-          <p class="directory-count" id="resultsMeta" aria-live="polite"><!-- PRERENDER:COUNT:START -->11 of 11 entries<!-- PRERENDER:COUNT:END --></p>
+          <button type="button" class="edit-search" data-i18n="edit" hidden>Edit search ↑</button>
+          <p class="directory-count" id="resultsMeta" tabindex="-1" aria-live="polite"><!-- PRERENDER:COUNT:START -->11 of 11 entries<!-- PRERENDER:COUNT:END --></p>
         </div>
 
         <div class="ledger-container" id="ledgerContainer">
