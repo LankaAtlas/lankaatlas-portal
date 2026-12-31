@@ -2,20 +2,32 @@
 
 **Main public platform and ecosystem gateway for [LankaAtlas.org](https://lankaatlas.org/) — open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure for Sri Lanka.**
 
+- **Main Portal:** https://lankaatlas.org/
+- **DhammaAtlas & Quote Verifier:** https://dhamma.lankaatlas.org/ ([`/verify/`](https://dhamma.lankaatlas.org/verify/))
+- **Public Read-Only MCP Endpoint (No API Key):** https://mcp.lankaatlas.org/api/mcp ([Health](https://mcp.lankaatlas.org/healthz))
+
 ## Unified Ecosystem (`*.lankaatlas.org`)
 
-| Domain | Project | Pillar | Source Repository |
-| --- | --- | --- | --- |
-| `lankaatlas.org` | **LankaAtlas Main Platform** | Core Portal | [LankaAtlas/lankaatlas-portal](https://github.com/LankaAtlas/lankaatlas-portal) |
-| `dhamma.lankaatlas.org` | **DhammaAtlas** | Canon & Dhamma | [DhammaAtlas/dhamma-atlas](https://github.com/DhammaAtlas/dhamma-atlas) |
-| `tipitaka.lankaatlas.org` | **Tipiṭaka Cosmos** | Canon & Dhamma | [DhammaAtlas/tipitaka-knowledge-graph](https://github.com/DhammaAtlas/tipitaka-knowledge-graph) |
-| `jataka.lankaatlas.org` | **Jātaka Cosmos** | Canon & Dhamma | [DhammaAtlas/jataka-knowledge-graph](https://github.com/DhammaAtlas/jataka-knowledge-graph) |
-| `history.lankaatlas.org` | **Mahāvaṃsa & Chronicles** | History & Geography | [DhammaAtlas/buddhist-historical-atlas](https://github.com/DhammaAtlas/buddhist-historical-atlas) |
-| `maps.lankaatlas.org` | **Ancient Geography & Maps** | History & Geography | [LankaAtlas/lankaatlas-core](https://github.com/LankaAtlas/lankaatlas-core) |
-| `manuscripts.lankaatlas.org` | **Manuscript AI** | Manuscripts & AI | [DhammaAtlas/manuscript-intelligence-platform](https://github.com/DhammaAtlas/manuscript-intelligence-platform) |
-| `research.lankaatlas.org` | **AI Research Agents** | Manuscripts & AI | [DhammaAtlas/dhamma-research-agents](https://github.com/DhammaAtlas/dhamma-research-agents) |
-| `api.lankaatlas.org` | **Public Open API & Ontology** | Core, API & MCP | [DhammaAtlas/dhamma-ontology](https://github.com/DhammaAtlas/dhamma-ontology) |
-| `mcp.lankaatlas.org` | **AI & MCP Integration** | Core, API & MCP | [DhammaAtlas/dhamma-research-mcp](https://github.com/DhammaAtlas/dhamma-research-mcp) |
+| Domain | Status | Project | Pillar | Source Repository |
+| --- | --- | --- | --- | --- |
+| [**lankaatlas.org**](https://lankaatlas.org/) | Live | **LankaAtlas Main Platform** | Core Portal | [LankaAtlas/lankaatlas-portal](https://github.com/LankaAtlas/lankaatlas-portal) |
+| [**dhamma.lankaatlas.org**](https://dhamma.lankaatlas.org/) | Live | **DhammaAtlas** | Canon & Dhamma | [DhammaAtlas/dhamma-atlas](https://github.com/DhammaAtlas/dhamma-atlas) |
+| [**tipitaka.lankaatlas.org**](https://tipitaka.lankaatlas.org/) | Live | **Tipiṭaka Cosmos** | Canon & Dhamma | [DhammaAtlas/tipitaka-knowledge-graph](https://github.com/DhammaAtlas/tipitaka-knowledge-graph) |
+| [**jataka.lankaatlas.org**](https://jataka.lankaatlas.org/) | Live | **Jātaka Cosmos** | Canon & Dhamma | [DhammaAtlas/jataka-knowledge-graph](https://github.com/DhammaAtlas/jataka-knowledge-graph) |
+| [**history.lankaatlas.org**](https://history.lankaatlas.org/) | Live | **Buddhist Historical Atlas** | History & Geography | [DhammaAtlas/buddhist-historical-atlas](https://github.com/DhammaAtlas/buddhist-historical-atlas) |
+| [**mcp.lankaatlas.org/api/mcp**](https://mcp.lankaatlas.org/api/mcp) | Live | **AI & MCP Integration** | Core, API & MCP | [DhammaAtlas/dhamma-research-mcp](https://github.com/DhammaAtlas/dhamma-research-mcp) |
+| [`puredhamma.lankaatlas.org`](https://github.com/DhammaAtlas/puredhamma-cosmos) | In Development | **PureDhamma Cosmos** | Canon & Dhamma | [DhammaAtlas/puredhamma-cosmos](https://github.com/DhammaAtlas/puredhamma-cosmos) |
+| [`maps.lankaatlas.org`](https://github.com/LankaAtlas/lankaatlas-core) | In Development | **Ancient Geography & Maps** | History & Geography | [LankaAtlas/lankaatlas-core](https://github.com/LankaAtlas/lankaatlas-core) |
+| [`manuscripts.lankaatlas.org`](https://github.com/DhammaAtlas/manuscript-intelligence-platform) | In Development | **Manuscript AI** | Manuscripts & AI | [DhammaAtlas/manuscript-intelligence-platform](https://github.com/DhammaAtlas/manuscript-intelligence-platform) |
+| [`research.lankaatlas.org`](https://github.com/DhammaAtlas/dhamma-research-agents) | In Development | **AI Research Agents** | Manuscripts & AI | [DhammaAtlas/dhamma-research-agents](https://github.com/DhammaAtlas/dhamma-research-agents) |
+| [`api.lankaatlas.org`](https://github.com/DhammaAtlas/dhamma-ontology) | In Development | **Public Open API & Ontology** | Core, API & MCP | [DhammaAtlas/dhamma-ontology](https://github.com/DhammaAtlas/dhamma-ontology) |
+
+## Machine-Readable & AI Access
+
+- **AI Discovery Files:** [`https://lankaatlas.org/llms.txt`](https://lankaatlas.org/llms.txt) · [`https://lankaatlas.org/llms-full.txt`](https://lankaatlas.org/llms-full.txt) · [`https://lankaatlas.org/ecosystem.json`](https://lankaatlas.org/ecosystem.json)
+- **Sitemap:** [`https://lankaatlas.org/sitemap.xml`](https://lankaatlas.org/sitemap.xml)
+- **Public Read-Only MCP Endpoint:** `https://mcp.lankaatlas.org/api/mcp` (Streamable HTTP, no API key required; health check at `https://mcp.lankaatlas.org/healthz`)
+- **Stable URN Grammar:** `dhamma:concept/<id>` · `dhamma:tipitaka/<sutta_uid>` · `dhamma:jataka/<id>` · `dhamma:place/<id>` · `lanka:inscription/<id>`
 
 ## Features
 
@@ -23,8 +35,8 @@
 - **Bilingual (English / සිංහල)**: Full live language toggle persisted in `localStorage`.
 - **Heritage Dark & Daylight Parchment Themes**: Harmonized with `DhammaAtlas`, `Tipiṭaka Cosmos`, and `Jātaka Cosmos`.
 - **Interactive SVG Subdomain Constellation**: Click or hover any orbital node to inspect its mission and jump to its card.
-- **Live Search & Category Filtering**: Filter all 10 public domains instantly (press `/` to focus search).
-- **Machine-Readable Endpoints**: `/ecosystem.json`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, and PWA `manifest.webmanifest` + `sw.js`.
+- **Live Search & Category Filtering**: Filter all public domains instantly (press `/` to focus search).
+- **Machine-Readable Endpoints**: `/ecosystem.json`, `/llms.txt`, `/llms-full.txt`, `/sitemap.xml`, `/robots.txt`, and PWA `manifest.webmanifest` + `sw.js`.
 
 ## Local Development
 
