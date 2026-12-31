@@ -11,7 +11,6 @@ const EXPECTED_DOMAINS = [
   "dhamma.lankaatlas.org",
   "tipitaka.lankaatlas.org",
   "jataka.lankaatlas.org",
-  "waharaka.lankaatlas.org",
   "history.lankaatlas.org",
   "maps.lankaatlas.org",
   "manuscripts.lankaatlas.org",
@@ -20,12 +19,13 @@ const EXPECTED_DOMAINS = [
   "mcp.lankaatlas.org"
 ];
 
-test("ecosystem.json contains all 11 LankaAtlas domains with bilingual metadata", () => {
+test("ecosystem.json contains all 10 public LankaAtlas domains with bilingual metadata", () => {
   const eco = JSON.parse(readFileSync(join(root, "ecosystem.json"), "utf8"));
   assert.equal(eco.organization.domain, "lankaatlas.org");
-  assert.equal(eco.projects.length, 11);
+  assert.equal(eco.projects.length, 10);
 
   const domains = eco.projects.map((p) => p.domain);
+  assert.ok(!domains.some((d) => d.includes("waharaka")), "Private Waharaka domain must not appear in public portal");
   for (const expected of EXPECTED_DOMAINS) {
     assert.ok(domains.includes(expected), `Missing domain: ${expected}`);
   }

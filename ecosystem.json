@@ -53,7 +53,7 @@
       "nameSi": "ලංකා ඇට්ලස් ප්‍රධාන වේදිකාව",
       "shortEn": "Unified gateway to Sri Lankan knowledge, history, Dhamma texts, geography, and AI research.",
       "shortSi": "ශ්‍රී ලංකාවේ දැනුම, ඉතිහාසය, ධර්ම ග්‍රන්ථ, භූගෝල විද්‍යාව සහ AI පර්යේෂණ එක් කරන ප්‍රධාන ද්වාරය.",
-      "metrics": ["11 Subdomains", "Bilingual EN/SI", "Cloudflare Edge"],
+      "metrics": ["10 Public Domains", "Bilingual EN/SI", "Cloudflare Edge"],
       "hosting": "Cloudflare Workers",
       "angle": 0,
       "ring": 0
@@ -107,23 +107,6 @@
       "metrics": ["550 Jātakas", "48-Stop Thread", "Puskola UI"],
       "hosting": "Cloudflare Workers",
       "angle": 92,
-      "ring": 1
-    },
-    {
-      "id": "waharaka",
-      "domain": "waharaka.lankaatlas.org",
-      "url": "https://waharaka.lankaatlas.org/",
-      "liveUrl": "https://dhamma-atlas-waharaka.web.app/",
-      "repo": "https://github.com/DhammaAtlas/waharaka-deshana-cosmos",
-      "category": "dhamma",
-      "status": "active",
-      "nameEn": "Waharaka Deshana",
-      "nameSi": "වහරක දේශනා කොස්මොස්",
-      "shortEn": "Evidence-first digital humanities platform for Waharaka sermon metadata, Pada Nirukti lexical signals, and BJT reference cross-analysis.",
-      "shortSi": "වහරක දේශනා පාර-දත්ත, පද නිරුක්ති සංඥා සහ බුද්ධ ජයන්ති ත්‍රිපිටක යොමු විශ්ලේෂණය කරන පර්යේෂණ වේදිකාව.",
-      "metrics": ["728 Sermons", "Pada Nirukti", "BJT Links"],
-      "hosting": "Cloudflare Workers",
-      "angle": 128,
       "ring": 1
     },
     {

@@ -9,8 +9,8 @@
   <text x="84" y="246" fill="#181411" font-family="Georgia, serif" font-size="82" font-weight="600">LankaAtlas<tspan fill="#912b1e">.org</tspan></text>
   <text x="84" y="302" fill="#4a4037" font-family="Segoe UI, sans-serif" font-size="28">ලංකා ඇට්ලස් — Open Digital Humanities &amp; AI Research Infrastructure</text>
 
-  <text x="84" y="394" fill="#4a4037" font-family="Georgia, serif" font-size="24">Dhamma · Tipiṭaka · Jātaka · Waharaka · Mahāvaṃsa</text>
-  <text x="84" y="432" fill="#4a4037" font-family="Georgia, serif" font-size="24">Ancient Maps · Manuscript AI · Research Agents · API · MCP</text>
+  <text x="84" y="394" fill="#4a4037" font-family="Georgia, serif" font-size="24">Dhamma · Tipiṭaka · Jātaka · Mahāvaṃsa · Ancient Maps</text>
+  <text x="84" y="432" fill="#4a4037" font-family="Georgia, serif" font-size="24">Manuscript AI · Research Agents · Public API · MCP</text>
 
   <line x1="84" y1="490" x2="780" y2="490" stroke="#d8cebe" stroke-width="1"/>
   <text x="84" y="532" fill="#181411" font-family="Consolas, monospace" font-size="20">https://lankaatlas.org</text>
