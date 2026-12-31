@@ -1,154 +1,303 @@
 /**
- * LankaAtlas.org Main Portal Controller
- * Zero-dependency ES module powering bilingual UI (EN / සිංහල),
- * interactive SVG constellation, live search, category filtering,
- * domain matrix, and developer copy tools.
+ * LankaAtlas.org Archival Portal Controller
+ * Zero-dependency ES module powering:
+ * - Bilingual EN / සිංහල switching
+ * - Paper (light) / Nocturnal (dark) reading mode
+ * - Interactive Sri Lanka Heritage Cartographic Plate
+ * - Single authoritative Atlas Directory ledger with live search & division tabs
  */
+
+const HERITAGE_SITES = [
+  {
+    id: "anuradhapura",
+    x: 156,
+    y: 148,
+    labelX: 146,
+    labelY: 151,
+    anchor: "end",
+    coords: "8.3114° N, 80.4037° E",
+    nameEn: "Anurādhapura · අනුරාධපුරය",
+    nameSi: "අනුරාධපුරය · Anurādhapura",
+    era: "4th c. BCE – 1017 CE",
+    noteEn:
+      "Ancient royal capital, Mahāvihāra monastic centre, and primary repository of the Pāli Tipiṭaka preserved in Sri Lanka.",
+    noteSi:
+      "පුරාණ රාජධානිය, මහාවිහාර කේන්ද්‍රස්ථානය සහ ශ්‍රී ලංකාවේ පාලි ත්‍රිපිටක සම්ප්‍රදායේ මූලස්ථානය."
+  },
+  {
+    id: "mihintale",
+    x: 174,
+    y: 142,
+    labelX: 184,
+    labelY: 138,
+    anchor: "start",
+    coords: "8.3508° N, 80.5036° E",
+    nameEn: "Mihintale · මිහින්තලය",
+    nameSi: "මිහින්තලය · Mihintale",
+    era: "3rd c. BCE",
+    noteEn:
+      "Site of Arahant Mahinda Thero's encounter with King Devānampiya Tissa and some of the island's earliest Brāhmī cave inscriptions.",
+    noteSi:
+      "මිහිඳු මහරහතන් වහන්සේ සහ දේවානම්පියතිස්ස රජු හමුවූ ස්ථානය හා මුල්ම බ්‍රාහ්මී ලෙන් ලිපි පිහිටි භූමිය."
+  },
+  {
+    id: "polonnaruwa",
+    x: 205,
+    y: 196,
+    labelX: 215,
+    labelY: 192,
+    anchor: "start",
+    coords: "7.9403° N, 81.0188° E",
+    nameEn: "Polonnaruwa · පොළොන්නරුව",
+    nameSi: "පොළොන්නරුව · Polonnaruwa",
+    era: "11th – 13th c. CE",
+    noteEn:
+      "Medieval hydraulic capital of Parākramabāhu I, home to the Gal Vihāra rock sculptures and great Sangha unification.",
+    noteSi:
+      "මහා පරාක්‍රමබාහු රජුගේ මධ්‍යකාලීන වාරි රාජධානිය, ගල් විහාරය සහ ශාසන සංශෝධන කේන්ද්‍රය."
+  },
+  {
+    id: "sigiriya",
+    x: 178,
+    y: 200,
+    labelX: 168,
+    labelY: 204,
+    anchor: "end",
+    coords: "7.9570° N, 80.7603° E",
+    nameEn: "Sīgiriya · සීගිරිය",
+    nameSi: "සීගිරිය · Sīgiriya",
+    era: "5th c. CE",
+    noteEn:
+      "Rock citadel of King Kashyapa I, renowned for its hydraulic gardens and centuries of Sinhala Mirror Wall graffiti verses.",
+    noteSi:
+      "පළමු කාශ්‍යප රජුගේ ගිරි දුර්ගය, ජල උද්‍යාන සහ සියවස් ගණනාවක් පැරණි කැටපත් පවුරේ කුරුටු ගී."
+  },
+  {
+    id: "kandy",
+    x: 168,
+    y: 258,
+    labelX: 178,
+    labelY: 256,
+    anchor: "start",
+    coords: "7.2906° N, 80.6337° E",
+    nameEn: "Kandy · මහනුවර",
+    nameSi: "මහනුවර · Kandy",
+    era: "15th – 19th c. CE",
+    noteEn:
+      "Hill capital of the Kandyan Kingdom, custodian of the Sacred Tooth Relic and major palm-leaf (puskola) manuscript libraries.",
+    noteSi:
+      "කන්ද උඩරට රාජධානිය, ශ්‍රී දළදා මාලිගාව සහ ප්‍රධාන පුස්කොළ පොත් පුස්තකාල සංරක්ෂණ කේන්ද්‍රය."
+  },
+  {
+    id: "kelaniya",
+    x: 112,
+    y: 286,
+    labelX: 122,
+    labelY: 284,
+    anchor: "start",
+    coords: "6.9522° N, 79.9186° E",
+    nameEn: "Kälaniya · කැලණිය",
+    nameSi: "කැලණිය · Kälaniya",
+    era: "Chronicle tradition",
+    noteEn:
+      "Classical western river-valley centre attested across the Mahāvaṃsa and medieval Sinhala Sandesha literature.",
+    noteSi:
+      "මහාවංශය සහ මධ්‍යකාලීන සිංහල සන්දේශ කාව්‍යවල සඳහන් බටහිර ශ්‍රී ලංකාවේ ඓතිහාසික මධ්‍යස්ථානය."
+  },
+  {
+    id: "sripada",
+    x: 164,
+    y: 300,
+    labelX: 174,
+    labelY: 304,
+    anchor: "start",
+    coords: "6.8096° N, 80.4994° E",
+    nameEn: "Śrī Pāda · ශ්‍රී පාදය",
+    nameSi: "ශ්‍රී පාදය · Śrī Pāda",
+    era: "Classical pilgrimage",
+    noteEn:
+      "Sacred highland peak (2,243 m) at the headwaters of Sri Lanka's four great rivers: Mahaweli, Kelani, Kalu, and Walawe.",
+    noteSi:
+      "මහවැලි, කැලණි, කළු සහ වලවේ යන ප්‍රධාන ගංගා සතරේ ආරම්භක කඳු මුදුන හා පූජනීය ස්ථානය."
+  },
+  {
+    id: "tissamaharama",
+    x: 230,
+    y: 356,
+    labelX: 220,
+    labelY: 360,
+    anchor: "end",
+    coords: "6.2800° N, 81.2877° E",
+    nameEn: "Tissamahārāma · තිස්සමහාරාමය",
+    nameSi: "තිස්සමහාරාමය · Tissamahārāma",
+    era: "3rd c. BCE",
+    noteEn:
+      "Capital of ancient Ruhuna (Māgama), preserving early monastic architecture, inscriptions, and southern irrigation tanks.",
+    noteSi:
+      "පුරාණ රුහුණු මාගම රාජධානියේ අගනුවර, මුල්කාලීන විහාරාරාම සහ දක්ෂිණ වාරි ශිෂ්ටාචාරය."
+  }
+];
 
 const UI_STRINGS = {
   en: {
+    utilityLocation: "Śrī Laṅkā · Open Research Archive",
     brandSub: "ලංකා ඇට්ලස්",
-    navEcosystem: "Ecosystem",
-    navAtlas: "Constellation",
-    navArchitecture: "Domain Map",
-    navPrinciples: "Standards",
-    navDevelopers: "AI & MCP",
-    heroEyebrow: "Open Knowledge Infrastructure · Sri Lanka",
-    heroTitleLine1: "One Domain.",
-    heroTitleLine2: "An Entire Knowledge Cosmos.",
+    navDirectory: "Atlas Directory",
+    navReadingRoom: "Reading Room",
+    navStandards: "Standards",
+    navMachine: "API & MCP",
+    folioLabel: "Folio I · National Digital Humanities & AI Infrastructure",
+    heroHeadline:
+      "The open digital atlas of Sri Lankan textual, historical, and geographic knowledge.",
     heroLead:
-      "LankaAtlas.org unites Pāli & Sinhala canonical archives, Mahāvaṃsa chronicles, ancient Sri Lankan geography, palm-leaf manuscript AI, and zero-hallucination MCP research agents under one open, citation-first scholarly roof.",
-    heroCtaPrimary: "Explore 11 Domains",
-    heroCtaSecondary: "Connect AI via MCP",
-    statDomainsLabel: "Unified Domains",
-    statLinksLabel: "Verified Links",
-    statJatakaLabel: "Jātaka Catalogue",
-    statMcpLabel: "Read-Only MCP Tools",
-    constellationKicker: "Interactive Architecture",
-    constellationTitle: "Subdomain Constellation",
-    ecoKicker: "The LankaAtlas Ecosystem",
-    ecoTitle: "Explore Every Platform & Subdomain",
-    ecoSubtitle:
-      "Each project operates independently with cryptographic provenance and zero-lock-in open repositories, unified under *.lankaatlas.org.",
-    archKicker: "One Domain · Cloudflare Edge",
-    archTitle: "Subdomain Routing & Deployment Matrix",
-    archSubtitle:
-      "Zero registrar markup on Cloudflare Registrar with automated GitHub Actions pipelines deploying each subdomain to Cloudflare Workers & free static edge hosting.",
-    colDomain: "Domain",
-    colProject: "Project",
-    colStatus: "Status",
-    colHosting: "Edge Target",
-    colRepo: "Source Repository",
-    prinKicker: "Scholarly Standards",
-    prinTitle: "Built for Scholars, Citizens & Grounded AI",
-    devKicker: "Machine-Readable Infrastructure",
-    devTitle: "Connect AI Agents, MCP Clients & Open Data",
-    devSubtitle:
-      "Use our stateless Streamable HTTP MCP gateway, machine-readable manifests, and stable URN grammar for zero-hallucination citation workflows.",
-    devMcpHeading: "Public Streamable HTTP MCP",
-    devMcpDesc:
-      "Stateless, read-only, zero API key required. Connect Claude, Cursor, Antigravity, or custom agents directly.",
-    plannedMcpLabel: "Canonical subdomain target:",
-    devManifestHeading: "Machine-Readable Manifests",
-    devManifestDesc:
-      "Discover every active LankaAtlas domain, repository, and schema programmatically.",
+      "LankaAtlas.org gathers primary Pāli and Sinhala Buddhist canons, Mahāvaṃsa chronicles, epigraphic geography, palm-leaf manuscript intelligence, and grounded Model Context Protocol (MCP) tools under one enduring open-source domain.",
+    searchLabel: "Index Lookup",
+    searchPlaceholder:
+      "Filter domains — Tipiṭaka, Jātaka, Mahāvaṃsa, maps, MCP...",
+    fnDomains: "Unified *.lankaatlas.org domains",
+    fnLinks: "Primary-source textual links",
+    fnOpen: "Quote-free, SHA-256 verified",
+    plateTitle: "Plate I — Śrī Laṅkā Heritage Gazetteer",
+    dirHeading: "The Atlas Directory",
+    dirDek:
+      "All eleven repositories and web platforms unified under *.lankaatlas.org, organized by scholarly division.",
+    roomHeading: "The Reading Room",
+    roomDek:
+      "Live public editions ready for immediate reading, verification, and classroom use.",
+    feat1Title: "DhammaAtlas & Line-by-Line Quote Verifier",
+    feat1Body:
+      "Search 794 bilingual Pāli and Sinhala entries across canonical concepts, Jātaka stories, and historical sites. Audit widely circulated quotes against pinned Buddha Jayanthi Tipiṭaka (Tipitaka.lk) and SuttaCentral editions—separating canonical scripture from later commentary and misattribution.",
+    feat2Title: "Tipiṭaka Cosmos",
+    feat2Body:
+      "3D constellation and 2D parallel reader spanning 13 Khuddaka Nikāya BJT books, 214 canonical concepts, and 30,000+ verified primary-source links.",
+    feat3Title: "Jātaka Cosmos",
+    feat3Body:
+      "Sinhala-first Puskola library uniting the 550-title Jātaka catalogue, 30 verified illustrated narratives, and the 48-stop Saṃsāra Thread with Scholar Desk OCR proofs.",
+    openEdition: "Open Edition ↗",
+    openVerifier: "Quote Verifier ↗",
+    stdHeading: "Editorial & Provenance Standards",
+    macHeading: "Machine-Readable & MCP Access",
+    macIntro:
+      "Every LankaAtlas dataset publishes open, quote-free manifests and connects to read-only Model Context Protocol (MCP) endpoints so AI research agents cite primary records without hallucination.",
+    mcpLabel: "Public Streamable HTTP MCP (No API Key)",
+    plannedMcpLabel: "Canonical subdomain route:",
+    manifestsLabel: "Open Discovery Files",
+    ecoJsonDesc: "Bilingual 11-domain registry",
+    llmsTxtDesc: "LLM & agent orientation guide",
+    sitemapDesc: "Canonical crawl index",
+    urnLabel: "Stable URN Grammar",
     copyBtn: "Copy",
     copiedToast: "Copied to clipboard",
     footerTagline:
-      "Open educational, cultural, and AI research infrastructure for Sri Lanka. MIT Licensed.",
-    searchPlaceholder:
-      "Search domains, Tipiṭaka, Mahāvaṃsa, MCP, manuscripts... (press /)",
-    openApp: "Open Live App ↗",
-    openDomain: "Visit Domain ↗",
-    viewSource: "GitHub ↗",
-    statusLabels: { live: "Live", active: "Active Dev", planned: "Planned" },
-    showingCount: (n, total) => `Showing ${n} of ${total} LankaAtlas domains`,
-    noMatches: "No domains matched your search. Try another keyword or switch category."
+      "Open educational, cultural, and AI research infrastructure for Sri Lanka. Published under the MIT License; hosted on Cloudflare Edge.",
+    openLink: "Open ↗",
+    sourceLink: "Source",
+    themeToDark: "Nocturnal",
+    themeToLight: "Archival Paper",
+    statusLabels: { live: "Live", active: "In Development", planned: "Planned" },
+    showingCount: (n, total) => `${n} of ${total} entries`,
+    noMatches: "No domains matched your lookup.",
+    divisions: {
+      dhamma: "I. Canonical & Dhamma Archives",
+      heritage: "II. Chronicles & Historical Geography",
+      ai: "III. Manuscripts & Research Intelligence",
+      platform: "IV. Core Portal, Open API & Protocol Layer"
+    }
   },
   si: {
+    utilityLocation: "ශ්‍රී ලංකාව · විවෘත පර්යේෂණ සංරක්ෂණාගාරය",
     brandSub: "LankaAtlas.org",
-    navEcosystem: "පද්ධතිය",
-    navAtlas: "තාරකා මණ්ඩලය",
-    navArchitecture: "වසම් සිතියම",
-    navPrinciples: "ප්‍රමිතීන්",
-    navDevelopers: "AI සහ MCP",
-    heroEyebrow: "විවෘත දැනුම් යටිතල පහසුකම · ශ්‍රී ලංකාව",
-    heroTitleLine1: "එක් වසමක්.",
-    heroTitleLine2: "සමස්ත දැනුම් විශ්වයක්.",
+    navDirectory: "වසම් නාමාවලිය",
+    navReadingRoom: "කියවීම් ශාලාව",
+    navStandards: "ප්‍රමිතීන්",
+    navMachine: "API සහ MCP",
+    folioLabel: "පත්‍රිකා I · ජාතික ඩිජිටල් මානවශාස්ත්‍ර සහ AI යටිතල පහසුකම",
+    heroHeadline:
+      "ශ්‍රී ලංකාවේ ත්‍රිපිටක, ඓතිහාසික සහ භූගෝලීය දැනුම එක් කරන විවෘත ඩිජිටල් ඇට්ලසය.",
     heroLead:
-      "LankaAtlas.org යනු පාලි හා සිංහල ත්‍රිපිටක සංරක්ෂණාගාර, මහාවංශ වංශකථා, ශ්‍රී ලංකාවේ පුරාණ භූගෝල විද්‍යාව, පුස්කොළ අත්පිටපත් AI සහ මුළා නොවන MCP පර්යේෂණ නියෝජිතයින් එක් විවෘත, මූලාශ්‍ර-පාදක වහලක් යටට ගෙන එන ප්‍රධාන වේදිකාවයි.",
-    heroCtaPrimary: "වසම් 11 ගවේෂණය කරන්න",
-    heroCtaSecondary: "MCP හරහා AI සම්බන්ධ කරන්න",
-    statDomainsLabel: "ඒකාබද්ධ වසම්",
-    statLinksLabel: "තහවුරු කළ සබැඳි",
-    statJatakaLabel: "ජාතක නාමාවලිය",
-    statMcpLabel: "MCP මෙවලම්",
-    constellationKicker: "අන්තර්ක්‍රියාකාරී සැකැස්ම",
-    constellationTitle: "උප-වසම් තාරකා මණ්ඩලය",
-    ecoKicker: "ලංකා ඇට්ලස් පද්ධතිය",
-    ecoTitle: "සෑම වේදිකාවක්ම සහ උප-වසමක්ම ගවේෂණය කරන්න",
-    ecoSubtitle:
-      "සෑම ව්‍යාපෘතියක්ම ස්වාධීන විවෘත-මූලාශ්‍ර කේත ගබඩාවක් ලෙස ක්‍රියාත්මක වෙමින් *.lankaatlas.org යටතේ ඒකාබද්ධ වේ.",
-    archKicker: "එක් වසමක් · Cloudflare Edge",
-    archTitle: "උප-වසම් යොමුකිරීම් සහ යෙදවුම් සැලැස්ම",
-    archSubtitle:
-      "Cloudflare Registrar සහ ස්වයංක්‍රීය GitHub Actions හරහා සෑම උප-වසමක්ම Cloudflare Workers මත වේගවත්ව ක්‍රියාත්මක වේ.",
-    colDomain: "වසම",
-    colProject: "ව්‍යාපෘතිය",
-    colStatus: "තත්ත්වය",
-    colHosting: "යෙදවුම් පද්ධතිය",
-    colRepo: "මූලාශ්‍ර ගබඩාව",
-    prinKicker: "විද්වත් ප්‍රමිතීන්",
-    prinTitle: "විද්වතුන්, පුරවැසියන් සහ විශ්වසනීය AI සඳහා",
-    devKicker: "යන්ත්‍ර-කියවිය හැකි යටිතල පහසුකම්",
-    devTitle: "AI නියෝජිතයින්, MCP සහ විවෘත දත්ත සම්බන්ධ කරන්න",
-    devSubtitle:
-      "මුළා නොවන මූලාශ්‍ර සත්‍යාපනය සඳහා අපගේ Streamable HTTP MCP ද්වාරය, JSON ප්‍රකාශන සහ ස්ථාවර URN කේත භාවිතා කරන්න.",
-    devMcpHeading: "පොදු Streamable HTTP MCP",
-    devMcpDesc:
-      "API යතුරක් අවශ්‍ය නොවේ. Claude, Cursor, Antigravity හෝ අභිරුචි AI නියෝජිතයින් සෘජුව සම්බන්ධ කරන්න.",
-    plannedMcpLabel: "සම්මත උප-වසම් ඉලක්කය:",
-    devManifestHeading: "යන්ත්‍ර-කියවිය හැකි ප්‍රකාශන",
-    devManifestDesc:
-      "සෑම සක්‍රීය LankaAtlas වසමක්ම සහ දත්ත ව්‍යුහයක්ම ක්‍රමලේඛනගතව හඳුනාගන්න.",
-    copyBtn: "පිටපත් කරන්න",
+      "LankaAtlas.org මගින් පාලි හා සිංහල ත්‍රිපිටක සංරක්ෂණාගාර, මහාවංශ වංශකථා, ශිලාලේඛන භූගෝල විද්‍යාව, පුස්කොළ අත්පිටපත් AI සහ මූලාශ්‍ර-පාදක MCP මෙවලම් එක් විවෘත වසමක් යටතේ ගොනු කරයි.",
+    searchLabel: "නාමාවලි සෙවුම",
+    searchPlaceholder:
+      "වසම් සොයන්න — ත්‍රිපිටකය, ජාතක, මහාවංශය, සිතියම්, MCP...",
+    fnDomains: "ඒකාබද්ධ *.lankaatlas.org වසම්",
+    fnLinks: "තහවුරු කළ ප්‍රාථමික මූලාශ්‍ර සබැඳි",
+    fnOpen: "විවෘත MIT, SHA-256 තහවුරු කළ",
+    plateTitle: "සිතියම් I — ශ්‍රී ලංකා උරුම",
+    dirHeading: "ඇට්ලස් වසම් නාමාවලිය",
+    dirDek:
+      "*.lankaatlas.org යටතේ ඒකාබද්ධ වූ සියලුම ව්‍යාපෘති 11 විද්වත් අංශ හතරක් යටතේ වර්ගීකරණය කර ඇත.",
+    roomHeading: "කියවීම් ශාලාව",
+    roomDek:
+      "දැන්ම කියවීමට, පාඨ සත්‍යාපනයට සහ අධ්‍යයනයට භාවිතා කළ හැකි සජීවී සංස්කරණ.",
+    feat1Title: "ධම්ම ඇට්ලස් සහ පාඨ සත්‍යාපන යන්ත්‍රය",
+    feat1Body:
+      "ත්‍රිපිටක සංකල්ප, ජාතක කතා සහ ඓතිහාසික ස්ථාන ඇතුළත් ද්විභාෂා අයිතම 794ක් සොයන්න. බුද්ධ ජයන්ති ත්‍රිපිටකය (Tipitaka.lk) සහ SuttaCentral මූලාශ්‍ර මත පදනම්ව උපුටා දැක්වීම් සත්‍යාපනය කරන්න.",
+    feat2Title: "ත්‍රිපිටක කොස්මොස්",
+    feat2Body:
+      "ඛුද්දක නිකාය BJT ග්‍රන්ථ 13ක්, ත්‍රිපිටක සංකල්ප 214ක් සහ තහවුරු කළ සබැඳි 30,000+ක් එක් කරන 3D/2D දැනුම් ජාලය.",
+    feat3Title: "ජාතක කොස්මොස්",
+    feat3Body:
+      "පන්සිය පනස් ජාතක නාමාවලිය, තහවුරු කළ චිත්‍ර කතා 30ක් සහ 48-පියවර සංසාර හුය එක් කරන සිංහල පුස්කොළ පුස්තකාලය.",
+    openEdition: "සංස්කරණය විවෘත කරන්න ↗",
+    openVerifier: "පාඨ සත්‍යාපකය ↗",
+    stdHeading: "සංස්කරණ සහ ප්‍රභව ප්‍රමිතීන්",
+    macHeading: "යන්ත්‍ර-කියවිය හැකි සහ MCP පිවිසුම",
+    macIntro:
+      "සෑම LankaAtlas දත්ත කට්ටලයක්ම විවෘත JSON ප්‍රකාශන සහ කියවීමට පමණක් වන MCP අතුරුමුහුණත් සපයයි.",
+    mcpLabel: "පොදු Streamable HTTP MCP (API යතුරක් නැත)",
+    plannedMcpLabel: "සම්මත උප-වසම් මාර්ගය:",
+    manifestsLabel: "විවෘත දත්ත ගොනු",
+    ecoJsonDesc: "ද්විභාෂා වසම් 11 නාමාවලිය",
+    llmsTxtDesc: "AI නියෝජිත මාර්ගෝපදේශය",
+    sitemapDesc: "වෙබ් අඩවි සිතියම",
+    urnLabel: "ස්ථාවර URN ව්‍යාකරණය",
+    copyBtn: "පිටපත්",
     copiedToast: "පසුරු පුවරුවට පිටපත් විය",
     footerTagline:
       "ශ්‍රී ලංකාව සඳහා විවෘත අධ්‍යාපනික, සංස්කෘතික සහ AI පර්යේෂණ යටිතල පහසුකම. MIT බලපත්‍රය.",
-    searchPlaceholder:
-      "වසම්, ත්‍රිපිටකය, මහාවංශය, MCP, අත්පිටපත් සොයන්න... (/ ඔබන්න)",
-    openApp: "වේදිකාව විවෘත කරන්න ↗",
-    openDomain: "වසමට පිවිසෙන්න ↗",
-    viewSource: "GitHub ↗",
+    openLink: "විවෘත ↗",
+    sourceLink: "කේතය",
+    themeToDark: "රාත්‍රී තේමාව",
+    themeToLight: "පත්‍රිකා තේමාව",
     statusLabels: { live: "සජීවී", active: "සංවර්ධනයේ", planned: "සැලසුම් කළ" },
-    showingCount: (n, total) => `ලංකා ඇට්ලස් වසම් ${total} න් ${n} ක් පෙන්වයි`,
-    noMatches: "ඔබගේ සෙවුමට ගැළපෙන වසම් හමු නොවීය. වෙනත් වචනයක් උත්සාහ කරන්න."
+    showingCount: (n, total) => `වසම් ${total} න් ${n} ක්`,
+    noMatches: "ඔබගේ සෙවුමට ගැළපෙන වසම් හමු නොවීය.",
+    divisions: {
+      dhamma: "I. ත්‍රිපිටක සහ ධර්ම සංරක්ෂණාගාර",
+      heritage: "II. වංශකථා සහ ඓතිහාසික භූගෝල විද්‍යාව",
+      ai: "III. පුස්කොළ අත්පිටපත් සහ AI පර්යේෂණ",
+      platform: "IV. ප්‍රධාන වේදිකාව, විවෘත API සහ MCP"
+    }
   }
 };
 
+const DIVISION_ORDER = ["dhamma", "heritage", "ai", "platform"];
+
 const state = {
   lang: localStorage.getItem("lankaatlas-lang") || "en",
-  theme: localStorage.getItem("lankaatlas-theme") || "dark",
+  theme: localStorage.getItem("lankaatlas-theme") || "light",
   category: "all",
   query: "",
-  activeNodeId: "portal",
+  activeSiteId: "anuradhapura",
   data: null
 };
 
 const el = {
-  langToggle: document.getElementById("langToggle"),
+  langEn: document.getElementById("langEn"),
+  langSi: document.getElementById("langSi"),
   themeToggle: document.getElementById("themeToggle"),
+  themeLabel: document.getElementById("themeLabel"),
   searchInput: document.getElementById("searchInput"),
-  filterTabs: document.getElementById("filterTabs"),
+  divisionTabs: document.getElementById("divisionTabs"),
   resultsMeta: document.getElementById("resultsMeta"),
-  projectsGrid: document.getElementById("projectsGrid"),
-  domainMatrixBody: document.getElementById("domainMatrixBody"),
-  principlesGrid: document.getElementById("principlesGrid"),
+  ledgerContainer: document.getElementById("ledgerContainer"),
+  standardsList: document.getElementById("standardsList"),
   urnList: document.getElementById("urnList"),
-  constellationSvg: document.getElementById("constellationSvg"),
-  activeNodeBadge: document.getElementById("activeNodeBadge"),
-  previewDomain: document.getElementById("previewDomain"),
-  previewDesc: document.getElementById("previewDesc"),
+  mapSitesLayer: document.getElementById("mapSitesLayer"),
+  siteCoords: document.getElementById("siteCoords"),
+  siteName: document.getElementById("siteName"),
+  siteEra: document.getElementById("siteEra"),
+  siteNote: document.getElementById("siteNote"),
   toast: document.getElementById("toast")
 };
 
@@ -156,12 +305,24 @@ function t(key) {
   return UI_STRINGS[state.lang]?.[key] ?? UI_STRINGS.en[key] ?? key;
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 function applyTheme(theme) {
   state.theme = theme;
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("lankaatlas-theme", theme);
-  const icon = el.themeToggle?.querySelector(".theme-icon");
-  if (icon) icon.textContent = theme === "dark" ? "☀" : "☾";
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#120f0d" : "#f6f1e7");
+  if (el.themeLabel) {
+    el.themeLabel.textContent = theme === "dark" ? t("themeToLight") : t("themeToDark");
+  }
 }
 
 function applyLanguage(lang) {
@@ -169,45 +330,118 @@ function applyLanguage(lang) {
   document.documentElement.lang = lang === "si" ? "si" : "en";
   localStorage.setItem("lankaatlas-lang", lang);
 
+  el.langEn?.setAttribute("aria-pressed", String(lang === "en"));
+  el.langSi?.setAttribute("aria-pressed", String(lang === "si"));
+
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const key = node.getAttribute("data-i18n");
     const val = t(key);
     if (typeof val === "string") node.textContent = val;
   });
 
-  if (el.langToggle) {
-    el.langToggle.querySelector(".lang-code").textContent = lang === "en" ? "සිං" : "EN";
+  if (el.searchInput) el.searchInput.placeholder = t("searchPlaceholder");
+  if (el.themeLabel) {
+    el.themeLabel.textContent = state.theme === "dark" ? t("themeToLight") : t("themeToDark");
   }
 
-  if (el.searchInput) {
-    el.searchInput.placeholder = t("searchPlaceholder");
-  }
+  renderMapSites();
+  updateSiteCaption(state.activeSiteId);
 
   if (state.data) {
-    renderFilters();
-    renderProjects();
-    renderMatrix();
-    renderPrinciples();
-    updateConstellationPreview(state.activeNodeId);
+    renderDivisionTabs();
+    renderLedger();
+    renderStandards();
   }
 }
 
-function renderFilters() {
-  if (!el.filterTabs || !state.data) return;
-  el.filterTabs.innerHTML = "";
+function renderMapSites() {
+  if (!el.mapSitesLayer) return;
+  const ns = "http://www.w3.org/2000/svg";
+  el.mapSitesLayer.innerHTML = "";
+
+  for (const site of HERITAGE_SITES) {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("class", `map-site${site.id === state.activeSiteId ? " is-active" : ""}`);
+    g.setAttribute("data-site-id", site.id);
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", `${site.nameEn} (${site.coords})`);
+
+    const hit = document.createElementNS(ns, "circle");
+    hit.setAttribute("cx", site.x);
+    hit.setAttribute("cy", site.y);
+    hit.setAttribute("r", "14");
+    hit.setAttribute("fill", "transparent");
+    g.appendChild(hit);
+
+    const ring = document.createElementNS(ns, "circle");
+    ring.setAttribute("class", "site-ring");
+    ring.setAttribute("cx", site.x);
+    ring.setAttribute("cy", site.y);
+    ring.setAttribute("r", "8");
+    g.appendChild(ring);
+
+    const dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("class", "site-dot");
+    dot.setAttribute("cx", site.x);
+    dot.setAttribute("cy", site.y);
+    dot.setAttribute("r", "3.8");
+    g.appendChild(dot);
+
+    const label = document.createElementNS(ns, "text");
+    label.setAttribute("class", "map-site-label");
+    label.setAttribute("x", site.labelX);
+    label.setAttribute("y", site.labelY);
+    label.setAttribute("text-anchor", site.anchor);
+    label.textContent = (state.lang === "si" ? site.nameSi : site.nameEn).split(" · ")[0];
+    g.appendChild(label);
+
+    g.addEventListener("mouseenter", () => selectSite(site.id));
+    g.addEventListener("click", () => selectSite(site.id));
+    g.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        selectSite(site.id);
+      }
+    });
+
+    el.mapSitesLayer.appendChild(g);
+  }
+}
+
+function selectSite(siteId) {
+  state.activeSiteId = siteId;
+  document.querySelectorAll(".map-site").forEach((node) => {
+    node.classList.toggle("is-active", node.getAttribute("data-site-id") === siteId);
+  });
+  updateSiteCaption(siteId);
+}
+
+function updateSiteCaption(siteId) {
+  const site = HERITAGE_SITES.find((s) => s.id === siteId) || HERITAGE_SITES[0];
+  if (!site) return;
+  if (el.siteCoords) el.siteCoords.textContent = site.coords;
+  if (el.siteName) el.siteName.textContent = state.lang === "si" ? site.nameSi : site.nameEn;
+  if (el.siteEra) el.siteEra.textContent = site.era;
+  if (el.siteNote) el.siteNote.textContent = state.lang === "si" ? site.noteSi : site.noteEn;
+}
+
+function renderDivisionTabs() {
+  if (!el.divisionTabs || !state.data) return;
+  el.divisionTabs.innerHTML = "";
   for (const cat of state.data.categories) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "filter-tab";
+    btn.className = "division-tab";
     btn.role = "tab";
     btn.setAttribute("aria-selected", String(state.category === cat.id));
     btn.textContent = state.lang === "si" ? cat.labelSi : cat.labelEn;
     btn.addEventListener("click", () => {
       state.category = cat.id;
-      renderFilters();
-      renderProjects();
+      renderDivisionTabs();
+      renderLedger();
     });
-    el.filterTabs.appendChild(btn);
+    el.divisionTabs.appendChild(btn);
   }
 }
 
@@ -233,245 +467,89 @@ function getFilteredProjects() {
   });
 }
 
-function renderProjects() {
-  if (!el.projectsGrid || !state.data) return;
+function renderLedger() {
+  if (!el.ledgerContainer || !state.data) return;
   const items = getFilteredProjects();
   const total = state.data.projects.length;
   el.resultsMeta.textContent = items.length ? t("showingCount")(items.length, total) : t("noMatches");
-  el.projectsGrid.innerHTML = "";
+  el.ledgerContainer.innerHTML = "";
+
+  if (!items.length) return;
 
   const statusLabels = t("statusLabels");
+  const divisions = t("divisions");
 
-  for (const p of items) {
-    const card = document.createElement("article");
-    card.className = `project-card${state.activeNodeId === p.id ? " is-highlighted" : ""}`;
-    card.id = `card-${p.id}`;
+  for (const divKey of DIVISION_ORDER) {
+    const groupItems = items.filter((p) => p.category === divKey);
+    if (!groupItems.length) continue;
 
-    const name = state.lang === "si" ? p.nameSi : p.nameEn;
-    const desc = state.lang === "si" ? p.shortSi : p.shortEn;
-    const statusText = statusLabels[p.status] || p.status;
-    const targetUrl = p.liveUrl || p.url;
-    const actionLabel = p.status === "live" ? t("openApp") : t("openDomain");
+    const section = document.createElement("div");
+    section.className = "ledger-group";
 
-    const metricsHtml = (p.metrics || [])
-      .map((m) => `<span class="metric-chip">${escapeHtml(m)}</span>`)
-      .join("");
+    const heading = document.createElement("h3");
+    heading.className = "ledger-group-title";
+    heading.textContent = divisions[divKey] || divKey;
+    section.appendChild(heading);
 
-    card.innerHTML = `
-      <div>
-        <div class="card-top">
-          <span class="card-domain">${escapeHtml(p.domain)}</span>
-          <span class="status-pill status-${escapeHtml(p.status)}">${escapeHtml(statusText)}</span>
+    const list = document.createElement("div");
+    list.className = "ledger-list";
+
+    for (const p of groupItems) {
+      const row = document.createElement("article");
+      row.className = "ledger-row";
+      const name = state.lang === "si" ? p.nameSi : p.nameEn;
+      const desc = state.lang === "si" ? p.shortSi : p.shortEn;
+      const targetUrl = p.liveUrl || p.url;
+      const scopeLine = (p.metrics || []).join(" · ");
+
+      row.innerHTML = `
+        <div>
+          <a class="ledger-domain" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.domain)}</a>
         </div>
-        <h3 class="card-title">${escapeHtml(name)}</h3>
-        <p class="card-desc">${escapeHtml(desc)}</p>
-        <div class="card-metrics">${metricsHtml}</div>
-      </div>
-      <div class="card-actions">
-        <a class="card-link-primary" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(actionLabel)}</a>
-        <a class="card-link-repo" href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("viewSource"))}</a>
-      </div>
-    `;
+        <div>
+          <h4 class="ledger-title">${escapeHtml(name)}</h4>
+          <p class="ledger-desc">${escapeHtml(desc)}</p>
+          ${scopeLine ? `<div class="ledger-scope">${escapeHtml(scopeLine)}</div>` : ""}
+        </div>
+        <div>
+          <span class="status-indicator status-${escapeHtml(p.status)}">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(statusLabels[p.status] || p.status)}</span>
+          </span>
+        </div>
+        <div class="ledger-actions">
+          <a class="editorial-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openLink"))}</a>
+          <a class="editorial-link secondary" href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("sourceLink"))}</a>
+        </div>
+      `;
+      list.appendChild(row);
+    }
 
-    card.addEventListener("mouseenter", () => selectNode(p.id, false));
-    el.projectsGrid.appendChild(card);
+    section.appendChild(list);
+    el.ledgerContainer.appendChild(section);
   }
 }
 
-function renderMatrix() {
-  if (!el.domainMatrixBody || !state.data) return;
-  const statusLabels = t("statusLabels");
-  el.domainMatrixBody.innerHTML = "";
-
-  for (const p of state.data.projects) {
-    const tr = document.createElement("tr");
-    const name = state.lang === "si" ? p.nameSi : p.nameEn;
-    const repoShort = p.repo.replace("https://github.com/", "");
-    const targetUrl = p.liveUrl || p.url;
-
-    tr.innerHTML = `
-      <td><a class="domain-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.domain)}</a></td>
-      <td><strong>${escapeHtml(name)}</strong></td>
-      <td><span class="status-pill status-${escapeHtml(p.status)}">${escapeHtml(statusLabels[p.status] || p.status)}</span></td>
-      <td>${escapeHtml(p.hosting)}</td>
-      <td><a class="card-link-repo" href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repoShort)} ↗</a></td>
-    `;
-    el.domainMatrixBody.appendChild(tr);
+function renderStandards() {
+  if (!el.standardsList || !state.data) return;
+  el.standardsList.innerHTML = "";
+  for (const pr of state.data.organization.principles) {
+    const dt = document.createElement("dt");
+    dt.textContent = state.lang === "si" ? pr.titleSi : pr.titleEn;
+    const dd = document.createElement("dd");
+    dd.textContent = state.lang === "si" ? pr.summarySi : pr.summaryEn;
+    el.standardsList.append(dt, dd);
   }
-}
-
-function renderPrinciples() {
-  if (!el.principlesGrid || !state.data) return;
-  el.principlesGrid.innerHTML = "";
-  state.data.organization.principles.forEach((pr, idx) => {
-    const card = document.createElement("article");
-    card.className = "principle-card";
-    const title = state.lang === "si" ? pr.titleSi : pr.titleEn;
-    const summary = state.lang === "si" ? pr.summarySi : pr.summaryEn;
-    card.innerHTML = `
-      <span class="principle-num">0${idx + 1}</span>
-      <h3>${escapeHtml(title)}</h3>
-      <p>${escapeHtml(summary)}</p>
-    `;
-    el.principlesGrid.appendChild(card);
-  });
 }
 
 function renderUrns() {
   if (!el.urnList || !state.data?.developer?.urnExamples) return;
   el.urnList.innerHTML = "";
   for (const urn of state.data.developer.urnExamples) {
-    const span = document.createElement("span");
-    span.className = "urn-chip";
-    span.textContent = urn;
-    el.urnList.appendChild(span);
+    const code = document.createElement("code");
+    code.textContent = urn;
+    el.urnList.appendChild(code);
   }
-}
-
-function renderConstellation() {
-  const svg = el.constellationSvg;
-  if (!svg || !state.data) return;
-
-  const cx = 220;
-  const cy = 220;
-  const orbitR = 148;
-  const ns = "http://www.w3.org/2000/svg";
-  svg.innerHTML = "";
-
-  // Background guide rings
-  [68, 112, orbitR, 188].forEach((r, idx) => {
-    const c = document.createElementNS(ns, "circle");
-    c.setAttribute("cx", cx);
-    c.setAttribute("cy", cy);
-    c.setAttribute("r", r);
-    c.setAttribute("fill", "none");
-    c.setAttribute("stroke", "currentColor");
-    c.setAttribute("stroke-opacity", idx === 2 ? "0.28" : "0.11");
-    c.setAttribute("stroke-dasharray", idx % 2 === 1 ? "4 5" : "");
-    svg.appendChild(c);
-  });
-
-  const satellites = state.data.projects.filter((p) => p.id !== "portal");
-
-  // Spokes
-  satellites.forEach((p, idx) => {
-    const rad = ((idx * 36 - 90) * Math.PI) / 180;
-    const x = cx + orbitR * Math.cos(rad);
-    const y = cy + orbitR * Math.sin(rad);
-
-    const line = document.createElementNS(ns, "line");
-    line.setAttribute("x1", cx);
-    line.setAttribute("y1", cy);
-    line.setAttribute("x2", x);
-    line.setAttribute("y2", y);
-    line.setAttribute("stroke", "var(--gold)");
-    line.setAttribute("stroke-opacity", "0.22");
-    line.setAttribute("stroke-width", "1");
-    svg.appendChild(line);
-  });
-
-  // Satellite nodes
-  satellites.forEach((p, idx) => {
-    const rad = ((idx * 36 - 90) * Math.PI) / 180;
-    const x = cx + orbitR * Math.cos(rad);
-    const y = cy + orbitR * Math.sin(rad);
-    const lx = cx + (orbitR + 28) * Math.cos(rad);
-    const ly = cy + (orbitR + 28) * Math.sin(rad);
-
-    const g = document.createElementNS(ns, "g");
-    g.setAttribute("class", "orbit-node");
-    g.setAttribute("data-node-id", p.id);
-    g.setAttribute("tabindex", "0");
-    g.setAttribute("role", "button");
-    g.setAttribute("aria-label", `${p.nameEn} (${p.domain})`);
-
-    const dot = document.createElementNS(ns, "circle");
-    dot.setAttribute("class", "node-dot");
-    dot.setAttribute("cx", x);
-    dot.setAttribute("cy", y);
-    dot.setAttribute("r", p.status === "live" ? "10" : "8");
-    dot.setAttribute("fill", p.status === "live" ? "var(--gold)" : p.status === "active" ? "var(--amber)" : "var(--surface-elevated)");
-    dot.setAttribute("stroke", "var(--gold-bright)");
-    dot.setAttribute("stroke-width", "1.5");
-    g.appendChild(dot);
-
-    const label = document.createElementNS(ns, "text");
-    label.setAttribute("class", "orbit-label");
-    label.setAttribute("x", lx);
-    label.setAttribute("y", ly + 3);
-    label.setAttribute("text-anchor", Math.cos(rad) > 0.2 ? "start" : Math.cos(rad) < -0.2 ? "end" : "middle");
-    label.textContent = p.domain.replace(".lankaatlas.org", "");
-    g.appendChild(label);
-
-    g.addEventListener("mouseenter", () => selectNode(p.id, false));
-    g.addEventListener("click", () => selectNode(p.id, true));
-    g.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        selectNode(p.id, true);
-      }
-    });
-
-    svg.appendChild(g);
-  });
-
-  // Central hub node (lankaatlas.org)
-  const hub = document.createElementNS(ns, "g");
-  hub.setAttribute("class", "orbit-node is-active");
-  hub.setAttribute("data-node-id", "portal");
-  hub.setAttribute("tabindex", "0");
-  hub.setAttribute("role", "button");
-  hub.setAttribute("aria-label", "LankaAtlas Main Platform (lankaatlas.org)");
-
-  const hubOuter = document.createElementNS(ns, "circle");
-  hubOuter.setAttribute("cx", cx);
-  hubOuter.setAttribute("cy", cy);
-  hubOuter.setAttribute("r", "34");
-  hubOuter.setAttribute("fill", "var(--crimson)");
-  hubOuter.setAttribute("stroke", "var(--gold-bright)");
-  hubOuter.setAttribute("stroke-width", "2.5");
-  hub.appendChild(hubOuter);
-
-  const hubText = document.createElementNS(ns, "text");
-  hubText.setAttribute("x", cx);
-  hubText.setAttribute("y", cy + 4);
-  hubText.setAttribute("text-anchor", "middle");
-  hubText.setAttribute("fill", "#f7f0e4");
-  hubText.setAttribute("font-size", "11");
-  hubText.setAttribute("font-weight", "700");
-  hubText.textContent = "LANKA";
-  hub.appendChild(hubText);
-
-  hub.addEventListener("mouseenter", () => selectNode("portal", false));
-  hub.addEventListener("click", () => selectNode("portal", true));
-  svg.appendChild(hub);
-}
-
-function selectNode(nodeId, scrollToCard) {
-  state.activeNodeId = nodeId;
-  document.querySelectorAll(".orbit-node").forEach((n) => {
-    n.classList.toggle("is-active", n.getAttribute("data-node-id") === nodeId);
-  });
-  document.querySelectorAll(".project-card").forEach((c) => {
-    c.classList.toggle("is-highlighted", c.id === `card-${nodeId}`);
-  });
-  updateConstellationPreview(nodeId);
-
-  if (scrollToCard) {
-    const card = document.getElementById(`card-${nodeId}`);
-    if (card) {
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  }
-}
-
-function updateConstellationPreview(nodeId) {
-  if (!state.data) return;
-  const project = state.data.projects.find((p) => p.id === nodeId) || state.data.projects[0];
-  if (!project) return;
-  if (el.activeNodeBadge) el.activeNodeBadge.textContent = project.domain;
-  if (el.previewDomain) el.previewDomain.textContent = `${project.domain} — ${state.lang === "si" ? project.nameSi : project.nameEn}`;
-  if (el.previewDesc) el.previewDesc.textContent = state.lang === "si" ? project.shortSi : project.shortEn;
 }
 
 function showToast(message) {
@@ -481,30 +559,19 @@ function showToast(message) {
   clearTimeout(showToast._timer);
   showToast._timer = setTimeout(() => {
     el.toast.hidden = true;
-  }, 2200);
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+  }, 2000);
 }
 
 function wireEvents() {
+  el.langEn?.addEventListener("click", () => applyLanguage("en"));
+  el.langSi?.addEventListener("click", () => applyLanguage("si"));
   el.themeToggle?.addEventListener("click", () => {
     applyTheme(state.theme === "dark" ? "light" : "dark");
   });
 
-  el.langToggle?.addEventListener("click", () => {
-    applyLanguage(state.lang === "en" ? "si" : "en");
-  });
-
   el.searchInput?.addEventListener("input", (ev) => {
     state.query = ev.target.value;
-    renderProjects();
+    renderLedger();
   });
 
   document.addEventListener("keydown", (ev) => {
@@ -530,20 +597,18 @@ function wireEvents() {
 
 async function init() {
   applyTheme(state.theme);
+  renderMapSites();
   wireEvents();
 
   try {
     const res = await fetch("/ecosystem.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
-    renderConstellation();
     renderUrns();
     applyLanguage(state.lang);
   } catch (err) {
     console.error("Failed to load ecosystem.json:", err);
-    if (el.resultsMeta) {
-      el.resultsMeta.textContent = "Unable to load ecosystem registry.";
-    }
+    if (el.resultsMeta) el.resultsMeta.textContent = "Unable to load ecosystem registry.";
   }
 
   if ("serviceWorker" in navigator) {

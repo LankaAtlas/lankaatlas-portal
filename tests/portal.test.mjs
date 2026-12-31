@@ -39,15 +39,16 @@ test("ecosystem.json contains all 11 LankaAtlas domains with bilingual metadata"
   }
 });
 
-test("index.html includes canonical SEO, PWA manifest, and required mount nodes", () => {
+test("index.html includes canonical SEO, PWA manifest, cartographic plate, and ledger nodes", () => {
   const html = readFileSync(join(root, "index.html"), "utf8");
   assert.match(html, /<link rel="canonical" href="https:\/\/lankaatlas\.org\/"/);
   assert.match(html, /manifest\.webmanifest/);
-  assert.match(html, /id="constellationSvg"/);
-  assert.match(html, /id="projectsGrid"/);
-  assert.match(html, /id="domainMatrixBody"/);
+  assert.match(html, /id="lankaMapSvg"/);
+  assert.match(html, /id="ledgerContainer"/);
+  assert.match(html, /id="divisionTabs"/);
   assert.match(html, /id="searchInput"/);
-  assert.match(html, /id="langToggle"/);
+  assert.match(html, /id="langEn"/);
+  assert.match(html, /id="langSi"/);
   assert.match(html, /id="themeToggle"/);
 });
 
