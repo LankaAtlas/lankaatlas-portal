@@ -8,6 +8,7 @@
 - `https://dhamma.lankaatlas.org` — DhammaAtlas Portal, 794-entry search, 40-entry Quote & Passage Verifier (`DhammaAtlas/dhamma-atlas`)
 - `https://tipitaka.lankaatlas.org` — Tipiṭaka Cosmos 3D/2D constellation & 214 canonical concepts (`DhammaAtlas/tipitaka-knowledge-graph`)
 - `https://jataka.lankaatlas.org` — Jātaka Cosmos 550-title Sinhala Puskola library (`DhammaAtlas/jataka-knowledge-graph`)
+- `https://puredhamma.lankaatlas.org` — PureDhamma Cosmos 3D/2D English essay reader & Sutta cross-links (`DhammaAtlas/puredhamma-cosmos`)
 - `https://history.lankaatlas.org` — Mahāvaṃsa & Buddhist Historical Atlas (`DhammaAtlas/buddhist-historical-atlas`)
 - `https://maps.lankaatlas.org` — Ancient Geography, Heritage & Brāhmī Epigraphy (`LankaAtlas/lankaatlas-core`)
 - `https://manuscripts.lankaatlas.org` — Manuscript AI OCR/HTR & witness alignment (`DhammaAtlas/manuscript-intelligence-platform`)
@@ -18,8 +19,8 @@
 ## Machine-Readable Endpoints
 
 - Ecosystem Registry JSON: https://lankaatlas.org/ecosystem.json
-- Current Public MCP Streamable HTTP Endpoint: https://dhammapada-cosmos.laceypigeon64.chatgpt.site/api/mcp
-- Planned Canonical MCP Endpoint: https://mcp.lankaatlas.org/api/mcp
+- Public MCP Streamable HTTP Endpoint: https://mcp.lankaatlas.org/api/mcp
+- MCP Health Check: https://mcp.lankaatlas.org/healthz
 
 ## Stable URN Grammar
 

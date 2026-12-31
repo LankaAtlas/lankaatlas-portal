@@ -160,7 +160,7 @@ const UI_STRINGS = {
     plateTitle: "Plate I — Śrī Laṅkā Heritage Gazetteer",
     dirHeading: "The Atlas Directory",
     dirDek:
-      "All ten public repositories and web platforms unified under *.lankaatlas.org, organized by scholarly division.",
+      "All eleven public repositories and web platforms unified under *.lankaatlas.org, organized by scholarly division.",
     roomHeading: "The Reading Room",
     roomDek:
       "Live public editions ready for immediate reading, verification, and classroom use.",
@@ -180,9 +180,9 @@ const UI_STRINGS = {
     macIntro:
       "Every LankaAtlas dataset publishes open, quote-free manifests and connects to read-only Model Context Protocol (MCP) endpoints so AI research agents cite primary records without hallucination.",
     mcpLabel: "Public Streamable HTTP MCP (No API Key)",
-    plannedMcpLabel: "Canonical subdomain route:",
+    plannedMcpLabel: "Health check endpoint:",
     manifestsLabel: "Open Discovery Files",
-    ecoJsonDesc: "Bilingual 10-domain registry",
+    ecoJsonDesc: "Bilingual 11-domain registry",
     llmsTxtDesc: "LLM & agent orientation guide",
     sitemapDesc: "Canonical crawl index",
     urnLabel: "Stable URN Grammar",
@@ -225,7 +225,7 @@ const UI_STRINGS = {
     plateTitle: "සිතියම් I — ශ්‍රී ලංකා උරුම",
     dirHeading: "ඇට්ලස් වසම් නාමාවලිය",
     dirDek:
-      "*.lankaatlas.org යටතේ ඒකාබද්ධ වූ සියලුම පොදු ව්‍යාපෘති 10 විද්වත් අංශ හතරක් යටතේ වර්ගීකරණය කර ඇත.",
+      "*.lankaatlas.org යටතේ ඒකාබද්ධ වූ සියලුම පොදු ව්‍යාපෘති 11 විද්වත් අංශ හතරක් යටතේ වර්ගීකරණය කර ඇත.",
     roomHeading: "කියවීම් ශාලාව",
     roomDek:
       "දැන්ම කියවීමට, පාඨ සත්‍යාපනයට සහ අධ්‍යයනයට භාවිතා කළ හැකි සජීවී සංස්කරණ.",
@@ -245,9 +245,9 @@ const UI_STRINGS = {
     macIntro:
       "සෑම LankaAtlas දත්ත කට්ටලයක්ම විවෘත JSON ප්‍රකාශන සහ කියවීමට පමණක් වන MCP අතුරුමුහුණත් සපයයි.",
     mcpLabel: "පොදු Streamable HTTP MCP (API යතුරක් නැත)",
-    plannedMcpLabel: "සම්මත උප-වසම් මාර්ගය:",
+    plannedMcpLabel: "තත්ත්ව පරීක්ෂාව (Health check):",
     manifestsLabel: "විවෘත දත්ත ගොනු",
-    ecoJsonDesc: "ද්විභාෂා වසම් 10 නාමාවලිය",
+    ecoJsonDesc: "ද්විභාෂා වසම් 11 නාමාවලිය",
     llmsTxtDesc: "AI නියෝජිත මාර්ගෝපදේශය",
     sitemapDesc: "වෙබ් අඩවි සිතියම",
     urnLabel: "ස්ථාවර URN ව්‍යාකරණය",
