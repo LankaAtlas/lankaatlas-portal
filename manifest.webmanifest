@@ -1,0 +1,17 @@
+{
+  "name": "LankaAtlas · ලංකා ඇට්ලස්",
+  "short_name": "LankaAtlas",
+  "description": "Open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure for Sri Lanka.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#140f0c",
+  "theme_color": "#140f0c",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

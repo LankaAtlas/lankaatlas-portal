@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="LankaAtlas emblem">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#2c1e14"/>
+      <stop offset="100%" stop-color="#130d0a"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5dc8c"/>
+      <stop offset="50%" stop-color="#e2be5a"/>
+      <stop offset="100%" stop-color="#b48629"/>
+    </linearGradient>
+    <linearGradient id="crimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c44437"/>
+      <stop offset="100%" stop-color="#8f2920"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="22" fill="none" stroke="url(#gold)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Outer atlas compass ring -->
+  <circle cx="64" cy="64" r="44" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.75"/>
+  <circle cx="64" cy="64" r="34" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <!-- Cardinal compass points -->
+  <polygon points="64,12 68,26 60,26" fill="url(#gold)"/>
+  <polygon points="64,116 68,102 60,102" fill="url(#gold)" opacity="0.7"/>
+  <polygon points="116,64 102,68 102,60" fill="url(#gold)" opacity="0.7"/>
+  <polygon points="12,64 26,68 26,60" fill="url(#gold)" opacity="0.7"/>
+  <!-- Stylised Sri Lankan lotus / meridian -->
+  <path d="M64 34 C72 46, 72 64, 64 82 C56 64, 56 46, 64 34 Z" fill="url(#gold)"/>
+  <path d="M64 42 C78 48, 86 64, 78 78 C69 72, 65 58, 64 42 Z" fill="url(#gold)" opacity="0.65"/>
+  <path d="M64 42 C50 48, 42 64, 50 78 C59 72, 63 58, 64 42 Z" fill="url(#gold)" opacity="0.65"/>
+  <circle cx="64" cy="64" r="6" fill="url(#crimson)" stroke="#f5dc8c" stroke-width="1.5"/>
+</svg>
