@@ -11,7 +11,7 @@ const EXPECTED_DOMAINS = [
   "dhamma.lankaatlas.org",
   "tipitaka.lankaatlas.org",
   "jataka.lankaatlas.org",
-  "puredhamma.lankaatlas.org",
+  "chronicles.lankaatlas.org",
   "history.lankaatlas.org",
   "maps.lankaatlas.org",
   "manuscripts.lankaatlas.org",
@@ -26,7 +26,7 @@ test("ecosystem.json contains all 11 public LankaAtlas domains with bilingual me
   assert.equal(eco.projects.length, 11);
 
   const domains = eco.projects.map((p) => p.domain);
-  assert.ok(!domains.some((d) => d.includes("waha\x72aka")), "Private domain must not appear in public portal");
+  assert.ok(!domains.some((d) => d.includes("waha\x72aka") || d.includes("puredhamma")), "Independent/private domains must not appear in public portal");
   for (const expected of EXPECTED_DOMAINS) {
     assert.ok(domains.includes(expected), `Missing domain: ${expected}`);
   }
@@ -70,7 +70,8 @@ test("index.html includes canonical SEO, hreflang, PNG OG card, valid JSON-LD, a
   for (const domain of EXPECTED_DOMAINS) {
     assert.ok(html.includes(domain), `Pre-rendered index.html missing domain: ${domain}`);
   }
-  assert.ok(!/waha\x72aka/i.test(html), "Private name must not appear in public index.html");
+  assert.ok(!/waha\x72aka|puredhamma/i.test(html), "Independent/private name must not appear in public index.html");
+  assert.ok(!/zero-hallucination/i.test(html), "Must not claim MCP eliminates hallucinations");
 });
 
 test("machine-readable files, PNG OG card, IndexNow key, and wrangler.jsonc are present and valid", () => {
@@ -79,6 +80,9 @@ test("machine-readable files, PNG OG card, IndexNow key, and wrangler.jsonc are 
     "llms-full.txt",
     "robots.txt",
     "sitemap.xml",
+    "_headers",
+    "worker.mjs",
+    ".well-known/mcp.json",
     "manifest.webmanifest",
     "icon.svg",
     "og-card.svg",
@@ -93,10 +97,10 @@ test("machine-readable files, PNG OG card, IndexNow key, and wrangler.jsonc are 
   const pngHeader = readFileSync(join(root, "og-card.png")).subarray(0, 8);
   assert.deepEqual(Array.from(pngHeader), [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
-  // Privacy guard across llms.txt & llms-full.txt
-  for (const f of ["llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml"]) {
+  // Privacy & Category C isolation guard across llms.txt & llms-full.txt
+  for (const f of ["llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml", ".well-known/mcp.json"]) {
     const content = readFileSync(join(root, f), "utf8");
-    assert.ok(!/waha\x72aka/i.test(content), `Private name must not appear in ${f}`);
+    assert.ok(!/waha\x72aka|puredhamma/i.test(content), `Independent/private name must not appear in ${f}`);
   }
 
   const manifest = JSON.parse(readFileSync(join(root, "manifest.webmanifest"), "utf8"));
@@ -115,6 +119,6 @@ test("live routes match the prerendered catalogue", () => {
  const eco = JSON.parse(readFileSync(join(root, "ecosystem.json"), "utf8"));
  const html = readFileSync(join(root, "index.html"), "utf8");
  assert.ok(eco.projects.every(p => p.status === "live"));
- assert.equal(Object.values(eco.developer.mcpRoutes).reduce((a,b)=>a+b),28);
+ assert.equal(Object.values(eco.developer.mcpRoutes).reduce((a,b)=>a+b),29);
  for (const path of Object.keys(eco.developer.mcpRoutes)) assert.ok(html.includes("https://mcp.lankaatlas.org"+path));
 });
