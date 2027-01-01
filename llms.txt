@@ -15,6 +15,7 @@ For a comprehensive, citation-ready reference of all live platforms, datasets, p
 
 ## Research and public services
 
+- https://puredhamma.lankaatlas.org/ — Interactive 3D/2D knowledge cosmos and reader for PureDhamma.net English interpretive essays (modern exposition, distinct from canonical Tipiṭaka), cross-linked with Sutta references.
 - https://chronicles.lankaatlas.org/ — Interactive knowledge graph of Sri Lankan monarchs, dynasties, nullable dates, places, and Mahāvaṃsa provenance receipts.
 - https://maps.lankaatlas.org/ — Citation-first Sri Lanka historical geography, ancient hydraulic kingdoms, Brāhmī inscriptions, and heritage gazetteer.
 - https://manuscripts.lankaatlas.org/ — Compare three synthetic witnesses, inspect uncertain readings and record corrections in this browser.

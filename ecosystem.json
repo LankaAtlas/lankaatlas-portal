@@ -74,7 +74,7 @@
       "shortEn": "Unified gateway to Sri Lankan knowledge, history, Dhamma texts, geography, and AI research.",
       "shortSi": "ශ්‍රී ලංකාවේ දැනුම, ඉතිහාසය, ධර්ම ග්‍රන්ථ, භූගෝල විද්‍යාව සහ AI පර්යේෂණ එක් කරන ප්‍රධාන ද්වාරය.",
       "metrics": [
-        "11 Public Domains",
+        "12 Public Domains",
         "Bilingual EN/SI",
         "Cloudflare Edge"
       ],
@@ -143,6 +143,27 @@
       ],
       "hosting": "Cloudflare Workers",
       "angle": 92,
+      "ring": 1
+    },
+    {
+      "id": "puredhamma",
+      "domain": "puredhamma.lankaatlas.org",
+      "url": "https://puredhamma.lankaatlas.org/",
+      "liveUrl": "https://puredhamma.lankaatlas.org/",
+      "repo": "https://github.com/DhammaAtlas/puredhamma-cosmos",
+      "category": "dhamma",
+      "status": "live",
+      "nameEn": "PureDhamma Cosmos",
+      "nameSi": "පියුර්ධම්ම කොස්මොස්",
+      "shortEn": "Interactive 3D/2D knowledge cosmos and reader for PureDhamma.net English interpretive essays, cross-linked with Tipiṭaka references.",
+      "shortSi": "PureDhamma.net ඉංග්‍රීසි ධර්ම ලිපි සඳහා ත්‍රිපිටක මූලාශ්‍ර සමඟ සම්බන්ධිත 3D/2D දැනුම් ජාලය සහ කියවනය.",
+      "metrics": [
+        "3D/2D Cosmos",
+        "855 Essays",
+        "Sutta Cross-Links"
+      ],
+      "hosting": "Cloudflare Workers",
+      "angle": 110,
       "ring": 1
     },
     {

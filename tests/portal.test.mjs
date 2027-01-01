@@ -11,6 +11,7 @@ const EXPECTED_DOMAINS = [
   "dhamma.lankaatlas.org",
   "tipitaka.lankaatlas.org",
   "jataka.lankaatlas.org",
+  "puredhamma.lankaatlas.org",
   "chronicles.lankaatlas.org",
   "history.lankaatlas.org",
   "maps.lankaatlas.org",
@@ -20,13 +21,13 @@ const EXPECTED_DOMAINS = [
   "mcp.lankaatlas.org"
 ];
 
-test("ecosystem.json contains all 11 public LankaAtlas domains with bilingual metadata", () => {
+test("ecosystem.json contains all 12 public LankaAtlas domains with bilingual metadata", () => {
   const eco = JSON.parse(readFileSync(join(root, "ecosystem.json"), "utf8"));
   assert.equal(eco.organization.domain, "lankaatlas.org");
-  assert.equal(eco.projects.length, 11);
+  assert.equal(eco.projects.length, 12);
 
   const domains = eco.projects.map((p) => p.domain);
-  assert.ok(!domains.some((d) => d.includes("waha\x72aka") || d.includes("puredhamma")), "Independent/private domains must not appear in public portal");
+  assert.ok(!domains.some((d) => d.includes("waha\x72aka")), "Private domain must not appear in public portal");
   for (const expected of EXPECTED_DOMAINS) {
     assert.ok(domains.includes(expected), `Missing domain: ${expected}`);
   }
@@ -70,7 +71,7 @@ test("index.html includes canonical SEO, hreflang, PNG OG card, valid JSON-LD, a
   for (const domain of EXPECTED_DOMAINS) {
     assert.ok(html.includes(domain), `Pre-rendered index.html missing domain: ${domain}`);
   }
-  assert.ok(!/waha\x72aka|puredhamma/i.test(html), "Independent/private name must not appear in public index.html");
+  assert.ok(!/waha\x72aka/i.test(html), "Private name must not appear in public index.html");
   assert.ok(!/zero-hallucination/i.test(html), "Must not claim MCP eliminates hallucinations");
 });
 
@@ -97,10 +98,10 @@ test("machine-readable files, PNG OG card, IndexNow key, and wrangler.jsonc are 
   const pngHeader = readFileSync(join(root, "og-card.png")).subarray(0, 8);
   assert.deepEqual(Array.from(pngHeader), [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
-  // Privacy & Category C isolation guard across llms.txt & llms-full.txt
+  // Privacy guard across llms.txt & llms-full.txt
   for (const f of ["llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml", ".well-known/mcp.json"]) {
     const content = readFileSync(join(root, f), "utf8");
-    assert.ok(!/waha\x72aka|puredhamma/i.test(content), `Independent/private name must not appear in ${f}`);
+    assert.ok(!/waha\x72aka/i.test(content), `Private name must not appear in ${f}`);
   }
 
   const manifest = JSON.parse(readFileSync(join(root, "manifest.webmanifest"), "utf8"));
