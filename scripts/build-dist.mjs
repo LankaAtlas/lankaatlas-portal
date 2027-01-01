@@ -19,7 +19,6 @@ const PUBLIC_FILES = [
   "llms.txt",
   "llms-full.txt",
   "_headers",
-  "_redirects",
   ".well-known",
   "lankaatlas9f4e2a7c8b1d4e6f3a5c0d.txt",
   ".nojekyll"

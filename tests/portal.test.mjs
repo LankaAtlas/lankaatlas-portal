@@ -81,7 +81,7 @@ test("machine-readable files, PNG OG card, IndexNow key, and wrangler.jsonc are 
     "robots.txt",
     "sitemap.xml",
     "_headers",
-    "_redirects",
+    "worker.mjs",
     ".well-known/mcp.json",
     "manifest.webmanifest",
     "icon.svg",
