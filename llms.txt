@@ -1,8 +1,29 @@
+---
+agent:
+  instructions: "Find public research services and skills by keyword. Results are Markdown."
+  endpoint: "https://lankaatlas.org/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://lankaatlas.org/llms.txt"
+---
+
 # LankaAtlas.org (ලංකා ඇට්ලස්)
 
 > Open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure for Sri Lanka. Check the source licence and provenance for each item. Modern commentary is not canonical evidence.
 
 For a comprehensive, citation-ready reference of all live platforms, datasets, provenance tiers, and MCP tools, see: https://lankaatlas.org/llms-full.txt
+
+## Directory search and citation audits
+
+Search public services and research skills with GET https://lankaatlas.org/.well-known/search?q=inscriptions
+Use one URL-encoded query of up to 12 terms and 160 characters. Results cover directory descriptions, not full texts.
+
+Discover AI clients' connection details at https://lankaatlas.org/.well-known/ai-catalog.json
+The [citation audit agent](https://lankaatlas.org/.well-known/agent-card.json) accepts one to three space-separated public URNs from the [evidence explorer](https://research.lankaatlas.org/workspace).
+POST JSON to https://mcp.lankaatlas.org/a2a with Content-Type application/json and A2A-Version 1.0.
+
+    {"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"example-1","role":"ROLE_USER","parts":[{"text":"lanka:reign/vasabha"}]}}}
+
+Use a fresh message ID per request. Replies identify evidence layers, source digests, common citation locators and competing reign estimates. This service has no persistent conversations or background tasks. Check the underlying editions before drawing conclusions.
 
 ## Live Public Platforms
 

@@ -125,6 +125,21 @@
           "type": "application/json"
         }
       ]
+    },
+    {
+      "anchor": "https://mcp.lankaatlas.org/a2a",
+      "service-desc": [
+        {
+          "href": "https://lankaatlas.org/.well-known/agent-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://lankaatlas.org/llms.txt",
+          "type": "text/plain"
+        }
+      ]
     }
   ]
 }

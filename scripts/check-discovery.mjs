@@ -35,10 +35,10 @@ const catalog = await request(home + "/.well-known/api-catalog");
 assert.match(catalog.headers.get("content-type"), /^application\/linkset\+json/);
 const { linkset } = JSON.parse(catalog.text);
 const manifest = JSON.parse((await request(home + "/.well-known/mcp.json")).text);
-assert.deepEqual(linkset.slice(1).map(x => x.anchor).sort(), manifest.endpoints.map(x => x.url).sort());
+assert.deepEqual(linkset.filter(x => x.anchor.endsWith("/mcp")).map(x => x.anchor).sort(), manifest.endpoints.map(x => x.url).sort());
 for (const entry of linkset) {
   for (const rel of ["service-desc", "service-doc", "status"]) {
-    for (const { href, type } of entry[rel]) {
+    for (const { href, type } of entry[rel] ?? []) {
       if (seen.has(href)) continue;
       const { headers, text } = await request(href);
       assert.equal(headers.get("content-type").split(";")[0], type, href);
@@ -61,6 +61,26 @@ for (const skill of index.skills) {
   assert.equal(skill.url, home + "/skills/" + skill.name + "/SKILL.md");
   const { text } = await request(skill.url);
   assert.equal("sha256:" + createHash("sha256").update(text).digest("hex"), skill.digest);
+}
+
+const search = await request(home + "/.well-known/search?q=inscriptions");
+assert.match(search.text, /^# Search results/);
+assert.match(search.text, /SKILL.md/);
+const ai = JSON.parse((await request(home + "/.well-known/ai-catalog.json")).text);
+for (const entry of ai.entries) if (!seen.has(entry.url)) await request(entry.url);
+const card = JSON.parse((await request(home + "/.well-known/agent-card.json")).text);
+assert.deepEqual(card, JSON.parse((await request(mcp + "/.well-known/agent-card.json")).text));
+assert.equal(card.supportedInterfaces[0].url, mcp + "/a2a");
+for (const text of card.skills[0].examples) {
+  const response = await request(mcp + "/a2a", {
+    method: "POST", headers: { "Content-Type": "application/json", "A2A-Version": "1.0" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "SendMessage", params: {
+      message: { role: "ROLE_USER", messageId: crypto.randomUUID(), parts: [{ text }] },
+    } }),
+  });
+  const { result } = JSON.parse(response.text);
+  assert.equal(result.message.role, "ROLE_AGENT");
+  assert.match(result.message.parts[0].text, /SHA-256/);
 }
 
 const samples = { core: "get_evidence_taxonomy", lanka: "atlas_overview", dhamma: "corpus_overview",

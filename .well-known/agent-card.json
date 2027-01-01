@@ -1,0 +1,39 @@
+{
+  "name": "LankaAtlas Evidence Assistant",
+  "version": "1.0.0",
+  "description": "Check up to three public catalogue URNs, distinguish evidence layers and flag competing regnal dates. Stateless and deterministic.",
+  "supportedInterfaces": [
+    {
+      "url": "https://mcp.lankaatlas.org/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "audit-citations",
+      "name": "Audit catalogue citations",
+      "description": "Send one to three whitespace-separated URNs. Get labelled references, source digests, shared locators and date disagreements. Catalogue inclusion does not prove historical or doctrinal claims.",
+      "tags": [
+        "provenance",
+        "citations",
+        "history",
+        "Pali"
+      ],
+      "examples": [
+        "lanka:reign/vasabha",
+        "dhamma:concept/ahirika dhamma:tipitaka/dhp244"
+      ]
+    }
+  ]
+}

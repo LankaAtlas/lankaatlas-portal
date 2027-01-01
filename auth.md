@@ -13,6 +13,8 @@ All public LankaAtlas and DhammaAtlas REST APIs (`https://api.lankaatlas.org/`) 
 - **User accounts / registration**: Not required.
 - **Write operations**: Disabled (`GET` / `OPTIONS` on REST APIs; `POST` JSON-RPC read-only tools on MCP).
 
+The citation audit agent at https://mcp.lankaatlas.org/a2a accepts anonymous A2A 1.0 SendMessage requests for public catalogue URNs. The directory search accepts GET queries at https://lankaatlas.org/.well-known/search?q=history. Send only public identifiers and search terms.
+
 ## Rate Limits & Abuse Protection
 
 To preserve fair access on free-tier infrastructure, Cloudflare edge rate limiting is active on:
