@@ -1,3 +1,5 @@
+import { searchDirectory } from "./search.mjs";
+
 export function prefersMarkdown(acceptHeader) {
   if (!acceptHeader || typeof acceptHeader !== "string") return false;
   let mdExact = null;
@@ -59,6 +61,8 @@ const SECURITY_HEADERS = {
 };
 
 const DISCOVERY_LINK_HEADER = [
+  '<https://lankaatlas.org/.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"',
+  '<https://lankaatlas.org/.well-known/search>; rel="search"; type="text/markdown"',
   '<https://lankaatlas.org/>; rel="canonical"',
   '<https://lankaatlas.org/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
   '<https://api.lankaatlas.org/v1/openapi.json>; rel="service-desc"; type="application/json"',
@@ -72,6 +76,8 @@ export async function handleRequest(request, env) {
     url.hostname = "lankaatlas.org";
     return Response.redirect(url.toString(), 301);
   }
+
+  if (url.pathname === "/.well-known/search") return searchDirectory(request, SECURITY_HEADERS);
 
   const isDocRoute = (request.method === "GET" || request.method === "HEAD") &&
     (url.pathname === "/" || url.pathname === "/index.html");

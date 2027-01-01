@@ -1,0 +1,30 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:lankaatlas.org:federated:mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://lankaatlas.org/.well-known/mcp/server-card.json"
+    },
+    {
+      "identifier": "urn:air:lankaatlas.org:evidence:a2a",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://lankaatlas.org/.well-known/agent-card.json"
+    },
+    {
+      "identifier": "urn:air:lankaatlas.org:dhamma-atlas-research:skill",
+      "type": "application/agent-skills+md",
+      "url": "https://lankaatlas.org/skills/dhamma-atlas-research/SKILL.md"
+    },
+    {
+      "identifier": "urn:air:lankaatlas.org:lanka-atlas-heritage:skill",
+      "type": "application/agent-skills+md",
+      "url": "https://lankaatlas.org/skills/lanka-atlas-heritage/SKILL.md"
+    },
+    {
+      "identifier": "urn:air:lankaatlas.org:lankaatlas-evidence-verification:skill",
+      "type": "application/agent-skills+md",
+      "url": "https://lankaatlas.org/skills/lankaatlas-evidence-verification/SKILL.md"
+    }
+  ]
+}
