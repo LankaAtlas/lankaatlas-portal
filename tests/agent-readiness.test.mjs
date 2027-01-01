@@ -112,15 +112,21 @@ test("RFC 9727 api-catalog, MCP Server Card, Agent Skills Index, and auth.md are
   assert.ok(!/waha\x72aka|\.internal/i.test(JSON.stringify(mcpCard)));
 
   const skillsIndex = JSON.parse(readFileSync(join(root, ".well-known", "agent-skills", "index.json"), "utf8"));
+  assert.equal(skillsIndex.$schema, "https://schemas.agentskills.io/discovery/0.2.0/schema.json");
   assert.equal(skillsIndex.skills.length, 3);
   for (const s of skillsIndex.skills) {
     const skillText = readFileSync(join(root, "skills", s.name, "SKILL.md"));
+    assert.equal(s.type, "skill-md");
+    assert.equal(s.url, "https://lankaatlas.org/skills/" + s.name + "/SKILL.md");
+    assert.equal(skillText.toString().split("\n")[2], "description: " + s.description);
     const expected = "sha256:" + createHash("sha256").update(skillText).digest("hex");
     assert.equal(s.digest, expected, `Digest mismatch for skill ${s.name}`);
     assert.ok(!/waha\x72aka/i.test(skillText.toString("utf8")));
   }
 
   const authMd = readFileSync(join(root, "auth.md"), "utf8");
+  assert.match(authMd, /^# auth\.md\r?\n/i);
+  assert.match(authMd, /Retry-After/);
   assert.match(authMd, /Anonymous Read-Only/i);
   assert.ok(!/waha\x72aka/i.test(authMd));
 });
