@@ -1,13 +1,13 @@
 # LankaAtlas.org (ලංකා ඇට්ලස්)
 
-> Open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure for Sri Lanka. MIT licensed, quote-free, SHA-256 verified.
+> Open, citation-first digital humanities, historical geography, Buddhist textual research, and AI infrastructure for Sri Lanka. Check the source licence and provenance for each item. Modern commentary is not canonical evidence.
 
 For a comprehensive, citation-ready reference of all live platforms, datasets, provenance tiers, and MCP tools, see: https://lankaatlas.org/llms-full.txt
 
 ## Live Public Platforms
 
-- [LankaAtlas Main Portal](https://lankaatlas.org/): Bilingual (English / සිංහල) gateway and 11-domain registry (`LankaAtlas/lankaatlas-portal`).
-- [DhammaAtlas & Quote Verifier](https://dhamma.lankaatlas.org/): 794-entry bilingual Pāli & Sinhala search, 40-entry Quote & Passage Verifier (`https://dhamma.lankaatlas.org/verify/`), Study Pathways, and Daily Folio (`DhammaAtlas/dhamma-atlas`).
+- [LankaAtlas Main Portal](https://lankaatlas.org/): Bilingual (English / සිංහල) gateway and public domain registry (`LankaAtlas/lankaatlas-portal`).
+- [DhammaAtlas & Quote Verifier](https://dhamma.lankaatlas.org/): bilingual Pāli & Sinhala search, 40-entry Quote & Passage Verifier (`https://dhamma.lankaatlas.org/verify/`), Study Pathways, and Daily Folio (`DhammaAtlas/dhamma-atlas`).
 - [Tipiṭaka Cosmos](https://tipitaka.lankaatlas.org/): Interactive 3D constellation and 2D parallel reader mapping 13 Khuddaka Nikāya BJT books, 214 canonical concepts, and 30,000+ verified primary-source links (`DhammaAtlas/tipitaka-knowledge-graph`).
 - [Jātaka Cosmos](https://jataka.lankaatlas.org/): Sinhala-first Puskola library uniting the 550-title Jātaka catalogue, 30 verified illustrated stories, 48-stop Saṃsāra Thread, and Scholar Desk OCR proofs (`DhammaAtlas/jataka-knowledge-graph`).
 - [Buddhist Historical Atlas](https://history.lankaatlas.org/): Evidence-tiered historical geography of 30 classical South and Southeast Asian Theravāda sites and 9 Buddhist Councils transmission stops (`DhammaAtlas/buddhist-historical-atlas`).

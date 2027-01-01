@@ -1,0 +1,130 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.lankaatlas.org/",
+      "service-desc": [
+        {
+          "href": "https://api.lankaatlas.org/v1/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://api.lankaatlas.org/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://api.lankaatlas.org/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mcp.lankaatlas.org/mcp",
+      "service-desc": [
+        {
+          "href": "https://mcp.lankaatlas.org/.well-known/mcp.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://mcp.lankaatlas.org/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mcp.lankaatlas.org/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mcp.lankaatlas.org/dhamma/mcp",
+      "service-desc": [
+        {
+          "href": "https://dhamma.lankaatlas.org/.well-known/mcp.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://dhamma.lankaatlas.org/developers/",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mcp.lankaatlas.org/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mcp.lankaatlas.org/lanka/mcp",
+      "service-desc": [
+        {
+          "href": "https://mcp.lankaatlas.org/.well-known/mcp.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://maps.lankaatlas.org/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mcp.lankaatlas.org/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mcp.lankaatlas.org/inscriptions/mcp",
+      "service-desc": [
+        {
+          "href": "https://mcp.lankaatlas.org/.well-known/mcp.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://api.lankaatlas.org/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mcp.lankaatlas.org/health",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mcp.lankaatlas.org/chronicles/mcp",
+      "service-desc": [
+        {
+          "href": "https://mcp.lankaatlas.org/.well-known/mcp.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://chronicles.lankaatlas.org/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://mcp.lankaatlas.org/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

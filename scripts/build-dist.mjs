@@ -8,6 +8,7 @@ const distDir = join(rootDir, "dist");
 const PUBLIC_FILES = [
   "styles.css",
   "portal.js",
+  "webmcp.js",
   "sw.js",
   "ecosystem.json",
   "icon.svg",
@@ -18,6 +19,8 @@ const PUBLIC_FILES = [
   "sitemap.xml",
   "llms.txt",
   "llms-full.txt",
+  "auth.md",
+  "skills",
   "_headers",
   ".well-known",
   "lankaatlas9f4e2a7c8b1d4e6f3a5c0d.txt",

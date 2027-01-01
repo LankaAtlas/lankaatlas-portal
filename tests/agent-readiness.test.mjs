@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { prefersMarkdown, handleRequest } from "../worker.mjs";
+import { createLankaAtlasWebMcpTools, registerLankaAtlasWebMcp } from "../webmcp.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -53,7 +55,9 @@ test("worker serves Markdown with Vary: Accept, canonical Link, Content-Signal, 
   assert.equal(mdRes.status, 200);
   assert.equal(mdRes.headers.get("content-type"), "text/markdown; charset=utf-8");
   assert.match(mdRes.headers.get("vary") || "", /\bAccept\b/i);
-  assert.equal(mdRes.headers.get("link"), '<https://lankaatlas.org/>; rel="canonical"');
+  assert.match(mdRes.headers.get("link") || "", /rel="canonical"/);
+  assert.match(mdRes.headers.get("link") || "", /rel="api-catalog"/);
+  assert.match(mdRes.headers.get("link") || "", /rel="service-desc"/);
   assert.equal(mdRes.headers.get("content-signal"), "search=yes, ai-input=yes, ai-train=no");
   assert.ok(Number(mdRes.headers.get("x-markdown-tokens")) > 0);
   const mdBody = await mdRes.text();
@@ -82,4 +86,71 @@ test("worker serves Markdown with Vary: Accept, canonical Link, Content-Signal, 
   const wwwRes = await handleRequest(new Request("https://www.lankaatlas.org/"), mockEnv);
   assert.equal(wwwRes.status, 301);
   assert.equal(wwwRes.headers.get("location"), "https://lankaatlas.org/");
+});
+
+test("RFC 9727 api-catalog, MCP Server Card, Agent Skills Index, and auth.md are valid and exclude private content", () => {
+  const apiCatalogRaw = readFileSync(join(root, ".well-known", "api-catalog"), "utf8");
+  const apiCatalog = JSON.parse(apiCatalogRaw);
+  assert.ok(Array.isArray(apiCatalog.linkset) && apiCatalog.linkset.length >= 5);
+  assert.ok(!/waha\x72aka/i.test(apiCatalogRaw));
+  for (const entry of apiCatalog.linkset) {
+    assert.match(entry.anchor, /^https:\/\//);
+    assert.ok(Array.isArray(entry["service-desc"]) && entry["service-desc"].length > 0);
+    assert.ok(Array.isArray(entry["service-doc"]) && entry["service-doc"].length > 0);
+  }
+
+  const mcpCard = JSON.parse(readFileSync(join(root, ".well-known", "mcp.json"), "utf8"));
+  const serverCard = JSON.parse(readFileSync(join(root, ".well-known", "mcp", "server-card.json"), "utf8"));
+  assert.equal(mcpCard.name, "org.lankaatlas/lankaatlas-federated-mcp");
+  assert.equal(mcpCard.serverInfo.name, "lankaatlas-federated-mcp");
+  assert.equal(mcpCard.transport, "streamable-http");
+  assert.equal(mcpCard.authentication.required, false);
+  assert.equal(serverCard.name, mcpCard.name);
+  assert.equal(serverCard.version, mcpCard.serverInfo.version);
+  assert.equal(serverCard.remotes[0].url, mcpCard.endpoints[0].url);
+  assert.ok(serverCard.description.length <= 100);
+  assert.ok(!/waha\x72aka|\.internal/i.test(JSON.stringify(mcpCard)));
+
+  const skillsIndex = JSON.parse(readFileSync(join(root, ".well-known", "agent-skills", "index.json"), "utf8"));
+  assert.equal(skillsIndex.skills.length, 3);
+  for (const s of skillsIndex.skills) {
+    const skillText = readFileSync(join(root, "skills", s.name, "SKILL.md"));
+    const expected = "sha256:" + createHash("sha256").update(skillText).digest("hex");
+    assert.equal(s.digest, expected, `Digest mismatch for skill ${s.name}`);
+    assert.ok(!/waha\x72aka/i.test(skillText.toString("utf8")));
+  }
+
+  const authMd = readFileSync(join(root, "auth.md"), "utf8");
+  assert.match(authMd, /Anonymous Read-Only/i);
+  assert.ok(!/waha\x72aka/i.test(authMd));
+});
+
+test("WebMCP pilot feature-detects safely, validates inputs, and executes read-only tools", async () => {
+  assert.equal(registerLankaAtlasWebMcp(null), false);
+  const registered = [];
+  const ok = registerLankaAtlasWebMcp({ registerTool: (t) => registered.push(t) });
+  assert.equal(ok, true);
+  assert.equal(registered.length, 2);
+  assert.ok(registered.every(t => t.naturalLanguageProperties.inputSchema === t.inputSchema));
+  assert.ok(registered.every((t) => t.readOnlyHint === true));
+
+  const eco = JSON.parse(readFileSync(join(root, "ecosystem.json"), "utf8"));
+  const tools = createLankaAtlasWebMcpTools({
+    fetchImpl: async () => new Response(JSON.stringify(eco), { status: 200 }),
+  });
+  const searchRes = await tools[0].execute({ query: "tipitaka", category: "dhamma" });
+  assert.equal(searchRes.count, 1);
+  assert.equal(searchRes.domains[0].domain, "tipitaka.lankaatlas.org");
+  await assert.rejects(() => tools[0].execute({ query: "x".repeat(101) }));
+  await assert.rejects(() => tools[0].execute({ query: "a", url: "https://example.com" }));
+});
+
+test("invalid weights fall back to HTML and existing headers survive negotiation", async () => {
+  assert.equal(prefersMarkdown("text/markdown;q=no"), false);
+  const response = await handleRequest(new Request("https://lankaatlas.org/"), {
+    ASSETS: { fetch: () => new Response("", { headers: { Link: "</style.css>; rel=preload", Vary: "Origin", "Cache-Control": "no-cache" } }) },
+  });
+  assert.match(response.headers.get("link"), /preload/);
+  assert.equal(response.headers.get("vary"), "Origin, Accept");
+  assert.equal(response.headers.get("cache-control"), "no-cache");
 });
