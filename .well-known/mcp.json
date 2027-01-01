@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "organization": "LankaAtlas & DhammaAtlas",
+  "website": "https://lankaatlas.org/",
+  "policy": "Read-only, evidence-grounded MCP endpoints for approved Category A (LankaAtlas) and Category B (DhammaAtlas) public datasets. Independent Category C research platforms are intentionally excluded.",
+  "protocol_versions": ["2025-03-26", "2024-11-05"],
+  "transport": "streamable-http",
+  "endpoints": [
+    {
+      "id": "core",
+      "name": "LankaAtlas Federated Core MCP",
+      "category": "A",
+      "url": "https://mcp.lankaatlas.org/mcp"
+    },
+    {
+      "id": "lanka",
+      "name": "Lanka Atlas Historical Geography MCP",
+      "category": "A",
+      "url": "https://mcp.lankaatlas.org/lanka/mcp"
+    },
+    {
+      "id": "dhamma",
+      "name": "DhammaAtlas Research MCP",
+      "category": "B",
+      "url": "https://mcp.lankaatlas.org/dhamma/mcp"
+    },
+    {
+      "id": "inscriptions",
+      "name": "Sri Lankan Inscriptions MCP",
+      "category": "A",
+      "url": "https://mcp.lankaatlas.org/inscriptions/mcp"
+    },
+    {
+      "id": "chronicles",
+      "name": "Mahāvaṃsa & Chronicles MCP",
+      "category": "A",
+      "url": "https://mcp.lankaatlas.org/chronicles/mcp"
+    }
+  ]
+}

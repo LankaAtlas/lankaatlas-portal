@@ -18,6 +18,9 @@ const PUBLIC_FILES = [
   "sitemap.xml",
   "llms.txt",
   "llms-full.txt",
+  "_headers",
+  "_redirects",
+  ".well-known",
   "lankaatlas9f4e2a7c8b1d4e6f3a5c0d.txt",
   ".nojekyll"
 ];
@@ -133,7 +136,7 @@ for (const file of PUBLIC_FILES) {
   if (!existsSync(src)) {
     throw new Error(`Missing required public asset: ${file}`);
   }
-  cpSync(src, join(distDir, file));
+  cpSync(src, join(distDir, file), { recursive: true });
 }
 
 console.log(`Pre-rendered index.html and staged ${PUBLIC_FILES.length + 1} public assets into dist/`);

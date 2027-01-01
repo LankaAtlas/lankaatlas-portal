@@ -25,11 +25,11 @@
         "summarySi": "පොදු දත්ත කට්ටල SHA-256 මගින් තහවුරු කර ඇති අතර බුද්ධ ජයන්ති ත්‍රිපිටකය (Tipitaka.lk) වැනි ප්‍රමුඛ ප්‍රාථමික මූලාශ්‍ර වෙත සෘජුව සම්බන්ධ වේ."
       },
       {
-        "id": "zero-hallucination-ai",
-        "titleEn": "Zero-Hallucination AI Grounding",
-        "titleSi": "මුළා නොවන AI පර්යේෂණ පදනම",
-        "summaryEn": "Machine-readable manifests, stable URNs, and read-only MCP servers allow AI agents to verify passages, inscriptions, and places against primary records.",
-        "summarySi": "යන්ත්‍ර-කියවිය හැකි ප්‍රකාශන, ස්ථාවර URN කේත සහ කියවීමට පමණක් වන MCP සේවාදායක හරහා AI නියෝජිතයින්ට ප්‍රාථමික වාර්තා මත පදනම්ව සත්‍යාපනය කළ හැක."
+        "id": "evidence-grounded-ai",
+        "titleEn": "Evidence-Grounded AI Retrieval",
+        "titleSi": "සාක්ෂි-පාදක AI පර්යේෂණ පදනම",
+        "summaryEn": "Machine-readable manifests, stable URNs, and read-only MCP servers support evidence-grounded retrieval and citation verification against primary records.",
+        "summarySi": "යන්ත්‍ර-කියවිය හැකි ප්‍රකාශන, ස්ථාවර URN කේත සහ කියවීමට පමණක් වන MCP සේවාදායක මගින් ප්‍රාථමික වාර්තා මත පදනම්ව සාක්ෂි ලබා ගැනීම සහ උපුටා දැක්වීම් සත්‍යාපනය කිරීමට සහාය වේ."
       }
     ]
   },
@@ -146,21 +146,21 @@
       "ring": 1
     },
     {
-      "id": "puredhamma",
-      "domain": "puredhamma.lankaatlas.org",
-      "url": "https://puredhamma.lankaatlas.org/",
-      "liveUrl": "https://puredhamma.lankaatlas.org/",
-      "repo": "https://github.com/DhammaAtlas/puredhamma-cosmos",
-      "category": "dhamma",
+      "id": "chronicles",
+      "domain": "chronicles.lankaatlas.org",
+      "url": "https://chronicles.lankaatlas.org/",
+      "liveUrl": "https://chronicles.lankaatlas.org/",
+      "repo": "https://github.com/chamarairesh1982/mahavamsa-graph",
+      "category": "heritage",
       "status": "live",
-      "nameEn": "PureDhamma Cosmos",
-      "nameSi": "පියුර්ධම්ම කොස්මොස්",
-      "shortEn": "Interactive 3D/2D knowledge cosmos and scholarly reader for PureDhamma.net English essays, cross-linked with SuttaCentral and DhammaAtlas.",
-      "shortSi": "PureDhamma.net ඉංග්‍රීසි ධර්ම ලිපි සඳහා SuttaCentral සහ DhammaAtlas සමඟ සම්බන්ධිත 3D/2D දැනුම් ජාලය සහ කියවනය.",
+      "nameEn": "Mahāvaṃsa & Royal Chronicles",
+      "nameSi": "මහාවංශය සහ රාජ වංශකථා",
+      "shortEn": "Interactive knowledge graph of Sri Lankan monarchs, dynasties, nullable dates, places, and chronicle provenance receipts.",
+      "shortSi": "ශ්‍රී ලංකාවේ රජවරුන්, රාජවංශ, ස්ථාන සහ මහාවංශ මූලාශ්‍ර සාක්ෂි සිතියම්ගත කරන අන්තර්ක්‍රියාකාරී දැනුම් ජාලය.",
       "metrics": [
-        "3D/2D Cosmos",
-        "Study Pathways",
-        "SuttaCross-Links"
+        "107 Nodes",
+        "279 Edges",
+        "Chronicle Receipts"
       ],
       "hosting": "Cloudflare Workers",
       "angle": 128,
@@ -172,12 +172,12 @@
       "url": "https://history.lankaatlas.org/",
       "liveUrl": "https://history.lankaatlas.org/",
       "repo": "https://github.com/DhammaAtlas/buddhist-historical-atlas",
-      "category": "heritage",
+      "category": "dhamma",
       "status": "live",
-      "nameEn": "Mahāvaṃsa & Chronicles",
-      "nameSi": "මහාවංශය සහ වංශකථා",
-      "shortEn": "Evidence-tiered chronicle and Buddhist Councils transmission overlay separating canonical attestation, Mahāvaṃsa tradition, and archaeology.",
-      "shortSi": "මුල් ත්‍රිපිටක සාක්ෂි, මහාවංශ සම්ප්‍රදාය සහ පුරාවිද්‍යාත්මක සාධක වෙන් කර දක්වන ඓතිහාසික වංශකථා සිතියම.",
+      "nameEn": "Buddhist Historical Atlas",
+      "nameSi": "බෞද්ධ ඓතිහාසික සිතියම",
+      "shortEn": "Evidence-tiered historical geography and Buddhist Councils transmission overlay separating canonical attestation, chronicle tradition, and archaeology.",
+      "shortSi": "මුල් ත්‍රිපිටක සාක්ෂි, වංශකථා සම්ප්‍රදාය සහ පුරාවිද්‍යාත්මක සාධක වෙන් කර දක්වන බෞද්ධ ඓතිහාසික භූගෝල සිතියම.",
       "metrics": [
         "30 Classical Sites",
         "9 Council Stops",
@@ -280,10 +280,10 @@
       "status": "live",
       "nameEn": "AI & MCP Integration",
       "nameSi": "AI සහ MCP සම්බන්ධතාව",
-      "shortEn": "Read-only federation with 25 existing tools and three Mahāvaṃsa tools.",
-      "shortSi": "මහාවංස මෙවලම් තුනක් ඇතුළුව කියවීමට පමණක් වන මෙවලම් 28ක්.",
+      "shortEn": "Read-only federation with 29 verified tools across core, Lanka Atlas, DhammaAtlas, inscriptions, and Mahāvaṃsa chronicles.",
+      "shortSi": "මහාවංස මෙවලම් ඇතුළුව කියවීමට පමණක් වන සත්‍යාපිත MCP මෙවලම් 29ක්.",
       "metrics": [
-        "28 MCP tools",
+        "29 MCP tools",
         "5 routes",
         "No API key"
       ],
@@ -305,7 +305,7 @@
       "lanka:inscription/<id>"
     ],
     "mcpRoutes": {
-      "/mcp": 4,
+      "/mcp": 5,
       "/lanka/mcp": 7,
       "/dhamma/mcp": 11,
       "/inscriptions/mcp": 3,

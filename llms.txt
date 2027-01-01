@@ -15,7 +15,7 @@ For a comprehensive, citation-ready reference of all live platforms, datasets, p
 
 ## Research and public services
 
-- https://puredhamma.lankaatlas.org/ — Interactive 3D/2D knowledge cosmos and scholarly reader for PureDhamma.net English essays, cross-linked with SuttaCentral and DhammaAtlas.
+- https://chronicles.lankaatlas.org/ — Interactive knowledge graph of Sri Lankan monarchs, dynasties, nullable dates, places, and Mahāvaṃsa provenance receipts.
 - https://maps.lankaatlas.org/ — Citation-first Sri Lanka historical geography, ancient hydraulic kingdoms, Brāhmī inscriptions, and heritage gazetteer.
 - https://manuscripts.lankaatlas.org/ — Compare three synthetic witnesses, inspect uncertain readings and record corrections in this browser.
 - https://research.lankaatlas.org/ — Search linked records, compare reign dates, map waterways and inspect paired verification tests.
@@ -23,14 +23,15 @@ For a comprehensive, citation-ready reference of all live platforms, datasets, p
 - https://research.lankaatlas.org/workspace
 - https://research.lankaatlas.org/hydro
 
-## Federated MCP · 28 read-only tools
+## Federated MCP · 29 read-only tools
 
-- https://mcp.lankaatlas.org/mcp · 4 tools
+- https://mcp.lankaatlas.org/mcp · 5 tools
 - https://mcp.lankaatlas.org/lanka/mcp · 7 tools
 - https://mcp.lankaatlas.org/dhamma/mcp · 11 tools
 - https://mcp.lankaatlas.org/inscriptions/mcp · 3 tools
 - https://mcp.lankaatlas.org/chronicles/mcp · 3 tools
 - /api/mcp aliases /lanka/mcp.
+- Discovery manifest: https://mcp.lankaatlas.org/.well-known/mcp.json
 
 ## Machine-Readable Endpoints
 
