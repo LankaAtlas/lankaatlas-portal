@@ -1,4 +1,6 @@
-# LankaAtlas & DhammaAtlas — Public Access & Authentication Policy
+# auth.md
+
+LankaAtlas and DhammaAtlas public research services accept anonymous requests. No agent registration, identity proof, credential exchange or account claim is needed.
 
 Canonical URL: https://lankaatlas.org/auth.md
 
@@ -18,7 +20,11 @@ To preserve fair access on free-tier infrastructure, Cloudflare edge rate limiti
 - `https://mcp.lankaatlas.org/*`
 - `https://api.lankaatlas.org/*`
 
-Clients exceeding burst thresholds receive `HTTP 429 Too Many Requests` and should apply exponential backoff. The gateway limits MCP requests to 16 KiB and core JSON responses to 64 KiB. No fixed request quota is promised. Respect Retry-After when supplied.
+Treat the two hosts as sharing a request budget. In a production check, 30 consecutive MCP health requests succeeded. The next returned HTTP 429 with Retry-After of 10 seconds. The API also returned 429 during that window. Both recovered after the delay. This observation is not a guaranteed quota.
+
+On HTTP 429, pause requests to both hosts for the Retry-After interval. If the header is absent, use exponential backoff with jitter. Cache discovery documents according to their response headers and avoid parallel retries.
+
+The gateway limits MCP requests to 16 KiB and core JSON responses to 64 KiB.
 
 ## Content Usage Rights & AI Crawler Policy
 
