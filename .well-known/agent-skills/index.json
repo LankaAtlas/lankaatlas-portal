@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "dhamma-atlas-research",
+      "type": "skill-md",
+      "description": "Evidence-grounded Pāli and Sinhala Buddhist textual research across Dhamma Ontology, Tipiṭaka Cosmos, Jātaka Cosmos (550 catalogue), Buddhist Historical Atlas (30 sites), and Quote Verification via the read-only DhammaAtlas MCP endpoint.",
+      "url": "https://lankaatlas.org/skills/dhamma-atlas-research/SKILL.md",
+      "digest": "sha256:166ecc0a20fcbe2ef02a53303d7b837e3763d9317c82b765745edbb66432d652"
+    },
+    {
+      "name": "lanka-atlas-heritage",
+      "type": "skill-md",
+      "description": "Citation-first Sri Lankan historical geography (100 verified sites, 9 routes, 3 hydraulic cascades), Brāhmī & medieval epigraphy (18 inscriptions), and Mahāvaṃsa royal chronicles via read-only LankaAtlas MCP endpoints.",
+      "url": "https://lankaatlas.org/skills/lanka-atlas-heritage/SKILL.md",
+      "digest": "sha256:d52bc030b7ce08b49730f2384c92c3211b79d2b2afb2254869c2e8bf6f706b62"
+    },
+    {
+      "name": "lankaatlas-evidence-verification",
+      "type": "skill-md",
+      "description": "Deterministic URN resolution, 11-class evidence taxonomy lookup, LankaAtlas v1 Epistemic Evidence Envelope validation, and EDEL scholarly contradiction detection via the core federated MCP and Open API.",
+      "url": "https://lankaatlas.org/skills/lankaatlas-evidence-verification/SKILL.md",
+      "digest": "sha256:d9190da4172bd70a6cfc5302dc26134e01a6f0ce396e63b8b66b3bdf3b168dc9"
+    }
+  ]
+}

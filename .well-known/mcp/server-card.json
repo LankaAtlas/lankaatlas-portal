@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "org.lankaatlas/lankaatlas-federated-mcp",
+  "description": "Resolve research URNs, inspect evidence classes and check scholarly claims for conflicts.",
+  "version": "0.2.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.lankaatlas.org/mcp",
+      "supportedProtocolVersions": [
+        "2025-03-26",
+        "2024-11-05"
+      ]
+    }
+  ],
+  "websiteUrl": "https://lankaatlas.org/"
+}

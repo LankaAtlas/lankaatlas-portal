@@ -13,6 +13,7 @@ export function prefersMarkdown(acceptHeader) {
     let validQ = true;
     for (let i = 1; i < segments.length; i++) {
       const m = /^q\s*=\s*([0-9.]+)$/i.exec(segments[i]);
+      if (/^q\s*=/i.test(segments[i]) && (!m || !/^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/.test(m[1]))) validQ = false;
       if (m) {
         const parsed = Number(m[1]);
         if (!Number.isFinite(parsed) || parsed < 0 || parsed > 1) {
@@ -57,6 +58,14 @@ const SECURITY_HEADERS = {
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
 };
 
+const DISCOVERY_LINK_HEADER = [
+  '<https://lankaatlas.org/>; rel="canonical"',
+  '<https://lankaatlas.org/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+  '<https://api.lankaatlas.org/v1/openapi.json>; rel="service-desc"; type="application/json"',
+  '<https://lankaatlas.org/llms.txt>; rel="service-doc"; type="text/plain"',
+  '<https://lankaatlas.org/.well-known/mcp.json>; rel="describedby"; type="application/json"',
+].join(", ");
+
 export async function handleRequest(request, env) {
   const url = new URL(request.url);
   if (url.hostname === "www.lankaatlas.org") {
@@ -78,7 +87,7 @@ export async function handleRequest(request, env) {
           ...SECURITY_HEADERS,
           "content-type": "text/markdown; charset=utf-8",
           "vary": "Accept",
-          "link": '<https://lankaatlas.org/>; rel="canonical"',
+          "link": DISCOVERY_LINK_HEADER,
           "content-signal": "search=yes, ai-input=yes, ai-train=no",
           "x-markdown-tokens": String(approxTokens),
           "cache-control": "public, max-age=300, must-revalidate",
@@ -92,6 +101,7 @@ export async function handleRequest(request, env) {
 
   const headers = new Headers(assetResp.headers);
   appendVaryAccept(headers);
+  headers.append("link", DISCOVERY_LINK_HEADER);
   return new Response(assetResp.body, {
     status: assetResp.status,
     statusText: assetResp.statusText,

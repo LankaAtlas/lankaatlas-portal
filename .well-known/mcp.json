@@ -1,10 +1,32 @@
 {
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "version": "0.2.0",
   "schema_version": "1.0",
+  "protocolVersion": "2025-03-26",
+  "protocol_versions": [
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "name": "org.lankaatlas/lankaatlas-federated-mcp",
+  "serverInfo": {
+    "name": "lankaatlas-federated-mcp",
+    "title": "LankaAtlas & DhammaAtlas Federated MCP",
+    "version": "0.2.0"
+  },
   "organization": "LankaAtlas & DhammaAtlas",
   "website": "https://lankaatlas.org/",
-  "policy": "Read-only, evidence-grounded MCP endpoints for approved Category A (LankaAtlas) and Category B (DhammaAtlas) public datasets. Independent Category C research platforms are intentionally excluded.",
-  "protocol_versions": ["2025-03-26", "2024-11-05"],
+  "description": "Resolve research URNs, inspect evidence classes and check scholarly claims for conflicts.",
+  "documentationUrl": "https://lankaatlas.org/llms.txt",
+  "authDocumentationUrl": "https://lankaatlas.org/auth.md",
   "transport": "streamable-http",
+  "authentication": {
+    "required": false,
+    "type": "none",
+    "documentation": "https://lankaatlas.org/auth.md"
+  },
+  "capabilities": {
+    "tools": {}
+  },
   "endpoints": [
     {
       "id": "core",
@@ -35,6 +57,16 @@
       "name": "Mahāvaṃsa & Chronicles MCP",
       "category": "A",
       "url": "https://mcp.lankaatlas.org/chronicles/mcp"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.lankaatlas.org/mcp",
+      "supportedProtocolVersions": [
+        "2025-03-26",
+        "2024-11-05"
+      ]
     }
   ]
 }
