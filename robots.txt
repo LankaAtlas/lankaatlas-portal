@@ -1,5 +1,6 @@
 # LankaAtlas.org — Open Digital Humanities & AI Research Infrastructure
-# Search engines and AI research/search crawlers are explicitly welcomed.
+# Search engines and personal AI search/grounding agents are welcomed.
+# AI model training restrictions are managed centrally via Cloudflare Bot Preference Sync.
 
 User-agent: Googlebot
 Allow: /
@@ -10,25 +11,13 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: GPTBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
 Allow: /
 
 User-agent: *
